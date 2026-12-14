@@ -1,0 +1,9 @@
+{
+  "isolated": "独立したプロセスで隔離して実行",
+  "linux": "Linux アプリ",
+  "lordos": "CollinS アプリ",
+  "package": "インストールされたアプリ（.lpk）",
+  "system": "システムアプリ — CollinS の一部で、CollinS とともに検証済み",
+  "title": "{app} について",
+  "version": "バージョン {v}"
+}

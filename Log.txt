@@ -1,0 +1,102 @@
+collins@collins-Inspiron-5770:~/Me/Software/CollinS/source$ cat apps/store/manifest.json
+grep -n -C 5 "lordos.sources" tools/iso/mkdeb.sh
+grep -n "LordOS\|CollinS" assets/locales/en/store.json | head -n 30
+{
+  "id": "store",
+  "version": "0.8.10",
+  "name": "Store",
+  "description": "CollinS and Debian apps: search, install, update and remove",
+  "size": [
+    1080,
+    700
+  ],
+  "minSize": [
+    480,
+    360
+  ],
+  "dock": true,
+  "permissions": [
+    "packages:install",
+    "apps:launch"
+  ],
+  "category": "System"
+}
+72-#   /usr/share/glib-2.0/schemas/90_lordos.gschema.override, /etc/gtk-{3,4}.0/settings.ini
+73-#                                         GTK's window-button layout where the session can't give its own (#52)
+74-#   /usr/share/fonts/truetype/lordos/     Inter and JetBrains Mono again, where fontconfig and Flatpak apps see them
+75-#   (not here: /usr/lib/lordos/assets/hwreport/, the signed tested-hardware snapshot, is the lordos-hwdata
+76-#   package from tools/iso/mkdeb-hwdata.sh, which this one Depends on; docs/BENCHMARK.md)
+77:#   /usr/lib/lordos/apt/lordos.sources    the signed LordOS repository on lordos.org (updates from the
+78-#                                         Store and apt; docs/UPDATES.md): postinst copies it to
+79-#                                         /etc/apt/sources.list.d/ when missing, postrm removes it
+80-#   /usr/share/keyrings/lordos-archive-keyring.gpg   the key that signs that repository
+81-#   /usr/lib/lordos/migrate, migrations/  version-to-version system migrations, run by postinst
+82-#   /etc/kernel/postinst.d/zz-lordos-reboot-required  "restart required" after a kernel update
+--
+465-for f in tools/toolkit-audit/*.py; do
+466-    case "$f" in *_test.py) continue ;; esac
+467-    install -m 644 "$f" "$L/toolkit-audit/${f##*/}"
+468-done
+469-# updates in place (docs/UPDATES.md): the repository, its key, the migrations and the restart notice
+470:install -D -m 644 packaging/apt/lordos.sources "$L/apt/lordos.sources"
+471-install -D -m 644 packaging/keys/lordos-archive-keyring.gpg "$PKG/usr/share/keyrings/lordos-archive-keyring.gpg"
+472-install -m 755 packaging/migrations/migrate "$L/migrate"
+473-install -d "$L/migrations"
+474-install -m 644 packaging/migrations/[0-9][0-9][0-9]-*.sh "$L/migrations/"
+475-install -D -m 755 packaging/kernel/zz-lordos-reboot-required "$PKG/etc/kernel/postinst.d/zz-lordos-reboot-required"
+--
+774-    if [ -d /run/systemd/system ]; then systemctl restart systemd-sysctl.service >/dev/null 2>&1 || true; fi
+775-    if [ -d /run/systemd/system ]; then systemctl restart lord-fand.service >/dev/null 2>&1 || true; fi
+776-fi
+777-# the LordOS repository: added when missing, so an administrator's edit (Enabled: no) is kept; not a
+778-# conffile, so removing the package also removes it and apt keeps working (docs/UPDATES.md)
+779:if [ "$1" = configure ] && [ ! -e /etc/apt/sources.list.d/lordos.sources ] && [ -d /etc/apt/sources.list.d ]; then
+780:    install -m 644 /usr/lib/lordos/apt/lordos.sources /etc/apt/sources.list.d/lordos.sources
+781-fi
+782-# pkexec reaches the session's authentication agent through lord-pkexec (docs/PRIVACY.md, "Authentication
+783-# for Linux apps"); the real one keeps its setuid bit under another name, and its updates land there
+784-if [ "$1" = configure ]; then
+785-    dpkg-divert --package lordos --quiet --rename --divert /usr/bin/pkexec.distrib --add /usr/bin/pkexec
+--
+851-chmod 755 "$PKG/DEBIAN/prerm"
+852-# without the package its key is gone: take the repository out of apt's sources too
+853-cat > "$PKG/DEBIAN/postrm" <<'C'
+854-#!/bin/sh
+855-set -e
+856:if [ "$1" = remove ] || [ "$1" = purge ]; then rm -f /etc/apt/sources.list.d/lordos.sources; fi
+857-# the browsers' video settings written by Settings (video-optimize, docs/VIDEO.md)
+858-if [ "$1" = remove ] || [ "$1" = purge ]; then rm -f /etc/chromium/policies/managed/lordos-video.json /etc/firefox-esr/lordos-video.js /etc/chromium/policies/recommended/lordos-session.json /etc/firefox-esr/lordos-session.js; fi
+859-if [ "$1" = purge ]; then rm -rf /var/lib/lordos/migrations /var/log/lordos; fi
+860-# the text mode choice (Settings, boot-text) and the boot menu's entry go with the package
+861-if [ "$1" = remove ] || [ "$1" = purge ]; then rm -f /etc/lordos/text-mode; fi
+4:  "ai.intro": "CollinS's selection of AI tools: agents that code with you, editors, and engines that run models and turn speech into text on this computer. Apps whose maker has a signed repository come from it, with the maker's key pinned by CollinS; the others come from CollinS's signed repository, built by CollinS from verified sources or copied after checking the maker's signature.",
+18:  "ai.notListed": "{name} is in CollinS's catalog but not in this computer's package lists yet. Fetch the lists again to bring it.",
+20:  "ai.sourceIntro": "{name} comes from {vendor}'s own repository. Installing it adds that repository to this computer, with {vendor}'s signing key that CollinS's catalog pins: from then on its updates come from {vendor}, checked with that key, over HTTPS.",
+38:  "commercial.drivers": "Drivers for your graphics card are offered in For this computer when CollinS finds the card.",
+39:  "commercial.intro": "Free-of-charge apps whose source code isn't public: browsers, music, games and drivers from their makers. CollinS checks that each one comes from its maker, signed with the key CollinS pins, but can't review or fix what they do; they get the same firewall and permissions as any other Linux app.",
+49:  "off.none": "No app is deactivated. A CollinS app you don't use can be deactivated here: it leaves the launcher, the Dock and search, and stops working in the background.",
+53:  "off.refused.core": "{name} is part of CollinS and can't be deactivated.",
+56:  "remote.intro": "Remote access apps from makers outside CollinS, such as a private network that joins your devices wherever they are. They aren't CollinS's Remote Desktop on port 5673. Some install a system service that starts with the computer and isn't held to the firewall's per-app rules. CollinS checks that each one comes from its maker, but can't review or fix what they do.",
+58:  "remove.wouldRemoveCollinS": "Removing this package would also remove CollinS itself, so the Store won't do it.",
+59:  "suites.intro": "Open source apps and suites from other projects that we think are worth having. Each one comes from its maker: from the maker's signed repository, with the key CollinS pins, or from the maker's own package, which CollinS keeps with a pinned checksum. A suite's launcher may then download its apps from its maker. CollinS doesn't review or fix what they do; they get the same firewall and permissions as any other Linux app.",
+102:  "kind.lordos": "CollinS app",
+103:  "kind.package": "Installed CollinS app",
+109:  "lordos.none": "You have not installed any CollinS apps yet.",
+111:  "lordos.title": "CollinS apps",
+121:  "notify.lordosTitle": "CollinS {version} is available",
+135:  "page.lordos": "CollinS apps",
+179:  "restart.lordos": "The new version of CollinS is installed and is used after a restart.",
+232:  "suggest.nvidiaDriver.detail": "Right now it uses nouveau, the free driver included with CollinS. The vendor's driver ({packages}) usually gives better 3D performance and power management.",
+234:  "suggest.nvidiaDriver.note.older": "Cards older than about 2014 aren't supported by this driver version; keep the free driver on them. The CollinS desktop with this driver is experimental: one community report shows it composed on the card (a GTX 1070 with driver 580); an earlier one was composed by the processor.",
+243:  "suggest.qemuAgent.detail": "{packages} lets the host shut down CollinS cleanly, pause disk writes for consistent backups and see the network address.",
+255:  "suggest.subtitle": "Packages for the hardware CollinS found in this computer. Detection happens only on this computer: nothing is sent anywhere.",
+259:  "suggest.virtualboxGuest.unavailable": "Its guest utilities ({packages}) aren't part of Debian 13, so CollinS can't offer them. The kernel already includes the guest drivers for the display and shared folders; for the best display, choose the VMSVGA graphics controller in the virtual machine's settings.",
+261:  "suggest.vmwareTools.detail": "{packages} lets the host shut down or restart CollinS cleanly, keeps the clock in sync and reports the network address. Clipboard sharing and automatic resizing will be added when CollinS supports them.",
+266:  "system.available": "CollinS {version} is available",
+268:  "system.current": "CollinS {version} is up to date.",
+274:  "system.updateJob": "Updating CollinS to {version}",
+276:  "systemApp": "System app — part of CollinS",
+277:  "trust.lordos": "CollinS",
+290:  "updates.hwdata.summary": "Updated list of hardware tested with CollinS ({date})",
+309:  "search.catalog": "From the CollinS catalog",
+collins@collins-Inspiron-5770:~/Me/Software/CollinS/source$

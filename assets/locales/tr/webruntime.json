@@ -1,0 +1,20 @@
+{
+  "tray.open": "Aç",
+  "tray.quit": "Çık",
+  "notify.open": "Aç",
+  "download.done": "İndirme tamamlandı",
+  "download.failed": "İndirme başarısız oldu",
+  "chooser.open": "Bir dosya seçin",
+  "chooser.openMany": "Dosyaları seçin",
+  "offline.title": "Bağlantı yok",
+  "offline.body": "Bu uygulama sitesine ulaşamadı. Ağ geri gelir gelmez kendiliğinden yeniden deneyecek.",
+  "offline.hint": "Şimdi denemek için Ctrl+R tuşlarına basın.",
+  "inspect.title": "Geliştirici araçları açık",
+  "inspect.body": "Tarayıcınızda açıldı ve bu pencereyi kapatana kadar açık kalır.",
+  "inspect.open": "Tarayıcıda aç",
+  "inspect.failed": "Geliştirici araçları başlatılamadı",
+  "save.image": "Görseli kaydet",
+  "save.video": "Videoyu kaydet",
+  "save.audio": "Sesi kaydet",
+  "hang.reloaded": "Sayfa yanıt vermiyordu ve yeniden yüklendi"
+}

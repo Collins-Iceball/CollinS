@@ -1,0 +1,14 @@
+{
+  "openTitle": "„{app}“ möchte eine Datei öffnen",
+  "saveTitle": "„{app}“ möchte eine Datei speichern",
+  "open": "Öffnen",
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "up": "Nach oben",
+  "name": "Name",
+  "folder": "Ordner",
+  "pick.title": "{app} hat deine Dateien nach „{query}“ durchsucht",
+  "pick.body": "Markiere, was {app} lesen darf. Es erhält nur die hier markierten Namen und Auszüge, nichts vom Rest.",
+  "pick.none": "Nichts gefunden. {app} erfährt nichts weiter.",
+  "pick.share": "Auswahl teilen ({count})"
+}

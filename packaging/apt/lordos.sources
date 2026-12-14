@@ -1,0 +1,9 @@
+# CollinS OS updates: signed package repository.
+# CollinS Store -> Updates and apt both read this file.
+# Set Enabled: yes once your GitHub Pages APT repository is live.
+Enabled: no
+Types: deb
+URIs: https://github.io
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/lordos-archive-keyring.gpg

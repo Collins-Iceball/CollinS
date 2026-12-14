@@ -1,0 +1,9 @@
+{
+  "isolated": "Körs isolerad, i en egen process",
+  "linux": "Linux-app",
+  "lordos": "CollinS-app",
+  "package": "Installerad app (.lpk)",
+  "system": "Systemapp – del av CollinS och verifierad tillsammans med det",
+  "title": "Om {app}",
+  "version": "Version {v}"
+}

@@ -1,0 +1,20 @@
+{
+  "tray.open": "開く",
+  "tray.quit": "終了",
+  "notify.open": "開く",
+  "download.done": "ダウンロードが完了しました",
+  "download.failed": "ダウンロードに失敗しました",
+  "chooser.open": "ファイルを選択",
+  "chooser.openMany": "ファイルを選択",
+  "offline.title": "接続されていません",
+  "offline.body": "このアプリはサイトに接続できませんでした。ネットワークが戻りしだい自動的に再試行します。",
+  "offline.hint": "今すぐ再試行するには Ctrl+R を押してください。",
+  "inspect.title": "デベロッパツールがオンです",
+  "inspect.body": "ブラウザで開きました。このウインドウを閉じるまで有効です。",
+  "inspect.open": "ブラウザで開く",
+  "inspect.failed": "デベロッパツールを開始できませんでした",
+  "save.image": "画像を保存",
+  "save.video": "動画を保存",
+  "save.audio": "音声を保存",
+  "hang.reloaded": "ページが応答しなかったため再読み込みしました"
+}

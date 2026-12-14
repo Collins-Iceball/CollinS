@@ -1,0 +1,197 @@
+// fs.js — files in the home folder and on the user's mounted disks (/media/$USER,
+// /run/media/$USER); the server rejects paths outside them. Writing is atomic and cannot touch
+// ~/.local/share/applications, ~/.config/autostart, ~/.local/share/lordos/apps or
+// ~/.config/lordos/settings.json (see server/src/ui/js_sys.c and server/src/fsops.c).
+import { useEffect, useRef, useState } from 'react';
+import { codeError } from './errors.js';
+import { remoteOf } from './mountmodel.js';
+import { compareNames } from './collate.js';
+
+export const home = () => lord.fs.home();
+
+export function list(path, { hidden = false } = {}) {
+  const entries = lord.fs.list(path).filter((e) => hidden || !e.name.startsWith('.'));
+  return entries.sort((a, b) => (b.dir - a.dir) || compareNames(a.name, b.name));
+}
+
+export const join = (...parts) => parts.filter(Boolean).join('/').replace(/\/+/g, '/');
+export const parent = (path) => path.split('/').slice(0, -1).join('/');
+export const basename = (path) => String(path).split('/').filter(Boolean).pop() || '/';
+
+// Paths relative to the home folder: '' = home.
+export function useDirectory(path, options) {
+  const [state, setState] = useState({ entries: [], error: null });
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    try { setState({ entries: list(path || '.', options), error: null }); }
+    catch (e) { setState({ entries: [], error: e.message }); }
+  }, [path, version, options?.hidden]);
+  return { ...state, reload: () => setVersion((v) => v + 1) };
+}
+
+// Contents of a file (max. 8 MB): UTF-8 text or, with { binary: true }, an ArrayBuffer.
+export const read = (path, { binary = false } = {}) => lord.fs.read(path, binary ? 'binary' : 'text');
+
+// Creates or replaces a file (text or ArrayBuffer, up to 32 MB). Keeps the permissions.
+export const write = (path, data) => lord.fs.write(path, data);
+export const mkdir = (path) => lord.fs.mkdir(path);
+// Move or rename on the same disk (doesn't overwrite). Across disks, move() with a job.
+export const rename = (from, to) => lord.fs.rename(from, to);
+
+// Copy and move in the background (a server thread): they return the job id; the
+// progress is read with jobs() → [{ id, src, dst, move, done, failed, error, bytes, total, files }].
+// Recursive, keeps permissions and dates, doesn't overwrite and copies links as links.
+export const copy = (from, to) => lord.fs.copy(from, to, false);
+export const move = (from, to) => lord.fs.copy(from, to, true);
+export const jobs = () => lord.fs.jobs();
+export const cancelJob = (id) => lord.fs.jobCancel(id);
+export const forgetJob = (id) => lord.fs.jobForget(id);
+
+// Trash (freedesktop: ~/.local/share/Trash, and $mount/.Trash-$uid on disks).
+// Permanent deletion is only possible inside the Trash.
+export const trash = (path) => lord.fs.trash(path);
+export const trashList = () => lord.fs.trashList();          // [{ id, name, original, deleted, dir, size }]
+export const restore = (id) => lord.fs.restore(id);
+export const removeFromTrash = (id) => lord.fs.removeFromTrash(id);
+// a style pack's "empty trash" tune plays after it (appskins.jsx; lord-server plays nothing when the theme has none)
+export const emptyTrash = () => { const r = lord.fs.emptyTrash(); try { lord.sound?.play?.('emptyTrash'); } catch (e) { /* no sound */ } return r; };
+
+// Info: { name, path, dir, link, target, size, mode, user, group, mtime, atime, ctime, btime, writable, protected }
+// protected: it is, or lies in, a folder lord.fs never writes (autostart, the apps' launchers, settings…), links followed.
+export const stat = (path) => lord.fs.stat(path);
+export const du = (path, ms) => lord.fs.du(path, ms);          // { size, files, dirs, complete } (bounded)
+export const free = (path) => lord.fs.free(path);              // { total, free } of the disk
+export const search = (dir, text, opts) => lord.fs.search(dir, text, opts);   // by name, no hidden files
+export const recent = (limit = 60, days = 30) => lord.fs.recent(limit, days);
+// The recently changed files for what refreshes by itself (the Recent widget, the search, a menu): the last walk's list,
+// at once, while a new walk runs on lord-server's workers when that one is a minute old (lord.fs.recentAsync, QA
+// 0.8.9.6.2: walking a 37 GB home on the interface's thread held it 250 ms to 1.6 s about every minute). [] until the
+// first walk answers; recentFiles says when a new list came. Files' Recents still asks lord.fs.recent (a person's click).
+const RECENT_MAX = 200;
+let recentList = null, recentAt = 0, recentBusy = false;
+const recentSubs = new Set();
+const NO_RECENT = Object.freeze([]);
+export const recentFiles = { get: () => recentList || NO_RECENT, subscribe: (fn) => { recentSubs.add(fn); return () => recentSubs.delete(fn); } };
+export function recentCached(limit = 60, days = 30) {
+  if (typeof lord === 'undefined' || typeof lord.fs?.recentAsync !== 'function') return lord.fs.recent(limit, days);
+  if (!recentBusy && (!recentList || Date.now() - recentAt > 60000)) {
+    recentBusy = true;
+    let req = 0;
+    try { req = lord.fs.recentAsync(RECENT_MAX, 30); } catch (e) { req = 0; }
+    if (!req) recentBusy = false;
+    else waiting.set(req, (r) => {
+      recentBusy = false;
+      recentAt = Date.now();
+      if (r && Array.isArray(r.recent)) { recentList = r.recent; for (const fn of recentSubs) fn(); }
+    });
+  }
+  const cut = Date.now() / 1000 - days * 86400;
+  return (recentList || []).filter((f) => !(f.mtime < cut)).slice(0, limit);
+}
+export const volumes = () => lord.fs.volumes();                // [{ path, name, fs, total, free }]
+
+// ---- off the interface's thread (server/src/fsasync.c, 0.8.8.7) ----
+// A folder on a Cloud account (rclone), a Connect to Server or SMB/NFS share answers when its server does: the calls
+// above would hold the whole desktop until then. These run on lord-server's workers, with the same checks, and answer
+// with a Promise; an error is an Error with `code` and `params` (errors.js). isRemote(path) says which folders need
+// them (from the mount table, without touching the path). Isolated apps without them fall back to the calls above.
+const waiting = new Map();          // req → settle(answer)
+globalThis.__lordFsReply = (req, res) => {
+  const done = waiting.get(req);
+  if (done) { waiting.delete(req); done(res); }
+};
+// Whether any trash holds something, on the workers (#291: the whole list measured every trashed folder on the
+// interface's thread). A Promise of true or false; without lord.fs.trashFullAsync, from trashList().
+export function trashFull() {
+  if (typeof lord === 'undefined' || typeof lord.fs?.trashFullAsync !== 'function') {
+    return Promise.resolve().then(() => lord.fs.trashList().length > 0);
+  }
+  let req;
+  try { req = lord.fs.trashFullAsync(); } catch (e) { return Promise.reject(e); }
+  return new Promise((resolve) => waiting.set(req, (r) => resolve(!!(r && r.full))));
+}
+// the answer to a request another native call put on the same workers (lord.media.camerasAsync: sdk/cameras.js)
+export function workerReply(req) {
+  return new Promise((resolve, reject) => waiting.set(req, (r) => (r && r.error ? reject(codeError(r.error)) : resolve(r || {}))));
+}
+function later(fn, sync, path) {
+  if (typeof lord.fs[fn] !== 'function') return Promise.resolve().then(() => sync(path));
+  let req;
+  try { req = lord.fs[fn](path); } catch (e) { return Promise.reject(e); }
+  return new Promise((resolve, reject) => waiting.set(req, (r) => (r && r.error ? reject(codeError(r.error)) : resolve(r || {}))));
+}
+// [{ name, link, dir, locked?, size, mtime, mode, user, group, atime, ctime }] (as lord.fs.list, with what the list
+// view's columns would ask lord.fs.stat for)
+export const listAsync = (path) => later('listAsync', (p) => ({ entries: lord.fs.list(p) }), path).then((r) => r.entries || []);
+export const statAsync = (path) => later('statAsync', (p) => ({ stat: lord.fs.stat(p) }), path).then((r) => r.stat);
+export const trashAsync = (path) => later('trashAsync', (p) => ({ ok: lord.fs.trash(p) }), path).then(() => true);
+export const freeAsync = (path) => later('freeAsync', (p) => lord.fs.free(p), path).then((r) => ({ total: r.total, free: r.free }));
+export const mkdirAsync = (path) => later('mkdirAsync', (p) => ({ ok: lord.fs.mkdir(p) }), path).then(() => true);
+// a folder's size, as du() but walked on a worker (for at most ms, 10 s at most): for a page that shows how much a big
+// folder holds (Settings → Flatpak, Web Apps), which du() would measure while the pointer waits
+export function duAsync(path, ms) {
+  if (typeof lord.fs.duAsync !== 'function') return Promise.resolve().then(() => lord.fs.du(path, Math.min(ms || 800, 3000)));
+  let req;
+  try { req = lord.fs.duAsync(path, ms); } catch (e) { return Promise.reject(e); }
+  return new Promise((resolve, reject) => waiting.set(req, (r) => (r && r.error ? reject(codeError(r.error)) : resolve(r))));
+}
+// lord.fs.write on a worker (0.8.9.6.2): the same checks; resolves true once the file is on the disk (written to a
+// temporary file, fsync'd, renamed over it). Writes to one file land in the order asked, and a later lord.fs.write waits
+// for them. Isolated apps (no writeAsync in the broker) write at once instead.
+export function writeAsync(path, data) {
+  if (typeof lord.fs.writeAsync !== 'function') return Promise.resolve().then(() => { lord.fs.write(path, data); return true; });
+  let req;
+  try { req = lord.fs.writeAsync(path, data); } catch (e) { return Promise.reject(e); }
+  return new Promise((resolve, reject) => waiting.set(req, (r) => (r && r.error ? reject(codeError(r.error)) : resolve(true))));
+}
+export function renameAsync(from, to) {
+  if (typeof lord.fs.renameAsync !== 'function') return Promise.resolve().then(() => lord.fs.rename(from, to));
+  let req;
+  try { req = lord.fs.renameAsync(from, to); } catch (e) { return Promise.reject(e); }
+  return new Promise((resolve, reject) => waiting.set(req, (r) => (r && r.error ? reject(codeError(r.error)) : resolve(true))));
+}
+// the mount table, read at most once a second (a string match per question after that: Files asks per row)
+let mounts = null, mountsAt = 0;
+export function isRemote(path) {
+  if (!path || typeof path !== 'string' || typeof lord.fs.mounts !== 'function') return false;
+  const now = Date.now();
+  if (!mounts || now - mountsAt > 1000) {
+    try { mounts = lord.fs.mounts(); } catch (e) { mounts = []; }
+    mountsAt = now;
+  }
+  const full = path.startsWith('/') ? path : `${home()}/${path}`;
+  return remoteOf(full, mounts);
+}
+
+// ---- folder changes (lord.fs.watch, server/src/fswatch.c; read-only) ----
+// fn({ changed: true, overflow, gone }) at most every 150 ms per watch, with no file names: list the folder again
+// (listAsync). overflow: something may have been missed, or the folder itself was deleted or moved (resolve it again);
+// gone: this watch no longer sees the folder. Returns a function that stops watching. Throws like lord.fs: fs.watchRemote
+// on cloud and network folders, fs.tooManyWatches past 16 per session, fs.notFolder, sys.unsupported in an isolated app;
+// then list again on focus instead. Every watch ends with the theme (a theme switch).
+export function watch(path, fn) {
+  if (typeof lord.fs.watch !== 'function') throw codeError('sys.unsupported');
+  const id = lord.fs.watch(path, (ev) => fn(ev || { changed: true, overflow: false, gone: false }));
+  let on = true;
+  return () => {
+    if (!on) return;
+    on = false;
+    try { lord.fs.unwatch(id); } catch (e) { /* the context already ended */ }
+  };
+}
+
+// The same, while a component is shown: fn runs on each change (the latest fn, without watching again). Returns whether
+// the folder is watched; false (refused, as above) means the caller lists again on focus or on a timer instead.
+export function useWatch(path, fn) {
+  const ref = useRef(fn);
+  ref.current = fn;
+  const [watched, setWatched] = useState(false);
+  useEffect(() => {
+    if (!path) { setWatched(false); return undefined; }
+    let stop = null;
+    try { stop = watch(path, (ev) => ref.current && ref.current(ev)); } catch (e) { stop = null; }
+    setWatched(!!stop);
+    return () => { if (stop) stop(); };
+  }, [path]);
+  return watched;
+}

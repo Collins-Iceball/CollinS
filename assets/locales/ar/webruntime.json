@@ -1,0 +1,20 @@
+{
+  "tray.open": "فتح",
+  "tray.quit": "إنهاء",
+  "notify.open": "فتح",
+  "download.done": "اكتمل التنزيل",
+  "download.failed": "فشل التنزيل",
+  "chooser.open": "اختر ملفًا",
+  "chooser.openMany": "اختر ملفات",
+  "offline.title": "لا يوجد اتصال",
+  "offline.body": "تعذّر على هذا التطبيق الوصول إلى موقعه. سيحاول مجددًا تلقائيًا فور عودة الشبكة.",
+  "offline.hint": "اضغط Ctrl+R للمحاولة الآن.",
+  "inspect.title": "أدوات المطور مُشغّلة",
+  "inspect.body": "فُتحت في متصفحك وتبقى مفعّلة حتى تغلق هذه النافذة.",
+  "inspect.open": "فتح في المتصفح",
+  "inspect.failed": "تعذّر تشغيل أدوات المطور",
+  "save.image": "حفظ الصورة",
+  "save.video": "حفظ الفيديو",
+  "save.audio": "حفظ الصوت",
+  "hang.reloaded": "لم تكن الصفحة تستجيب فأُعيد تحميلها"
+}

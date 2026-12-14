@@ -1,0 +1,20 @@
+{
+  "tray.open": "Buka",
+  "tray.quit": "Keluar",
+  "notify.open": "Buka",
+  "download.done": "Muat turun selesai",
+  "download.failed": "Muat turun gagal",
+  "chooser.open": "Pilih fail",
+  "chooser.openMany": "Pilih fail-fail",
+  "offline.title": "Tiada sambungan",
+  "offline.body": "Aplikasi ini tidak dapat mencapai lamannya. Ia akan mencuba lagi dengan sendiri sebaik sahaja rangkaian kembali.",
+  "offline.hint": "Tekan Ctrl+R untuk mencuba sekarang.",
+  "inspect.title": "Alat pembangun dihidupkan",
+  "inspect.body": "Ia dibuka dalam pelayar anda dan kekal aktif sehingga anda menutup tetingkap ini.",
+  "inspect.open": "Buka dalam pelayar",
+  "inspect.failed": "Alat pembangun tidak dapat dimulakan",
+  "save.image": "Simpan imej",
+  "save.video": "Simpan video",
+  "save.audio": "Simpan audio",
+  "hang.reloaded": "Halaman tidak bertindak balas dan telah dimuatkan semula"
+}

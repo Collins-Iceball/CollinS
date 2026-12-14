@@ -1,0 +1,14 @@
+{
+  "openTitle": "“{app}” wants to open a file",
+  "saveTitle": "“{app}” wants to save a file",
+  "open": "Open",
+  "save": "Save",
+  "cancel": "Cancel",
+  "up": "Up",
+  "name": "Name",
+  "folder": "Folder",
+  "pick.title": "{app} searched your files for “{query}”",
+  "pick.body": "Tick what {app} may read. It gets only the names and excerpts you tick here, nothing of the rest.",
+  "pick.none": "Nothing was found. {app} is told nothing more.",
+  "pick.share": "Share Selected ({count})"
+}

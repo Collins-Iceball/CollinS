@@ -1,0 +1,15 @@
+{
+  "name": "Luna",
+  "description": "A tribute to the desktops of 2001: blue title bars with rounded tops, a green start button on a blue taskbar, and Files with a task pane.",
+  "author": "Federico Pereira",
+  "email": "fpereira@iperfex.com",
+  "organization": "IPERFEX",
+  "license": "MIT",
+  "mode": "light",
+  "supports": ["accent", "windowButtonSize", "windowButtonSide", "windowMenuTiling", "snap", "browserTabs", "windowMenu", "desktopIcons", "fullscreenDesktops"],
+  "windowMenu": { "opener": ["icon", "titlebarRightClick", "altSpace"], "linuxMenuRow": false },
+  "windowButtonsDefault": "right",
+  "wallpaper": { "id": "abstract-07-paper-hills" },
+  "sketch": { "taskbar": true, "frame": true },
+  "desktopIcons": {"default": true, "places": ["home", "trash"]}
+}

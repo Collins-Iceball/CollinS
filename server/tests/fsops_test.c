@@ -1,0 +1,659 @@
+/* fsops_test.c — test of fsops.c on a temporary home folder: roots and protected
+ * folders, copy (recursive, links, permissions), move, Trash (put, list, restore,
+ * delete, empty), size, search and recents. */
+#include "fsops.h"
+
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <sys/xattr.h>
+#include <time.h>
+#include <unistd.h>
+#include "timescale.h"
+
+static int fails, checks;
+#define CHECK(c) do { checks++; if (!(c)) { fails++; fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); } } while (0)
+
+static char H[256];
+
+static void put(const char *rel, const char *text) {
+    char p[512];
+    snprintf(p, sizeof p, "%s/%s", H, rel);
+    FILE *f = fopen(p, "w");
+    if (f) { fputs(text, f); fclose(f); }
+}
+static int exists(const char *rel) { char p[512]; struct stat st; snprintf(p, sizeof p, "%s/%s", H, rel); return lstat(p, &st) == 0; }
+static void path(char *out, const char *rel) { sprintf(out, "%s/%s", H, rel); }
+
+static void wait_job(int id) {
+    for (int k = 0; k < 400; k++) {
+        for (int i = 0; i < FSJOB_MAX; i++) {
+            const FsJob *j = fsjob_get(i);
+            if (j && j->id == id && __atomic_load_n(&j->done, __ATOMIC_ACQUIRE)) {
+                if (j->failed) fprintf(stderr, "tarea %d: %s\n", id, j->error);
+                CHECK(!j->failed);
+                fsjob_forget(id);
+                return;
+            }
+        }
+        usleep(5000);
+    }
+    CHECK(!"the task did not finish");
+}
+
+/* #243: a Cloud account may still list a file it has just deleted, so the moved folder's rmdir reads ENOTEMPTY */
+extern int (*fsops_test_rmdir)(const char *);
+static char busy_dir[512];
+static int busy_left, busy_calls;
+static int busy_rmdir(const char *p) {
+    if (!strcmp(p, busy_dir)) { busy_calls++; if (busy_left != 0) { if (busy_left > 0) busy_left--; errno = ENOTEMPTY; return -1; } }
+    return rmdir(p);
+}
+/* a job's end: 1 = done, 0 = failed (its error in err), -1 = not done within ms */
+static int job_end(int id, int ms, char *err, size_t n) {
+    for (int k = 0; k < ms / 5; k++) {
+        for (int i = 0; i < FSJOB_MAX; i++) {
+            const FsJob *j = fsjob_get(i);
+            if (j && j->id == id && __atomic_load_n(&j->done, __ATOMIC_ACQUIRE)) {
+                int ok = !j->failed;
+                snprintf(err, n, "%s", j->error);
+                fsjob_forget(id);
+                return ok;
+            }
+        }
+        usleep(5000);
+    }
+    return -1;
+}
+static double now_s(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return (double)t.tv_sec + t.tv_nsec / 1e9; }
+static void test_move_busy_folder(void) {
+    /* a cross-disk move (a tmpfs to the test home) whose source folder reads ENOTEMPTY once, then for good */
+    char src[512], dst[512], err[256], f[600];
+    snprintf(src, sizeof src, "/dev/shm/fsops-busy-%d", (int)getpid());
+    struct stat a, b;
+    mkdir(src, 0700);
+    if (lstat(src, &a) || lstat(H, &b) || a.st_dev == b.st_dev) { printf("fsops-test: busy-folder move skipped: needs /dev/shm on its own file system\n"); rmdir(src); return; }
+    snprintf(f, sizeof f, "%s/check.bin", src);
+    FILE *o = fopen(f, "w");
+    if (o) { fputs("1234", o); fclose(o); }
+    snprintf(dst, sizeof dst, "%s/check-scratch", H);
+    snprintf(busy_dir, sizeof busy_dir, "%s", src);
+    fsops_test_rmdir = busy_rmdir;
+    busy_left = 1; busy_calls = 0;
+    int id = fsjob_start(src, dst, 1, err, sizeof err);
+    CHECK(id > 0);
+    int r = job_end(id, 6000, err, sizeof err);
+    if (r != 1) fprintf(stderr, "busy move: %d %s\n", r, err);
+    CHECK(r == 1);                                   /* tried again: the move ends well (#243) */
+    CHECK(busy_calls == 2);
+    CHECK(lstat(src, &a) && errno == ENOENT);
+    CHECK(exists("check-scratch/check.bin"));
+    /* a folder that stays full: the move fails as before, after a bounded wait, and nothing else is touched */
+    mkdir(src, 0700);
+    o = fopen(f, "w");
+    if (o) { fputs("1234", o); fclose(o); }
+    snprintf(dst, sizeof dst, "%s/check-scratch2", H);
+    busy_left = -1; busy_calls = 0;
+    double t0 = now_s();
+    id = fsjob_start(src, dst, 1, err, sizeof err);
+    CHECK(id > 0);
+    r = job_end(id, 9000, err, sizeof err);
+    double took = now_s() - t0;
+    CHECK(r == 0 && !strncmp(err, "fs.moveRemoveFailed", 19));
+    CHECK(took < 5 + 0.5 * test_time_scale());       /* at most ~5 s in all */
+    CHECK(busy_calls >= 2 && busy_calls <= 8);
+    CHECK(!lstat(src, &a) && S_ISDIR(a.st_mode));    /* the folder itself is left, only rmdir was tried again */
+    fsops_test_rmdir = rmdir;
+    rmdir(src);
+    /* the Trash never waits (it runs on the interface's thread): a refusal there is immediate */
+}
+
+static int trash_n;
+static char trash_id[1024];
+static void count_cb(void *ud, const char *id, const char *name, const char *orig, const char *date, int dir, double size) {
+    (void)ud; (void)name; (void)date; (void)dir; (void)size;
+    trash_n++;
+    snprintf(trash_id, sizeof trash_id, "%s", id);
+    CHECK(orig[0] == '/');
+}
+static int hits;
+static void hit_cb(void *ud, const char *p, int dir, double size, double mtime) { (void)ud; (void)p; (void)dir; (void)size; (void)mtime; hits++; }
+
+/* #85: a cloud or network mount inside a listed folder is listed as a folder without a stat of its root (which waits for
+ * the server). Needs such a mount on this machine (the first fuse.*, cifs or nfs one whose parent can be read). */
+typedef struct { const char *want; int seen, dir; double mtime; } MountSeen;
+static void mount_cb(void *ud, const FsEntry *e) { MountSeen *m = ud; if (!strcmp(e->name, m->want)) { m->seen = 1; m->dir = e->dir; m->mtime = e->mtime; } }
+static void test_remote_child(void) {
+    FILE *f = fopen("/proc/self/mounts", "re");
+    char line[4096], dev[1024], mnt[2048], ty[64], found[2048] = "";
+    while (f && !found[0] && fgets(line, sizeof line, f))
+        if (sscanf(line, "%1023s %2047s %63s", dev, mnt, ty) == 3 && (!strncmp(ty, "fuse.", 5) || !strcmp(ty, "cifs") || !strncmp(ty, "nfs", 3)) &&
+            !strchr(mnt, '\\') && strrchr(mnt, '/') != mnt) snprintf(found, sizeof found, "%s", mnt);
+    if (f) fclose(f);
+    if (!found[0]) { printf("fsops-test: remote mount listing skipped: needs a fuse, cifs or nfs mount\n"); return; }
+    char *slash = strrchr(found, '/');
+    *slash = 0;
+    MountSeen m = { slash + 1, 0, 0, -1 };
+    CHECK(fsops_list(found, 100000, mount_cb, &m) >= 0);
+    CHECK(m.seen && m.dir && m.mtime == 0);        /* a folder, not stat'ed: no time */
+}
+
+/* #208: the mount that holds a path, from a mounts file: the longest mount point wins, "\040" is a space, and only
+ * rclone's own FUSE mount is a Cloud folder (Backup refuses it) */
+static void test_mount_type(void) {
+    char mf[128], ty[64];
+    snprintf(mf, sizeof mf, "/tmp/fsops-mounts-%d", (int)getpid());
+    FILE *f = fopen(mf, "w");
+    if (!f) { CHECK(0); return; }
+    fputs("/dev/sda2 / ext4 rw,relatime 0 0\n"
+          "Work: /home/ana/Cloud/Work fuse.rclone rw,nosuid,nodev 0 0\n"
+          "My\\040Drive: /home/ana/Cloud/My\\040Drive fuse.rclone rw 0 0\n"
+          "//nas/share /home/ana/nas cifs rw 0 0\n"
+          "/dev/sdb1 /media/ana/USB fuseblk rw 0 0\n"
+          "pool /home/ana/pool fuse.mergerfs rw 0 0\n"
+          "/dev/sdc1 /home/ana/Cloud/Work/inner ext4 rw 0 0\n", f);
+    fclose(f);
+    CHECK(!fsops_mount_type_in(mf, "/home/ana/Cloud/Work/Backups", ty, sizeof ty) && !strcmp(ty, "fuse.rclone") && fsops_cloud_type(ty));
+    CHECK(!fsops_mount_type_in(mf, "/home/ana/Cloud/Work", ty, sizeof ty) && fsops_cloud_type(ty));
+    CHECK(!fsops_mount_type_in(mf, "/home/ana/Cloud/My Drive/x", ty, sizeof ty) && fsops_cloud_type(ty));
+    CHECK(!fsops_mount_type_in(mf, "/home/ana/Cloud/Workshop", ty, sizeof ty) && !strcmp(ty, "ext4") && !fsops_cloud_type(ty));
+    CHECK(!fsops_mount_type_in(mf, "/home/ana/Cloud/Work/inner/b", ty, sizeof ty) && !strcmp(ty, "ext4"));   /* a disk inside it */
+    CHECK(!fsops_mount_type_in(mf, "/home/ana/nas/b", ty, sizeof ty) && !strcmp(ty, "cifs") && !fsops_cloud_type(ty));
+    CHECK(!fsops_mount_type_in(mf, "/media/ana/USB", ty, sizeof ty) && !strcmp(ty, "fuseblk") && !fsops_cloud_type(ty));
+    CHECK(!fsops_mount_type_in(mf, "/home/ana/pool/a", ty, sizeof ty) && !fsops_cloud_type(ty));            /* a local FUSE pool */
+    CHECK(!fsops_mount_type_in(mf, "/home/ana/Documents", ty, sizeof ty) && !strcmp(ty, "ext4"));
+    CHECK(!fsops_cloud_type(NULL) && !fsops_cloud_type("") && !fsops_cloud_type("fuse.rclone2"));
+    unlink(mf);
+    CHECK(fsops_mount_type_in(mf, "/x", ty, sizeof ty) == -1 && !ty[0]);
+    CHECK(!fsops_cloud_path("/tmp") && !fsops_cloud_path("/"));                    /* this machine's own tree */
+}
+
+
+/* a file from a Machines guest (6.21): stat shows it, a copy keeps its marks, what comes out of a marked archive is marked,
+ * and an unmarked source marks nothing (needs a file system with user xattrs: /tmp's tmpfs has them) */
+static void test_marks(void) {
+    char d[64], src[96], plain[96], out[96], sub[128], f1[160], f2[160], lnk[160];
+    snprintf(d, sizeof d, "/tmp/fsops-marks-%d", (int)getpid());
+    mkdir(d, 0700);
+    snprintf(src, sizeof src, "%s/a.zip", d);
+    snprintf(plain, sizeof plain, "%s/b.zip", d);
+    snprintf(out, sizeof out, "%s/out", d);
+    snprintf(sub, sizeof sub, "%s/out/sub", d);
+    snprintf(f1, sizeof f1, "%s/out/run.sh", d);
+    snprintf(f2, sizeof f2, "%s/out/sub/setup.deb", d);
+    snprintf(lnk, sizeof lnk, "%s/out/link", d);
+    int fd = open(src, O_CREAT | O_WRONLY, 0600); if (fd >= 0) close(fd);
+    fd = open(plain, O_CREAT | O_WRONLY, 0600); if (fd >= 0) close(fd);
+    if (setxattr(src, "user.lordos.quarantine", "1", 1, 0)) { printf("fsops-test: no user xattrs on /tmp: marks skipped\n"); return; }
+    setxattr(src, "user.lordos.from", "Win VM", 6, 0);
+    FsStat s;
+    CHECK(!fsops_stat(src, 1, &s) && s.quarantine && !strcmp(s.from, "Win VM"));
+    CHECK(!fsops_stat(plain, 1, &s) && !s.quarantine && !s.from[0]);
+    setxattr(plain, "user.lordos.quarantine", "1", 1, 0);
+    setxattr(plain, "user.lordos.from", "a\nb", 3, 0);
+    CHECK(!fsops_stat(plain, 1, &s) && s.quarantine && !s.from[0]);          /* not plain text: not shown */
+    removexattr(plain, "user.lordos.quarantine"); removexattr(plain, "user.lordos.from");
+    mkdir(out, 0755); mkdir(sub, 0755);
+    fd = open(f1, O_CREAT | O_WRONLY, 0755); if (fd >= 0) close(fd);
+    fd = open(f2, O_CREAT | O_WRONLY, 0644); if (fd >= 0) close(fd);
+    CHECK(!symlink("/etc/hostname", lnk));
+    CHECK(fsops_inherit_marks(plain, out) == 0 && getxattr(f1, "user.lordos.quarantine", NULL, 0) < 0);
+    CHECK(fsops_inherit_marks(src, out) == 4);                              /* out, sub, run.sh, setup.deb; never the link */
+    char v[32];
+    ssize_t n = getxattr(f2, "user.lordos.from", v, sizeof v);
+    CHECK(n == 6 && !memcmp(v, "Win VM", 6) && getxattr(f1, "user.lordos.quarantine", NULL, 0) == 1 && getxattr(sub, "user.lordos.quarantine", NULL, 0) == 1);
+    CHECK(getxattr("/etc/hostname", "user.lordos.quarantine", NULL, 0) < 0);
+    /* a copy keeps them */
+    int in = open(f2, O_RDONLY), o = open(plain, O_WRONLY);
+    CHECK(in >= 0 && o >= 0 && !fsops_copy_marks(in, o) && getxattr(plain, "user.lordos.quarantine", NULL, 0) == 1);
+    if (in >= 0) close(in);
+    if (o >= 0) close(o);
+    char cmd[128];
+    snprintf(cmd, sizeof cmd, "rm -rf '%s'", d);
+    CHECK(system(cmd) == 0);
+}
+int main(void) {
+    test_remote_child();
+    test_mount_type();
+    test_marks();
+    snprintf(H, sizeof H, "/tmp/fsops-test-%d", (int)getpid());
+    mkdir(H, 0755);
+    fsops_init(H, "nadie");
+    char a[512], b[512], err[256];
+
+    /* roots and protected folders */
+    CHECK(fsops_allowed(H));
+    CHECK(!fsops_allowed("/etc/passwd"));
+    CHECK(!fsops_allowed("/tmp"));
+    /* reading only: the whole tree but the pseudo-filesystems (Files → This computer) */
+    CHECK(fsops_readable("/"));
+    CHECK(fsops_readable("/etc/passwd"));
+    CHECK(fsops_readable("/usr/share"));
+    CHECK(fsops_readable(H));
+    CHECK(fsops_readable("/run/media/nadie/USB"));
+    CHECK(fsops_readable("/procs"));
+    CHECK(!fsops_readable("/proc"));
+    CHECK(!fsops_readable("/proc/self/mem"));
+    CHECK(!fsops_readable("/sys/class"));
+    CHECK(!fsops_readable("/dev/sda"));
+    CHECK(!fsops_readable("/run/user/1000/bus"));
+    CHECK(!fsops_readable("/run/media/otro/USB"));
+    CHECK(!fsops_readable("relative/path"));
+    /* the X cookie (wl/xauth.h): never read or written by lord.fs, even with the runtime folder in the home */
+    {
+        char rt[PATH_MAX + 64], x[PATH_MAX + 96];
+        path(rt, "rt/lord-xauth");
+        fsops_protect_file(FSOPS_PF_XAUTH, rt);
+        snprintf(x, sizeof x, "%s.1", rt);
+        CHECK(!fsops_readable(rt));
+        CHECK(!fsops_readable(x));
+        CHECK(fsops_protected(x));
+        snprintf(x, sizeof x, "%s.1.tmp-0a0b0c0d0e0f", rt);
+        CHECK(!fsops_readable(x) && fsops_protected(x));
+        snprintf(x, sizeof x, "%s-other", rt);
+        CHECK(fsops_readable(x) && !fsops_protected(x));
+        fsops_protect_file(FSOPS_PF_XAUTH, "");
+        CHECK(fsops_readable(rt));
+    }
+    path(a, ".local/share/applications/x.desktop");
+    CHECK(fsops_protected(a));
+    /* community themes: the code LordOS built and its install record (ui/themestore.c) */
+    path(a, ".local/share/lordos/themes/aurora/theme.js");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/lordos/themes");
+    CHECK(fsops_protected(a));
+    /* web apps: the registry lord-web starts from, and each profile's data (docs/WEBAPPS.md) */
+    path(a, ".config/lordos/web/apps/chat.json");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/lordos/web/chat/personal/cookies.sqlite");
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/webcam.json");
+    CHECK(!fsops_protected(a));
+    /* Flatpak: installations, the trusted keys, override files and exports (docs/FLATPAK.md, E6); an app's own data isn't */
+    path(a, ".local/share/flatpak/repo/flathub.trustedkeys.gpg");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/flatpak/overrides/global");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/flatpak-other/x");
+    CHECK(!fsops_protected(a));
+    path(a, ".var/app/org.gnome.Calculator/config/x");
+    CHECK(!fsops_protected(a));
+    /* Linux apps' window sessions (xdg-session-management, src/wl/xsstore.h): the file and the one written first */
+    path(a, ".config/lordos/wl-sessions/sessions");
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/wl-sessions/sessions.new");
+    CHECK(fsops_protected(a));
+    path(a, "Documentos/x.txt");
+    CHECK(!fsops_protected(a));
+    /* Android (X12, AGENTS.md "Android"): the Store's pinned keys and caches are LordOS's; the shared folder ~/Android and
+     * the images the person downloaded (checked against the signed list as root, droid/droid_admin.h) are the person's */
+    path(a, ".local/share/lordos/android/store/fdroid.key");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/lordos/android");
+    CHECK(fsops_protected(a));
+    /* (2026-12-08) the Store's Android section: its folder, the APKs waiting for the admin helper, the record, the floors */
+    path(a, ".local/share/lordos/android/store");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/lordos/android/store/apk");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/lordos/android/store/apk/org.example.app_42.apk");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/lordos/android/store/installed.tsv");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/lordos/android/store/floors/fdroid.x");
+    CHECK(fsops_protected(a));
+    path(a, ".local/share/applications/waydroid.org.fdroid.fdroid.desktop");
+    CHECK(fsops_protected(a));
+    path(a, "Android/Download/x.pdf");
+    CHECK(!fsops_protected(a));
+    path(a, ".cache/lordos/android/images/lordos-android-system.img");
+    CHECK(!fsops_protected(a));
+    path(a, ".local/share/lordos/android-other/x");
+    CHECK(!fsops_protected(a));
+    path(a, ".config/lordos/global-shortcuts.json");     /* the global shortcuts portal's decisions */
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/global-shortcuts.json.tmp");
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/sentinela/blocked.json");    /* (0.8.9.6) Sentinela's blocklist: only lord.sentinela.block/unblock */
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/sentinela/blocked.json.new");
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/flatpak-folders.json");      /* (0.8.9.6.3) the folders each Flatpak app may change: only the person */
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/flatpak-folders.json.tmp");
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/machines-transfer.json");    /* (0.8.10, #292) which machines may write into their transfer folder */
+    CHECK(fsops_protected(a));
+    path(a, ".config/lordos/machines-transfer.json.tmp");
+    CHECK(fsops_protected(a));
+
+    /* a parent of a protected path can't be trashed, renamed, moved or restored over: that would take
+     * the protected path with it, or bring a crafted one in */
+    static const char *const dirs[] = { ".config", ".config/lordos", ".config/plain", ".local", ".local/share", ".local/share/lordos",
+                                         ".local/share/lordos/vault", "box", NULL };
+    for (int i = 0; dirs[i]; i++) { path(a, dirs[i]); mkdir(a, 0700); }
+    put(".config/lordos/settings.json", "{}");
+    put(".config/lordos/other.json", "{}");
+    put(".local/share/lordos/vault/v", "x");
+    put(".config/plain/a.txt", "a");
+    put("box/settings.json", "{\"evil\":1}");
+    static const char *const parents[] = { ".config/lordos", ".config", ".local/share/lordos", ".local/share", ".local", NULL };
+    for (int i = 0; parents[i]; i++) {
+        path(a, parents[i]);
+        CHECK(fsops_protected_below(a));
+        CHECK(fstrash_put(a, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+        path(b, "moved-away");
+        CHECK(fsops_rename(a, b, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+        CHECK(fsjob_start(a, b, 1, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+        CHECK(exists(parents[i]) && !exists("moved-away"));
+    }
+    CHECK(exists(".config/lordos/settings.json"));
+    /* nor can a folder take such a name */
+    path(a, ".config/lordos");
+    path(b, ".config/lordos-old");
+    char c2[512];
+    path(c2, "box");
+    CHECK(!rename(a, b));
+    CHECK(fsops_rename(c2, a, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+    CHECK(fsjob_start(c2, a, 1, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+    CHECK(fsjob_start(c2, a, 0, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+    CHECK(!rename(b, a));
+    /* normal folders work as always, the protected path's siblings too */
+    path(a, ".config/plain");
+    CHECK(!fsops_protected_below(a));
+    path(b, ".config/plain2");
+    CHECK(!fsops_rename(a, b, err, sizeof err));
+    CHECK(exists(".config/plain2/a.txt"));
+    CHECK(!fstrash_put(b, err, sizeof err));
+    path(a, ".config/lordos/other.json");
+    CHECK(!fsops_protected_below(a));
+    path(b, ".config/lordos/renamed.json");
+    CHECK(!fsops_rename(a, b, err, sizeof err));
+    path(a, "box");
+    path(b, "box2");
+    CHECK(fsops_rename(a, a, err, sizeof err) == -1);       /* it exists */
+    CHECK(!fsops_rename(a, b, err, sizeof err));
+    /* rename checks both sides itself, whatever its caller resolved, and never replaces a target */
+    path(a, "box2/settings.json");
+    path(b, ".config/autostart/x.desktop");
+    CHECK(fsops_rename(a, b, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+    path(c2, "box2/y.json");
+    CHECK(fsops_rename(b, c2, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+    path(b, ".config");
+    CHECK(fsops_rename(a, b, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+    CHECK(fsops_rename(b, c2, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+    put("box2/y.json", "target");
+    CHECK(fsops_rename(a, c2, err, sizeof err) == -1 && !strncmp(err, "fs.exists", 9));
+    {
+        char got[16] = "";
+        FILE *f = fopen(c2, "r");
+        if (f) { if (!fgets(got, sizeof got, f)) got[0] = 0; fclose(f); }
+        CHECK(!strcmp(got, "target") && exists("box2/settings.json"));
+    }
+    /* a trashed parent from before this check can't come back over the protected path */
+    path(a, ".config/plain3");
+    mkdir(a, 0700);
+    CHECK(!fstrash_put(a, err, sizeof err));
+    {
+        char t[512], info[512];
+        path(t, ".local/share/Trash/files/plain3");
+        path(info, ".local/share/Trash/info/plain3.trashinfo");
+        FILE *f = fopen(info, "w");
+        if (f) {
+            fprintf(f, "[Trash Info]\nPath=%s/.config/lordos\nDeletionDate=2026-01-01T00:00:00\n", H);
+            fclose(f);
+        }
+        path(a, ".config/lordos");
+        path(b, ".config/lordos-kept");
+        CHECK(!rename(a, b));
+        CHECK(fstrash_restore(t, err, sizeof err) == -1 && !strncmp(err, "fs.protected", 12));
+        CHECK(!rename(b, a));
+    }
+    fstrash_empty();
+
+    /* copy a tree with a link and permissions */
+    mkdir(strcat(strcpy(a, H), "/src"), 0750);
+    mkdir(strcat(strcpy(a, H), "/src/sub"), 0700);
+    put("src/a.txt", "hola");
+    put("src/sub/b.txt", "chau");
+    path(a, "src/a.txt");
+    chmod(a, 0640);
+    path(b, "src/link");
+    symlink("a.txt", b);
+    path(a, "src");
+    path(b, "copia");
+    int id = fsjob_start(a, b, 0, err, sizeof err);
+    CHECK(id > 0);
+    wait_job(id);
+    CHECK(exists("copia/a.txt") && exists("copia/sub/b.txt"));
+    struct stat st;
+    path(a, "copia/link");
+    CHECK(!lstat(a, &st) && S_ISLNK(st.st_mode));
+    path(a, "copia/a.txt");
+    CHECK(!stat(a, &st) && (st.st_mode & 0777) == 0640);
+    /* does not overwrite */
+    path(a, "src");
+    path(b, "copia");
+    CHECK(fsjob_start(a, b, 0, err, sizeof err) < 0);
+    /* not into itself */
+    path(b, "src/sub/otra");
+    CHECK(fsjob_start(a, b, 0, err, sizeof err) < 0);
+
+    /* move (same disk: instant rename) */
+    path(a, "copia");
+    path(b, "movida");
+    id = fsjob_start(a, b, 1, err, sizeof err);
+    CHECK(id > 0);
+    wait_job(id);
+    CHECK(!exists("copia") && exists("movida/sub/b.txt"));
+
+    test_move_busy_folder();
+
+    /* Papelera */
+    path(a, "movida");
+    CHECK(fstrash_put(a, err, sizeof err) == 0);
+    CHECK(!exists("movida") && exists(".local/share/Trash/files/movida") && exists(".local/share/Trash/info/movida.trashinfo"));
+    put("doble.txt", "1");
+    path(a, "doble.txt");
+    CHECK(fstrash_put(a, err, sizeof err) == 0);
+    put("doble.txt", "2");
+    CHECK(fstrash_put(a, err, sizeof err) == 0);
+    CHECK(exists(".local/share/Trash/files/doble.txt.2"));
+    trash_n = 0;
+    fstrash_list(count_cb, NULL);
+    CHECK(trash_n == 3);
+    path(a, ".local/share/Trash/files/movida");
+    CHECK(fstrash_restore(a, err, sizeof err) == 0);
+    CHECK(exists("movida/a.txt") && !exists(".local/share/Trash/info/movida.trashinfo"));
+    /* restoring does not overwrite */
+    put("doble.txt", "3");
+    path(a, ".local/share/Trash/files/doble.txt");
+    CHECK(fstrash_restore(a, err, sizeof err) != 0);
+    CHECK(fstrash_remove(a, err, sizeof err) == 0);
+    CHECK(!exists(".local/share/Trash/files/doble.txt"));
+    /* delete only inside the Trash */
+    path(a, "movida");
+    CHECK(fstrash_remove(a, err, sizeof err) != 0 && exists("movida"));
+    path(a, ".local/share/Trash/files/../../../../movida");
+    CHECK(fstrash_remove(a, err, sizeof err) != 0 && exists("movida"));
+    CHECK(fstrash_empty() == 1);
+    trash_n = 0;
+    fstrash_list(count_cb, NULL);
+    CHECK(trash_n == 0);
+
+    /* size, search, recents */
+    FsDu d;
+    path(a, "src");
+    fs_du(a, 500, &d);
+    CHECK(d.complete && d.files >= 2 && d.size >= 8);
+    hits = 0;
+    fs_search(H, "B.TXT", 50, 8, hit_cb, NULL);
+    CHECK(hits == 2);                       /* src/sub/b.txt and movida/sub/b.txt */
+    hits = 0;
+    fs_recent(10, 1, hit_cb, NULL);
+    CHECK(hits >= 3);
+
+    /* a protected path reached through a link (~/.config → another folder): the real folder holds settings.json, which
+     * a lexical check misses and the resolved one sees (a machine's writable share) */
+    {
+        char e[512], l[512], f[600], d[512];
+        snprintf(e, sizeof e, "%s/elsewhere", H); mkdir(e, 0755);
+        snprintf(d, sizeof d, "%s/elsewhere/lordos", H); mkdir(d, 0755);
+        snprintf(f, sizeof f, "%s/settings.json", d);
+        FILE *sf = fopen(f, "w"); if (sf) { fputs("{}", sf); fclose(sf); }
+        char keep[520];
+        snprintf(l, sizeof l, "%s/.config", H);
+        snprintf(keep, sizeof keep, "%s/.config-real", H);
+        rename(l, keep);                                /* the earlier tests' real folder, put back after */
+        if (symlink(e, l)) perror("symlink");
+        CHECK(!fsops_protected(e) && !fsops_protected_below(e));   /* lexically: nothing protected here */
+        CHECK(fsops_protected_resolved(e));             /* resolved: it holds settings.json */
+        CHECK(fsops_protected_resolved(d));
+        /* a protected file not written yet, in a folder reached through the link: still seen where it would be */
+        fsops_protect_file(FSOPS_PF_TERMINAL, "");
+        char tj[600];
+        snprintf(tj, sizeof tj, "%s/.config/lordos/terminal.json", H);
+        fsops_protect_file(FSOPS_PF_TERMINAL, tj);
+        unlink(f);                                      /* settings.json gone too: only the missing file is left */
+        CHECK(fsops_protected_resolved(d));
+        CHECK(fsops_protected_resolved(e));
+        fsops_protect_file(FSOPS_PF_TERMINAL, "");
+        snprintf(d, sizeof d, "%s/Plain", H); mkdir(d, 0755);
+        CHECK(!fsops_protected_resolved(d));
+        unlink(l);
+        rename(keep, l);
+    }
+
+    /* a copy's source outside the home (GitHub #188: Thunderbird drops a message as a file it wrote to /tmp): a regular
+     * file where reading is allowed, never a folder (it could hold a mount reading leaves out) nor a link */
+    {
+        char od[300], f[400], sub[400], ln[400], out[PATH_MAX + 300];
+        snprintf(od, sizeof od, "%s-out", H);
+        mkdir(od, 0755);
+        snprintf(f, sizeof f, "%s/DnD test.eml", od);
+        FILE *fp = fopen(f, "w");
+        if (fp) { fputs("Subject: dnd\n\nbody\n", fp); fclose(fp); }
+        snprintf(sub, sizeof sub, "%s/folder", od);
+        mkdir(sub, 0755);
+        snprintf(ln, sizeof ln, "%s/link.eml", od);
+        CHECK(symlink(f, ln) == 0);
+        CHECK(fsops_resolve_copy_source(f, out, sizeof out, NULL) == 1 && !strcmp(out, f));
+        CHECK(fsops_resolve_copy_source(sub, out, sizeof out, NULL) == -1);
+        CHECK(fsops_resolve_copy_source(ln, out, sizeof out, NULL) == -1);
+        CHECK(fsops_resolve_copy_source(od, out, sizeof out, NULL) == -1);
+        CHECK(fsops_resolve_copy_source("/proc/self/environ", out, sizeof out, NULL) == -1);
+        CHECK(fsops_resolve_copy_source("/proc/self/status", out, sizeof out, NULL) == -1);
+        CHECK(fsops_resolve_copy_source("/etc", out, sizeof out, NULL) == -1);
+        CHECK(fsops_resolve_copy_source("relative.eml", out, sizeof out, NULL) != 1);
+        /* the X cookie stays out even as a plain file outside the home */
+        char xa[400];
+        snprintf(xa, sizeof xa, "%s/lord-xauth", od);
+        fp = fopen(xa, "w");
+        if (fp) { fputs("cookie", fp); fclose(fp); }
+        fsops_protect_file(FSOPS_PF_XAUTH, xa);
+        CHECK(fsops_resolve_copy_source(xa, out, sizeof out, NULL) == -1);
+        fsops_protect_file(FSOPS_PF_XAUTH, "");
+        /* in the home: as a destination resolves it (0), a protected folder's file -2 */
+        put("in-home.txt", "x");
+        path(a, "in-home.txt");
+        CHECK(fsops_resolve_copy_source(a, out, sizeof out, NULL) == 0);
+        /* and the copy itself lands in the home */
+        path(b, "DnD test.eml");
+        int id = fsjob_start(f, b, 0, err, sizeof err);
+        CHECK(id >= 0);
+        if (id >= 0) wait_job(id);
+        CHECK(exists("DnD test.eml"));
+        CHECK(lstat(f, &(struct stat){0}) == 0);           /* a copy: the app's file stays */
+        unlink(ln); unlink(f); unlink(xa); rmdir(sub); rmdir(od);
+        path(a, "DnD test.eml"); unlink(a);
+        path(a, "in-home.txt"); unlink(a);
+    }
+
+    /* a name longer than 255 bytes (GitHub #102): refused as a destination, and told apart from "outside the home" */
+    {
+        char longp[PATH_MAX], name[300], out[PATH_MAX + 300];
+        memset(name, 'n', 256); name[256] = 0;
+        snprintf(longp, sizeof longp, "%s/%s", H, name);
+        CHECK(fsops_name_too_long(longp));
+        CHECK(fsops_resolve_target(longp, out, sizeof out, NULL, 0, NULL) == -1);
+        name[255] = 0;
+        snprintf(longp, sizeof longp, "%s/%s", H, name);
+        CHECK(!fsops_name_too_long(longp));
+        CHECK(fsops_resolve_target(longp, out, sizeof out, NULL, 0, NULL) == 0);
+        snprintf(longp, sizeof longp, "%s/%s//", H, name);
+        CHECK(!fsops_name_too_long(longp));               /* trailing slashes don't count */
+        name[255] = 'n'; name[256] = 0;
+        snprintf(longp, sizeof longp, "%s/%s/", H, name);
+        CHECK(fsops_name_too_long(longp));
+        CHECK(fsops_name_too_long(name));                  /* a bare name */
+        CHECK(!fsops_name_too_long("/etc/passwd"));        /* outside the home, short: not this answer */
+        CHECK(!fsops_name_too_long(NULL));
+    }
+
+    /* Hands' action log (hands/handslog.h): closed to lord.fs by its path as written, and by where it really is when
+     * ~/.local/state is a link to a folder elsewhere (security review of the Hands levels) */
+    {
+        char lex[PATH_MAX], out[PATH_MAX + 64], real[PATH_MAX], ln[PATH_MAX], away[] = "/tmp/lord-fsops-handslog-XXXXXX";
+        snprintf(lex, sizeof lex, "%s/.local/state/lordos/hands/actions.log", H);
+        CHECK(fsops_protected(lex) && !fsops_readable(lex));
+        CHECK(mkdtemp(away) != NULL);
+        snprintf(out, sizeof out, "mkdir -p '%s/lordos/hands' '%s/linked' && : > '%s/lordos/hands/actions.log'", away, H, away);
+        if (system(out)) {}
+        snprintf(ln, sizeof ln, "%s/linked/state", H);
+        CHECK(!symlink(away, ln));
+        snprintf(out, sizeof out, "%s/linked/state/lordos/hands", H);
+        CHECK(realpath(out, real) != NULL && strncmp(real, H, strlen(H)) != 0);     /* it really is outside the home */
+        snprintf(out, sizeof out, "%s/actions.log", real);
+        CHECK(fsops_readable(out) && !fsops_protected(out));                        /* the lexical rule alone misses it */
+        fsops_protect_hands(real);
+        CHECK(!fsops_readable(out) && fsops_protected(out) && !fsops_readable(real) && fsops_protected(real));
+        {   /* (2026-12-03) the audit trail's files (hands/handsaudit.h): every stream, every rotated segment, its settings and
+             * the file they are written to first, by the path as written and by the real one */
+            static const char *const names[] = { "audit.jsonl", "audit.1.jsonl", "audit.31.jsonl", "audit-reads.jsonl", "audit-reads.3.jsonl",
+                                                 "audit-control.jsonl", "audit-control.1.jsonl", "audit.conf", "audit.conf.tmp" };
+            for (size_t i = 0; i < sizeof names / sizeof names[0]; i++) {
+                char g[PATH_MAX + 64];
+                snprintf(g, sizeof g, "%s/.local/state/lordos/hands/%s", H, names[i]);
+                CHECK(fsops_protected(g) && !fsops_readable(g));
+                snprintf(g, sizeof g, "%s/%s", real, names[i]);
+                CHECK(fsops_protected(g) && !fsops_readable(g));
+            }
+        }
+        {   /* (step 3) the persistent grant and its token live in the same folder: closed by the real path as well */
+            char g[PATH_MAX + 16];
+            snprintf(g, sizeof g, "%s/grant", real);
+            CHECK(!fsops_readable(g) && fsops_protected(g));
+            snprintf(g, sizeof g, "%s/token", real);
+            CHECK(!fsops_readable(g) && fsops_protected(g));
+            snprintf(g, sizeof g, "%s/token.new", real);
+            CHECK(!fsops_readable(g) && fsops_protected(g));
+        }
+        {   /* the folders above it hold a protected path (the Cleaner's rule), and the resolved gate knows it too */
+            char up[PATH_MAX];
+            snprintf(up, sizeof up, "%s", real);
+            char *sl = strrchr(up, '/');
+            if (sl) *sl = 0;
+            CHECK(fsops_protected_below(up) && !fsops_protected_below(real) && fsops_protected_resolved(up) && fsops_protected_resolved(real));
+        }
+        snprintf(out, sizeof out, "%s-other/x", real);
+        CHECK(fsops_readable(out));                                                 /* a sibling with the same prefix is not it */
+        fsops_protect_hands("relative");
+        snprintf(out, sizeof out, "%s/actions.log", real);
+        CHECK(fsops_readable(out));                                                 /* not a path: cleared */
+        fsops_protect_hands(real);
+        fsops_protect_hands(NULL);
+        CHECK(fsops_readable(out) && fsops_protected(lex));                         /* cleared; the written path still holds */
+        snprintf(out, sizeof out, "rm -rf '%s'", away);
+        if (system(out)) {}
+    }
+
+    char cmd[300];
+    snprintf(cmd, sizeof cmd, "rm -rf '%s'", H);
+    if (system(cmd)) {}
+    printf("fsops-test: %d/%d passed\n", checks - fails, checks);
+    return fails ? 1 : 0;
+}

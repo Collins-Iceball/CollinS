@@ -1,0 +1,20 @@
+{
+  "tray.open": "Avaa",
+  "tray.quit": "Lopeta",
+  "notify.open": "Avaa",
+  "download.done": "Lataus valmis",
+  "download.failed": "Lataus epäonnistui",
+  "chooser.open": "Valitse tiedosto",
+  "chooser.openMany": "Valitse tiedostot",
+  "offline.title": "Ei yhteyttä",
+  "offline.body": "Tämä sovellus ei tavoittanut sivustoaan. Se yrittää itse uudelleen heti, kun verkko palaa.",
+  "offline.hint": "Yritä nyt painamalla Ctrl+R.",
+  "inspect.title": "Kehittäjätyökalut ovat päällä",
+  "inspect.body": "Ne avautuivat selaimeesi ja pysyvät päällä, kunnes suljet tämän ikkunan.",
+  "inspect.open": "Avaa selaimessa",
+  "inspect.failed": "Kehittäjätyökaluja ei voitu käynnistää",
+  "save.image": "Tallenna kuva",
+  "save.video": "Tallenna video",
+  "save.audio": "Tallenna ääni",
+  "hang.reloaded": "Sivu ei vastannut, ja se ladattiin uudelleen"
+}

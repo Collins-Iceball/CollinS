@@ -1,0 +1,14 @@
+{
+  "openTitle": "«{app}» vol obrir un fitxer",
+  "saveTitle": "«{app}» vol desar un fitxer",
+  "open": "Obre",
+  "save": "Desa",
+  "cancel": "Cancel·la",
+  "up": "Amunt",
+  "name": "Nom",
+  "folder": "Carpeta",
+  "pick.title": "{app} ha cercat «{query}» als teus fitxers",
+  "pick.body": "Marca què pot llegir {app}. Només rep els noms i fragments que marquis aquí, res de la resta.",
+  "pick.none": "No s’ha trobat res. A {app} no se li diu res més.",
+  "pick.share": "Comparteix la selecció ({count})"
+}

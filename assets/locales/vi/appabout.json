@@ -1,0 +1,9 @@
+{
+  "isolated": "Chạy cô lập, trong tiến trình riêng",
+  "linux": "Ứng dụng Linux",
+  "lordos": "Ứng dụng CollinS",
+  "package": "Ứng dụng đã cài (.lpk)",
+  "system": "Ứng dụng hệ thống — một phần của CollinS, được xác minh cùng CollinS",
+  "title": "Giới thiệu {app}",
+  "version": "Phiên bản {v}"
+}

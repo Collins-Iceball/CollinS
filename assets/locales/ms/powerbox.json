@@ -1,0 +1,14 @@
+{
+  "openTitle": "“{app}” mahu membuka fail",
+  "saveTitle": "“{app}” mahu menyimpan fail",
+  "open": "Buka",
+  "save": "Simpan",
+  "cancel": "Batal",
+  "up": "Naik",
+  "name": "Nama",
+  "folder": "Folder",
+  "pick.title": "{app} mencari “{query}” dalam fail anda",
+  "pick.body": "Tandakan apa yang boleh dibaca oleh {app}. Ia hanya menerima nama dan petikan yang anda tandakan di sini, bukan yang lain.",
+  "pick.none": "Tiada apa-apa ditemui. {app} tidak diberitahu apa-apa lagi.",
+  "pick.share": "Kongsi yang Dipilih ({count})"
+}

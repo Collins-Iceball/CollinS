@@ -1,0 +1,20 @@
+{
+  "tray.open": "Obre",
+  "tray.quit": "Surt",
+  "notify.open": "Obre",
+  "download.done": "Baixada completada",
+  "download.failed": "No s’ha pogut baixar",
+  "chooser.open": "Tria un fitxer",
+  "chooser.openMany": "Tria fitxers",
+  "offline.title": "Sense connexió",
+  "offline.body": "Aquesta aplicació no ha pogut arribar al seu lloc. Ho tornarà a provar sola tan bon punt torni la xarxa.",
+  "offline.hint": "Premeu Ctrl+R per provar-ho ara.",
+  "inspect.title": "Eines per a desenvolupadors activades",
+  "inspect.body": "S'han obert al navegador i continuen actives fins que tanquis aquesta finestra.",
+  "inspect.open": "Obre al navegador",
+  "inspect.failed": "No s'han pogut iniciar les eines per a desenvolupadors",
+  "save.image": "Desa la imatge",
+  "save.video": "Desa el vídeo",
+  "save.audio": "Desa l'àudio",
+  "hang.reloaded": "La pàgina no responia i s'ha tornat a carregar"
+}

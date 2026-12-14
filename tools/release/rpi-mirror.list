@@ -1,0 +1,56 @@
+# rpi-mirror.list — the Raspberry Pi packages LordOS mirrors into its own APT repository (arm64 only):
+# the bootloader EEPROM updater and exactly what its Depends need that Debian 13 does not have.
+# docs/UPDATES.md, "Raspberry Pi firmware packages". Imported by `tools/release/apt-repo.sh build
+# <target> --rpi …`, which accepts a file only if its SHA-256 is the one below AND the one in
+# Raspberry Pi's signed index (InRelease, key tools/release/raspberrypi-archive-keyring.pgp,
+# fingerprint CF8A 1AF5 02A2 AA2D 763B  AE7E 82B1 2992 7FA3 303E). A new upstream version is a new
+# line here (the old one may stay: the pool only grows), reviewed like any other change.
+#
+# Architecture "source" pins a source package by the SHA-256 of its .dsc: the .dsc and the files it
+# lists (checked against Raspberry Pi's signed Sources index) go to pool/rpi/source/, unindexed, so the
+# source of every copyleft package we mirror (MPL-2.0 kms++) is offered next to its binaries, and so is
+# the source of Raspberry Pi's FFmpeg, whose binaries are in the Pi 5 image.
+#
+# package            version                      arch   sha256 (of the .deb)                                             licence (debian/copyright)
+rpi-eeprom           28.34-1                      all    7c0be1a22e9fb6e947a3f438faa588222453ad1cf1b1c985d747a49187aa2a1f  scripts BSD-3; bootloader images: Raspberry Pi licence (unmodified binaries, for Raspberry Pi devices)
+raspi-utils          20260626-1                   all    2bdb73a551a1a3c155303d1b3486ae8ed1858729e4b1b85f791ae987e1d278b6  BSD-3-Clause
+raspi-utils-core     20260626-1                   arm64  3df579a81d76081e283409840beb9b1df26a9487c50aef95293743a4ba689fb9  BSD-3-Clause
+raspi-utils-dt       20260626-1                   arm64  068adfdf78097ca0429da2adac0f35769e217e8db20045c0090536e690b2d606  BSD-3-Clause
+raspi-utils-eeprom   20260626-1                   arm64  276832e9247838114cfb251a71750b4eeb878934a16af60a78db07cc8a483f01  BSD-3-Clause
+raspi-utils-otp      20260626-1                   all    a11c106825fbdc5e664ebe30f6fff32c049931e976a8eb58edba8156fb88d0e8  BSD-3-Clause
+raspinfo             20260626-1                   all    3d926e453d15779abe6df66164d71a205353d700d8a93a0c46dba752a96d2867  BSD-3-Clause
+libgpiolib0          20260626-1                   arm64  594956f65e16d1fcbfd7b76046e11800ff12c0784936ed6fc3b792e707cee8f9  BSD-3-Clause
+libdtovl0            20260626-1                   arm64  4b81f914be83ca68cba2da4d8d4d70bdfe3ee9b3006b7e049e86c46d29968225  BSD-3-Clause
+kms++-utils          0~git20250807.1813ada-1      arm64  a4c2cfe1d6e9458d43c508344c2516b672033135d373392a646a3084fbcc7f11  MPL-2.0 (source: archive.raspberrypi.com deb-src kms++)
+libkms++0            0~git20250807.1813ada-1      arm64  1a22a36750d8133c1f30868c18c22ab3d5ac526f4183bfb050a34ee1c46da8db  MPL-2.0 (source: archive.raspberrypi.com deb-src kms++)
+kms++                0~git20250807.1813ada-1      source a450a5140a582b7d6c720af2b131b589f9a30064aa8529927b3feba69e028413  MPL-2.0 (the source of kms++-utils and libkms++0 above)
+ffmpeg               8:7.1.5-0+deb13u1+rpt2       source e19eb40b717da1ebdee3ed7aba72f19a7d01fd613cf75058ef20ab24334c022d  LGPL-2.1+ / GPL-2+ (Pi image, source offer)
+#
+# The GPL sources of the Raspberry Pi image (0.8.8; docs/SOURCE-OFFER.md): Raspberry Pi's kernel (the Pi 4
+# kernel linux-image-6.18.50+rpt-rpi-v8 and its modules), the firmware the kernel loads, and the kernel hook.
+# Raspberry Pi's signed index keeps only the newest version of each source; "source-pool" pins an older one
+# its pool still has: the .dsc's SHA-256 below was read on 2026-11-15 from the pool over https, and every
+# other file is accepted by the .dsc's own checksums. Checked independently on 2026-11-15: linux's
+# .orig.tar.xz is kernel.org's linux-6.18.50.tar.xz (d2fc041d…, cdn.kernel.org sha256sums.asc), and
+# firmware-nonfree's is the one Raspberry Pi's signed index lists for +rpt2 (210af28f…); only the two .dsc
+# and .debian.tar.xz files rest on the recorded pin (the .dsc are signed by Raspberry Pi's uploaders, whose
+# keys LordOS doesn't pin).
+linux                1:6.18.50-1+rpt1             source-pool 3d49184a38ee5c6dab095ef583c6397e3cb2149ceb102d58f81950969f03b252  GPL-2 (the Raspberry Pi kernel in the 0.8.8 Pi image)
+firmware-nonfree     1:20260519-1~bpo13+1+rpt1    source-pool 0992ac52b89c996788902686eb0a02ba91eee232d706fd57b85d9e2b6169bf70  firmware under each vendor's licence, some GPL-2 (debian/copyright; 0.8.8 Pi image)
+raspi-firmware       1:1.20260915-1               source be84cbd9a4ea1601ed70f6c7e318b1679f7b4b0658a570931cb177b6d091ab9f  boot/* Raspberry Pi/Broadcom binary licence, debian/* GPL-2+ (kernel hook; 0.8.8 Pi image)
+# 0.8.10 Pi image: Raspberry Pi's kernel for the Pi 4 and its firmware moved on; both .dsc read from Raspberry Pi's
+# signed Sources index (InRelease verified, Sources.gz SHA-256 3794e117…) on 2026-12-07.
+linux                1:6.18.65-1+rpt1             source 34b35beecd613e05b5474f9ef33f48f6cd233e86d119d5bcd1aa97de59ab29b8  GPL-2 (the Raspberry Pi kernel in the 0.8.10 Pi image)
+firmware-nonfree     1:20260519-1~bpo13+1+rpt3    source cd90eae82844e1f963119c76f22a3aeec63e49f6677c5a7a2a1da67bbe1db1f4  firmware under each vendor's licence, some GPL-2 (debian/copyright; 0.8.10 Pi image)
+#
+# Architecture "tarball": the LordOS Raspberry Pi kernel (tools/rpi/build-kernel.sh), Raspberry Pi's tree at
+# the commit it was built from, pinned by URL and SHA-256, published with tools/rpi/kernel/<name>_<version>/
+# (the exact .config, the build script, SOURCE) as pool/rpi/source/l/<name>/. One line per kernel revision;
+# revisions built from the same commit share the tarball (same file, same SHA-256). Every revision's files land
+# in that one folder, so since revision 4 their names carry the kernel release (SOURCE-<release>,
+# build-kernel-<release>.sh); apt-repo.sh refuses two revisions with one name and different contents.
+#
+# package              version            arch    sha256 (of the tarball)                                            url  licence
+linux-lordos-rpi-2712  6.18.57-3+lordos   tarball d56a9ef72764b5a9af7eb77ef9a5d3866a2b6068ec35700b43e1df0eb6a2fdf3  https://codeload.github.com/raspberrypi/linux/tar.gz/234188315037848e5b07d65b85d38edc64095caa  GPL-2.0 (raspberrypi/linux 234188315037, 0.8.4 to 0.8.8 Pi images)
+linux-lordos-rpi-2712  6.18.57-4+lordos   tarball d56a9ef72764b5a9af7eb77ef9a5d3866a2b6068ec35700b43e1df0eb6a2fdf3  https://codeload.github.com/raspberrypi/linux/tar.gz/234188315037848e5b07d65b85d38edc64095caa  GPL-2.0 (raspberrypi/linux 234188315037, with v4l2loopback v0.15.4; 0.8.10 Pi image)
+v4l2loopback           0.15.4             tarball de8a144146c3322bc1a882ecc60e6eec8a33e5aa4c46e07d8357e21547e1c11d  https://codeload.github.com/umlaeute/v4l2loopback/tar.gz/0f9ee86760b7f2bea174b7e3e7a1d38845da0ab4  GPL-2.0 (umlaeute/v4l2loopback v0.15.4, the module in 6.18.57-4+lordos; folder tools/rpi/kernel/v4l2loopback_0.15.4/)

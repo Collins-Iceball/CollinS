@@ -1,0 +1,9 @@
+{
+  "isolated": "Berjalan terisolasi, dalam prosesnya sendiri",
+  "linux": "Aplikasi Linux",
+  "lordos": "Aplikasi CollinS",
+  "package": "Aplikasi terinstal (.lpk)",
+  "system": "Aplikasi sistem — bagian dari CollinS, diverifikasi bersamanya",
+  "title": "Tentang {app}",
+  "version": "Versi {v}"
+}

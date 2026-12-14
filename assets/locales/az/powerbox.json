@@ -1,0 +1,14 @@
+{
+  "openTitle": "“{app}” fayl açmaq istəyir",
+  "saveTitle": "“{app}” fayl saxlamaq istəyir",
+  "open": "Aç",
+  "save": "Yadda saxla",
+  "cancel": "Ləğv et",
+  "up": "Yuxarı",
+  "name": "Ad",
+  "folder": "Qovluq",
+  "pick.title": "{app} fayllarınızda “{query}” axtardı",
+  "pick.body": "{app} tətbiqinin nəyi oxuya biləcəyini işarələyin. O yalnız burada işarələdiyiniz adları və parçaları alır, qalanını yox.",
+  "pick.none": "Heç nə tapılmadı. {app} başqa heç nə öyrənmir.",
+  "pick.share": "Seçilənləri paylaş ({count})"
+}

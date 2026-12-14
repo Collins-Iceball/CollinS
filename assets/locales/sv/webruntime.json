@@ -1,0 +1,20 @@
+{
+  "tray.open": "Öppna",
+  "tray.quit": "Avsluta",
+  "notify.open": "Öppna",
+  "download.done": "Nedladdningen är klar",
+  "download.failed": "Nedladdningen misslyckades",
+  "chooser.open": "Välj en fil",
+  "chooser.openMany": "Välj filer",
+  "offline.title": "Ingen anslutning",
+  "offline.body": "Appen kunde inte nå sin webbplats. Den försöker igen av sig själv så snart nätverket är tillbaka.",
+  "offline.hint": "Tryck på Ctrl+R för att försöka nu.",
+  "inspect.title": "Utvecklarverktygen är på",
+  "inspect.body": "De öppnades i din webbläsare och är på tills du stänger det här fönstret.",
+  "inspect.open": "Öppna i webbläsaren",
+  "inspect.failed": "Utvecklarverktygen kunde inte starta",
+  "save.image": "Spara bild",
+  "save.video": "Spara video",
+  "save.audio": "Spara ljud",
+  "hang.reloaded": "Sidan svarade inte och lästes in igen"
+}

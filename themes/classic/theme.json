@@ -1,0 +1,13 @@
+{
+  "name": "Classic",
+  "description": "A centered taskbar with a start menu, quick settings, a notification panel, window snapping and a task view.",
+  "author": "Federico Pereira",
+  "email": "fpereira@iperfex.com",
+  "organization": "IPERFEX",
+  "license": "MIT",
+  "supports": ["accent", "transparency", "windowButtonSize", "windowButtonSide", "windowMenuTiling", "snap", "browserTabs", "taskbar", "menuBar", "windowMenu", "desktopIcons", "fullscreenDesktops"],
+  "windowMenu": { "opener": ["icon", "titlebarRightClick", "altSpace"], "linuxMenuRow": false },
+  "windowButtonsDefault": "right",
+  "wallpaper": { "id": "royal-waves" },
+  "desktopIcons": {"default": true, "places": ["home", "trash"]}
+}

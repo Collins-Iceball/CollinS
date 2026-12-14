@@ -1,0 +1,20 @@
+{
+  "tray.open": "Abrir",
+  "tray.quit": "Sair",
+  "notify.open": "Abrir",
+  "download.done": "Download concluído",
+  "download.failed": "Não foi possível baixar",
+  "chooser.open": "Escolha um arquivo",
+  "chooser.openMany": "Escolha arquivos",
+  "offline.title": "Sem conexão",
+  "offline.body": "Este app não conseguiu acessar o site. Ele tentará de novo sozinho assim que a rede voltar.",
+  "offline.hint": "Pressione Ctrl+R para tentar agora.",
+  "inspect.title": "Ferramentas de desenvolvedor ativadas",
+  "inspect.body": "Elas abriram no seu navegador e ficam ativas até você fechar esta janela.",
+  "inspect.open": "Abrir no navegador",
+  "inspect.failed": "Não foi possível iniciar as ferramentas de desenvolvedor",
+  "save.image": "Salvar imagem",
+  "save.video": "Salvar vídeo",
+  "save.audio": "Salvar áudio",
+  "hang.reloaded": "A página não respondia e foi carregada de novo"
+}

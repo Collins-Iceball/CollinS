@@ -1,0 +1,20 @@
+{
+  "id": "backup",
+  "version": "0.8.7",
+  "name": "Backups",
+  "description": "Scheduled backups of the home folder to an external disk or a folder, with restore by date",
+  "size": [
+    980,
+    640
+  ],
+  "minSize": [
+    480,
+    360
+  ],
+  "dock": false,
+  "permissions": [
+    "files:read",
+    "backup:configure"
+  ],
+  "category": "System"
+}

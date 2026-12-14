@@ -1,0 +1,828 @@
+/* portal_cast_test.c — the ScreenCast restore token, the Screenshot portal (Screenshot and PickColor) and the
+ * FileChooser's lending to Flatpak apps (src/ui/portal.c; approved by the maintainer 2026-11-22) over a private session
+ * bus: a second connection plays the app, stubs stand in for the shell (hw_emit), lord-screencast (cast_begin), the
+ * pictures (portalshot.c) and the lending (fplend.c). Run by tests/run_suites.sh under dbus-run-session. */
+#include "../src/ui/portal.h"
+#include "../src/ui/webask.h"
+#include "../src/ui/webalive.h"
+#include "../src/vault/dbus.h"
+#include "../src/fplend.h"
+#include "../src/cast/castproto.h"
+#include <poll.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+static int fails, passes;
+#define CHECK(x) do { if (!(x)) { printf("FAIL %s:%d: %s\n", __FILE__, __LINE__, #x); fails++; } else passes++; } while (0)
+
+static char last_kind[64], last_json[8192];
+static int emits_cast, emits_shot, emits_taken, emits_note, emits_note_close;
+void hw_emit(const char *kind, const char *json) {
+    snprintf(last_kind, sizeof last_kind, "%s", kind);
+    snprintf(last_json, sizeof last_json, "%s", json);
+    emits_cast += !strcmp(kind, "portal-cast");
+    emits_shot += !strcmp(kind, "portal-shot");
+    emits_note += !strcmp(kind, "notify");
+    emits_note_close += !strcmp(kind, "notify-close");
+    emits_taken += !strcmp(kind, "portal-shot-taken");
+}
+int wl_focus_pid(void) { return 0; }
+int wl_foreign_surface(const char *h) { (void)h; return 0; }
+static const char *fake_app = "flatpak:org.chromium.Chromium";
+static int screen_blocked;
+int appid_of_pid(unsigned pid, char *out, size_t n) { (void)pid; if (!fake_app) return 1; snprintf(out, n, "%s", fake_app); return 0; }
+int appid_running(int (*match)(const char *app, void *u), void *u) { (void)match; (void)u; return 0; }
+/* only to name an unknown caller in the indicator (sec/appid.h): nothing here */
+int appid_of_lineage(unsigned pid, char *out, size_t n) { (void)pid; if (n) out[0] = 0; return -1; }
+int appid_exe_name(unsigned pid, char *out, size_t n) { (void)pid; if (n) out[0] = 0; return -1; }
+int restrict_blocks(const char *fwid, uint32_t flag) { (void)fwid; (void)flag; return screen_blocked; }
+int cast_available(void) { return 1; }
+static int begun, begun_n, begun_id;
+static CastSource begun_src[4];
+int cast_begin(int id, const CastSource *src, int n, int cursor_embedded) {
+    (void)cursor_embedded;
+    begun++;
+    begun_id = id;
+    begun_n = n;
+    memcpy(begun_src, src, sizeof src[0] * (size_t)n);
+    return 0;
+}
+void cast_end(int id) { (void)id; }
+int cast_remote(int id, uint32_t req) { (void)id; (void)req; return -1; }
+void cast_shown(int id) { (void)id; }
+int cast_thumb(const CastSource *src, int max) { (void)src; (void)max; return 0; }
+/* the pictures: recorded; the test says when the file is there */
+static int captured;
+static char captured_path[512];
+static int captured_area;
+int portal_shot_capture(int tag, const CastSource *src, const int *area, const char *path) {
+    (void)tag; (void)src;
+    captured++;
+    captured_area = area != NULL;
+    snprintf(captured_path, sizeof captured_path, "%s", path);
+    return 0;
+}
+int portal_shot_pixel(const CastSource *src, int x, int y, double rgb[3]) { (void)src; rgb[0] = x / 100.0; rgb[1] = y / 100.0; rgb[2] = 1; return 0; }
+/* lending: a Flatpak caller gets the lent path */
+static int lent;
+int fplend_lend(unsigned pid, const char *path, int kind, char *out, size_t n) {
+    (void)pid;
+    if (!fake_app || strncmp(fake_app, "flatpak:", 8)) return 1;
+    lent++;
+    const char *b = strrchr(path, '/');
+    snprintf(out, n, "/run/flatpak/app/org.example.App/doc/%032d/%s", kind, b ? b + 1 : path);
+    return 0;
+}
+void webask_attach(DConn *c) { (void)c; }
+void webask_call(DConn *c, const DMsg *m) { (void)c; (void)m; }
+int webask_reply(DConn *c, const DMsg *m) { (void)c; (void)m; return 0; }
+void webalive_attach(DConn *c) { (void)c; }
+void webalive_lost(void) {}
+int webalive_reply(const DMsg *m) { (void)m; return 0; }
+void webask_gone(const char *name) { (void)name; }
+void webask_appeared(const char *name) { (void)name; }
+void webask_lost(void) {}
+/* alma's org.lordos.Writing1 (ui/writebus.c) is not under test here */
+void writebus_call(DConn *c, const DMsg *m) { (void)c; (void)m; }
+int writebus_reply(DConn *c, const DMsg *m) { (void)c; (void)m; return 0; }
+void writebus_gone(const char *name) { (void)name; }
+void writebus_lost(void) {}
+/* Hands' org.lordos.Hands1 (ui/handsbus.c) is not under test here */
+void handsbus_call(DConn *c, const DMsg *m) { (void)c; (void)m; }
+int handsbus_reply(DConn *c, const DMsg *m) { (void)c; (void)m; return 0; }
+void handsbus_gone(const char *name) { (void)name; }
+void handsbus_lost(void) {}
+
+static DConn app;
+typedef struct { char member[64], path[400], token[64], uri[512], session[400]; uint32_t code, persist; int has_color; double color[3]; } Got;
+static Got got[64];
+static int ngot;
+
+static double get_double(DRd *r) { uint64_t u = dr_u64(r); double d; memcpy(&d, &u, 8); return d; }
+
+static void pump(int ms) {
+    for (int left = ms; left > 0; left -= 10) {
+        struct pollfd p[2] = { { portal_fd(), POLLIN | (portal_wants_write() ? POLLOUT : 0), 0 }, { app.fd, POLLIN, 0 } };
+        poll(p, 2, 10);
+        portal_dispatch();
+        DMsg m;
+        while (dbus_next(&app, &m) == 1) {
+            if (ngot < 64 && m.type == DBUS_SIGNAL && m.sig && !strcmp(m.sig, "ua{sv}")) {
+                Got *g = &got[ngot++];
+                memset(g, 0, sizeof *g);
+                snprintf(g->member, sizeof g->member, "%s", m.member ? m.member : "");
+                snprintf(g->path, sizeof g->path, "%s", m.path ? m.path : "");
+                DRd r;
+                dr_init(&r, &m);
+                g->code = dr_u32(&r);
+                size_t end = dr_arr(&r, 8);
+                while (!r.err && dr_more(&r, end)) {
+                    dr_struct(&r);
+                    const char *k = dr_str(&r, NULL), *sig = dr_variant(&r);
+                    if (!strcmp(k, "restore_token") && !strcmp(sig, "s")) snprintf(g->token, sizeof g->token, "%s", dr_str(&r, NULL));
+                    else if (!strcmp(k, "persist_mode") && !strcmp(sig, "u")) g->persist = dr_u32(&r);
+                    else if (!strcmp(k, "uri") && !strcmp(sig, "s")) snprintf(g->uri, sizeof g->uri, "%s", dr_str(&r, NULL));
+                    else if (!strcmp(k, "session_handle") && !strcmp(sig, "s")) snprintf(g->session, sizeof g->session, "%s", dr_str(&r, NULL));
+                    else if (!strcmp(k, "uris") && !strcmp(sig, "as")) {
+                        size_t e2 = dr_arr(&r, 4);
+                        while (!r.err && dr_more(&r, e2)) { const char *u = dr_str(&r, NULL); if (!g->uri[0]) snprintf(g->uri, sizeof g->uri, "%s", u); }
+                    } else if (!strcmp(k, "color") && !strcmp(sig, "(ddd)")) {
+                        dr_struct(&r);
+                        for (int i = 0; i < 3; i++) g->color[i] = get_double(&r);
+                        g->has_color = 1;
+                    } else dr_skip(&r, sig);
+                }
+            }
+            dbus_msg_free(&m);
+        }
+        dbus_flush(&app);
+    }
+}
+
+static Got *last_response(void) {
+    for (int i = ngot; i-- > 0;) if (!strcmp(got[i].member, "Response")) return &got[i];
+    return NULL;
+}
+
+static void call(const char *iface, const char *member, const char *sig, DBuf *b, char *reply_path, char *err) {
+    DHdr h = { .type = DBUS_CALL, .path = "/org/freedesktop/portal/desktop", .iface = iface, .member = member,
+               .dest = "org.freedesktop.portal.Desktop", .sig = sig };
+    uint32_t s = dbus_send(&app, &h, b);
+    dbus_flush(&app);
+    if (reply_path) reply_path[0] = 0;
+    if (err) err[0] = 0;
+    for (int left = 2000; left > 0; left -= 10) {
+        struct pollfd p[2] = { { portal_fd(), POLLIN | (portal_wants_write() ? POLLOUT : 0), 0 }, { app.fd, POLLIN, 0 } };
+        poll(p, 2, 10);
+        portal_dispatch();
+        DMsg m;
+        while (dbus_next(&app, &m) == 1) {
+            if ((m.type == DBUS_RETURN || m.type == DBUS_ERROR) && m.reply_serial == s) {
+                if (m.type == DBUS_ERROR) { if (err) snprintf(err, 128, "%s", m.error ? m.error : "?"); }
+                else if (reply_path && m.sig && !strcmp(m.sig, "o")) { DRd r; dr_init(&r, &m); snprintf(reply_path, 400, "%s", dr_str(&r, NULL)); }
+                dbus_msg_free(&m);
+                pump(150);
+                return;
+            }
+            dbus_msg_free(&m);
+        }
+    }
+}
+
+/* the version property of an interface served at the portal's object (org.freedesktop.DBus.Properties.Get), or -1 */
+static long prop_version(const char *iface) {
+    DBuf b; dw_init(&b);
+    dw_str(&b, iface);
+    dw_str(&b, "version");
+    DHdr h = { .type = DBUS_CALL, .path = "/org/freedesktop/portal/desktop", .iface = "org.freedesktop.DBus.Properties", .member = "Get",
+               .dest = "org.freedesktop.portal.Desktop", .sig = "ss" };
+    uint32_t s = dbus_send(&app, &h, &b);
+    dw_free(&b);
+    dbus_flush(&app);
+    long v = -1;
+    for (int left = 2000; left > 0 && v < 0; left -= 10) {
+        struct pollfd p[2] = { { portal_fd(), POLLIN | (portal_wants_write() ? POLLOUT : 0), 0 }, { app.fd, POLLIN, 0 } };
+        poll(p, 2, 10);
+        portal_dispatch();
+        DMsg m;
+        while (dbus_next(&app, &m) == 1) {
+            if (m.type == DBUS_RETURN && m.reply_serial == s && m.sig && !strcmp(m.sig, "v")) {
+                DRd r; dr_init(&r, &m);
+                const char *sig = dr_variant(&r);
+                if (!r.err && sig && !strcmp(sig, "u")) v = dr_u32(&r);
+            } else if (m.type == DBUS_ERROR && m.reply_serial == s) v = -2;
+            dbus_msg_free(&m);
+        }
+    }
+    return v;
+}
+
+static void opt_s(DBuf *b, const char *k, const char *v) { dw_struct(b); dw_str(b, k); dw_variant(b, "s"); dw_str(b, v); }
+static void opt_u(DBuf *b, const char *k, uint32_t v) { dw_struct(b); dw_str(b, k); dw_variant(b, "u"); dw_u32(b, v); }
+
+static void add_match(void) {
+    DBuf b; dw_init(&b);
+    dw_str(&b, "type='signal',interface='org.freedesktop.portal.Request'");
+    DHdr h = { .type = DBUS_CALL, .path = "/org/freedesktop/DBus", .iface = "org.freedesktop.DBus", .member = "AddMatch", .dest = "org.freedesktop.DBus", .sig = "s" };
+    dbus_send(&app, &h, &b); dw_free(&b);
+    dbus_flush(&app);
+}
+
+static int json_id(void) { const char *p = strstr(last_json, "\"id\":"); return p ? atoi(p + 5) : 0; }
+
+/* CreateSession + SelectSources (monitor, persist 2, the restore token if any) + Start: the session's path */
+static void cast_start(const char *stoken, const char *restore, char *session) {
+    char req[400], err[128];
+    DBuf b; dw_init(&b);
+    size_t a = dw_arr_begin(&b, 8);
+    opt_s(&b, "handle_token", "c1");
+    opt_s(&b, "session_handle_token", stoken);
+    dw_arr_end(&b, a);
+    ngot = 0;
+    call("org.freedesktop.portal.ScreenCast", "CreateSession", "a{sv}", &b, req, err);
+    dw_free(&b);
+    Got *g = last_response();
+    snprintf(session, 400, "%s", g ? g->session : "");
+    dw_init(&b);
+    dw_str(&b, session);
+    a = dw_arr_begin(&b, 8);
+    opt_s(&b, "handle_token", "c2");
+    opt_u(&b, "types", 1);
+    opt_u(&b, "persist_mode", 2);
+    if (restore) opt_s(&b, "restore_token", restore);
+    dw_arr_end(&b, a);
+    call("org.freedesktop.portal.ScreenCast", "SelectSources", "oa{sv}", &b, req, err);
+    dw_free(&b);
+    dw_init(&b);
+    dw_str(&b, session);
+    dw_str(&b, "");
+    a = dw_arr_begin(&b, 8);
+    opt_s(&b, "handle_token", "c3");
+    dw_arr_end(&b, a);
+    ngot = 0;
+    call("org.freedesktop.portal.ScreenCast", "Start", "osa{sv}", &b, req, err);
+    dw_free(&b);
+    pump(200);
+}
+
+static void session_close(const char *session) {
+    DHdr h = { .type = DBUS_CALL, .path = session, .iface = "org.freedesktop.portal.Session", .member = "Close",
+               .dest = "org.freedesktop.portal.Desktop", .sig = NULL };
+    dbus_send(&app, &h, NULL);
+    dbus_flush(&app);
+    pump(150);
+}
+
+/* a share the person picks (the monitor), started: its session id, and the restore token in Start's answer */
+static int shared(const char *stoken, char *session, char *token) {
+    cast_start(stoken, NULL, session);
+    int id = json_id();
+    portal_cast_chosen(id, &(CastSource){ .kind = CAST_SRC_MONITOR, .display = 51 }, 1);
+    ngot = 0;
+    portal_cast_streams(id, &(CastStreamInfo){ .node = 40, .w = 1440, .h = 900, .kind = CAST_SRC_MONITOR }, 1);
+    pump(100);
+    Got *g = last_response();
+    snprintf(token, 64, "%s", g ? g->token : "");
+    return id;
+}
+
+/* a session with token: 1 when it went to the chooser (then cancelled), 0 when the token started it (then closed) */
+static int asks_again(const char *stoken, const char *token) {
+    char s[400];
+    emits_cast = 0;
+    int was = begun;
+    cast_start(stoken, token, s);
+    int chooser = emits_cast == 1 && begun == was;
+    if (chooser) portal_cast_chosen(json_id(), NULL, 0);
+    session_close(s);
+    return chooser;
+}
+
+static void shot_call(const char *member) {
+    char req[400], err[128];
+    DBuf b; dw_init(&b);
+    dw_str(&b, "");
+    size_t a = dw_arr_begin(&b, 8);
+    opt_s(&b, "handle_token", "s1");
+    dw_arr_end(&b, a);
+    ngot = 0;
+    call("org.freedesktop.portal.Screenshot", member, "sa{sv}", &b, req, err);
+    dw_free(&b);
+    pump(150);
+}
+
+/* ---- org.freedesktop.portal.Notification (approved 2026-11-27 with limits) ---- */
+static void note_opt_s(DBuf *b, const char *k, const char *v) { dw_struct(b); dw_str(b, k); dw_variant(b, "s"); dw_str(b, v); }
+static void note_button(DBuf *b, const char *label, const char *action, const char *target) {
+    size_t a = dw_arr_begin(b, 8);
+    if (label) note_opt_s(b, "label", label);
+    if (action) note_opt_s(b, "action", action);
+    if (target) note_opt_s(b, "target", target);
+    dw_arr_end(b, a);
+}
+/* AddNotification(id, { title, body, priority, default-action, icon, buttons }) */
+static void note_add(const char *id, const char *title, int buttons, char *err) {
+    DBuf b; dw_init(&b);
+    dw_str(&b, id);
+    size_t a = dw_arr_begin(&b, 8);
+    note_opt_s(&b, "title", title);
+    note_opt_s(&b, "body", "line one\nline two\x07");
+    note_opt_s(&b, "priority", "urgent");
+    note_opt_s(&b, "default-action", "app.open");
+    /* an icon the app sends is read past: the shell draws its export's */
+    dw_struct(&b); dw_str(&b, "icon"); dw_variant(&b, "(sv)"); dw_struct(&b); dw_str(&b, "file"); dw_variant(&b, "s"); dw_str(&b, "/etc/shadow");
+    if (buttons) {
+        dw_struct(&b); dw_str(&b, "buttons"); dw_variant(&b, "aa{sv}");
+        size_t ba = dw_arr_begin(&b, 4);
+        note_button(&b, "Reply", "app.reply", "evil");
+        note_button(&b, "Mark\x01 read", "app.read", NULL);
+        note_button(&b, "Run", "bad action!", NULL);       /* not an action name: dropped */
+        note_button(&b, NULL, "app.nolabel", NULL);        /* no label: dropped */
+        note_button(&b, "Four", "app.four", NULL);
+        note_button(&b, "Five", "app.five", NULL);         /* past three: dropped */
+        dw_arr_end(&b, ba);
+    }
+    dw_arr_end(&b, a);
+    call("org.freedesktop.portal.Notification", "AddNotification", "sa{sv}", &b, NULL, err);
+    dw_free(&b);
+    pump(150);
+}
+static int note_id(void) { const char *p = strstr(last_json, "\"id\":"); return p ? atoi(p + 5) : 0; }
+
+static void test_notification(void) {
+    char err[128];
+    CHECK(prop_version("org.freedesktop.portal.Notification") == 1);
+    /* a Flatpak app's: shown with its verified id, plain text, the default action and three buttons by index */
+    fake_app = "flatpak:org.example.Notes";
+    screen_blocked = 0;
+    emits_note = 0;
+    note_add("chat-1", "Hello\x1b[31m", 1, err);
+    CHECK(!err[0] && emits_note == 1);
+    CHECK(strstr(last_json, "\"flatpak\":\"org.example.Notes\"") && strstr(last_json, "\"portal\":true") && strstr(last_json, "\"urgency\":2"));
+    CHECK(strstr(last_json, "\"title\":\"Hello [31m\"") && strstr(last_json, "line one\\u000aline two "));
+    CHECK(strstr(last_json, "[\"default\",\"\"],[\"0\",\"Reply\"],[\"1\",\"Mark  read\"],[\"2\",\"Four\"]]") != NULL);
+    CHECK(!strstr(last_json, "shadow") && !strstr(last_json, "evil") && !strstr(last_json, "bad action") && !strstr(last_json, "Five"));
+    int nid = note_id();
+    CHECK(nid >= 0x40000000);
+    /* the same id again: it replaces, under the same number */
+    note_add("chat-1", "Again", 0, err);
+    CHECK(emits_note == 2 && note_id() == nid && strstr(last_json, "\"replaces\":true") && strstr(last_json, "\"actions\":[[\"default\",\"\"]]"));
+    /* a button: ActionInvoked(app id, id, its action, []) to that connection; the shell sends only the index */
+    note_add("chat-1", "Buttons", 1, err);
+    portal_note_action((uint32_t)nid, "1");
+    int seen = 0;
+    for (int left = 1500; left > 0 && !seen; left -= 10) {
+        struct pollfd p[2] = { { portal_fd(), POLLIN | (portal_wants_write() ? POLLOUT : 0), 0 }, { app.fd, POLLIN, 0 } };
+        poll(p, 2, 10);
+        portal_dispatch();
+        DMsg m;
+        while (dbus_next(&app, &m) == 1) {
+            if (m.type == DBUS_SIGNAL && m.member && !strcmp(m.member, "ActionInvoked") && m.sig && !strcmp(m.sig, "sssav")) {
+                DRd r; dr_init(&r, &m);
+                const char *a = dr_str(&r, NULL), *i = dr_str(&r, NULL), *act = dr_str(&r, NULL);
+                seen = !r.err && !strcmp(a, "org.example.Notes") && !strcmp(i, "chat-1") && !strcmp(act, "app.read") ? 1 : -1;
+            }
+            dbus_msg_free(&m);
+        }
+    }
+    CHECK(seen == 1);
+    portal_note_action((uint32_t)nid, "1");                  /* used: no second signal, no crash */
+    portal_note_action(0x7ffffff0u, "0");                    /* nobody's */
+    /* RemoveNotification: only the connection that added it */
+    note_add("chat-2", "Two", 0, err);
+    int nid2 = note_id();
+    emits_note_close = 0;
+    DBuf b; dw_init(&b); dw_str(&b, "chat-2");
+    call("org.freedesktop.portal.Notification", "RemoveNotification", "s", &b, NULL, err);
+    dw_free(&b);
+    CHECK(!err[0] && emits_note_close == 1 && note_id() == nid2);
+    /* hostile and outside callers */
+    emits_note = 0;
+    note_add("../x", "bad id", 0, err);
+    CHECK(err[0] && emits_note == 0);
+    char longid[80]; memset(longid, 'a', 70); longid[70] = 0;
+    note_add(longid, "long id", 0, err);
+    CHECK(err[0] && emits_note == 0);
+    dw_init(&b); dw_str(&b, "x");
+    call("org.freedesktop.portal.Notification", "AddNotification", "s", &b, NULL, err);
+    dw_free(&b);
+    CHECK(err[0] && emits_note == 0);                        /* not the spec's shape */
+    fake_app = "desktop:org.example.Native";
+    note_add("n", "native", 0, err);
+    CHECK(emits_note == 0);                                  /* no Flatpak app: refused (it has org.freedesktop.Notifications) */
+    fake_app = NULL;
+    note_add("n", "nobody", 0, err);
+    CHECK(emits_note == 0);
+    fake_app = "flatpak:org.example.Notes";
+    screen_blocked = 1;                                       /* the firewall's "no notifications" */
+    note_add("n", "blocked", 0, err);
+    CHECK(emits_note == 0);
+    screen_blocked = 0;
+    portal_note_closed((uint32_t)nid);
+}
+
+/* ---- a button's target (approved 2026-11-28): one short string, back only in that app's ActionInvoked ---- */
+static DConn other;                         /* another program on the bus, listening for every Notification signal */
+static void other_match(void) {
+    DBuf b; dw_init(&b);
+    dw_str(&b, "type='signal',interface='org.freedesktop.portal.Notification'");
+    DHdr h = { .type = DBUS_CALL, .path = "/org/freedesktop/DBus", .iface = "org.freedesktop.DBus", .member = "AddMatch", .dest = "org.freedesktop.DBus", .sig = "s" };
+    dbus_send(&other, &h, &b); dw_free(&b);
+    dbus_flush(&other);
+}
+/* AddNotification(id, { title, buttons }) with up to 4 buttons given as label/action/target triples; a target of
+ * "#u" sends a uint32 instead and "#2" sends two string targets */
+static void note_add_btns(const char *id, int n, const char *const (*btn)[3], char *err) {
+    DBuf b; dw_init(&b);
+    dw_str(&b, id);
+    size_t a = dw_arr_begin(&b, 8);
+    note_opt_s(&b, "title", "Alarm");
+    dw_struct(&b); dw_str(&b, "buttons"); dw_variant(&b, "aa{sv}");
+    size_t ba = dw_arr_begin(&b, 4);
+    for (int i = 0; i < n; i++) {
+        const char *t = btn[i][2];
+        if (t && !strcmp(t, "#u")) {
+            size_t d = dw_arr_begin(&b, 8);
+            note_opt_s(&b, "label", btn[i][0]); note_opt_s(&b, "action", btn[i][1]);
+            dw_struct(&b); dw_str(&b, "target"); dw_variant(&b, "u"); dw_u32(&b, 7);
+            dw_arr_end(&b, d);
+        } else if (t && !strcmp(t, "#2")) {
+            size_t d = dw_arr_begin(&b, 8);
+            note_opt_s(&b, "label", btn[i][0]); note_opt_s(&b, "action", btn[i][1]);
+            note_opt_s(&b, "target", "one"); note_opt_s(&b, "target", "two");
+            dw_arr_end(&b, d);
+        } else note_button(&b, btn[i][0], btn[i][1], t);
+    }
+    dw_arr_end(&b, ba);
+    dw_arr_end(&b, a);
+    call("org.freedesktop.portal.Notification", "AddNotification", "sa{sv}", &b, NULL, err);
+    dw_free(&b);
+    pump(150);
+}
+/* waits for ActionInvoked on the app's connection: 1 with its action and parameter (ntgt: how many; tgt: the first
+ * one's string, "#" when it isn't a string), 0 when none came; *leaked counts any Notification signal `other` got */
+static int note_invoked(char *act, char *tgt, int *ntgt, int *leaked) {
+    int seen = 0;
+    act[0] = tgt[0] = 0; *ntgt = 0;
+    for (int left = 800; left > 0; left -= 10) {
+        struct pollfd p[3] = { { portal_fd(), POLLIN | (portal_wants_write() ? POLLOUT : 0), 0 }, { app.fd, POLLIN, 0 }, { other.fd, POLLIN, 0 } };
+        poll(p, 3, 10);
+        portal_dispatch();
+        DMsg m;
+        while (dbus_next(&app, &m) == 1) {
+            if (m.type == DBUS_SIGNAL && m.member && !strcmp(m.member, "ActionInvoked") && m.sig && !strcmp(m.sig, "sssav")) {
+                DRd r; dr_init(&r, &m);
+                dr_str(&r, NULL); dr_str(&r, NULL);
+                const char *a = dr_str(&r, NULL);
+                snprintf(act, 64, "%s", a ? a : "");
+                size_t end = dr_arr(&r, 1);
+                while (!r.err && dr_more(&r, end)) {
+                    const char *vs = dr_variant(&r);
+                    if (vs && !strcmp(vs, "s")) { const char *v = dr_str(&r, NULL); if (!*ntgt) snprintf(tgt, 300, "%s", v ? v : ""); }
+                    else { if (!*ntgt) snprintf(tgt, 300, "#"); if (vs) dr_skip(&r, vs); }
+                    (*ntgt)++;
+                }
+                seen = r.err ? -1 : 1;
+            }
+            dbus_msg_free(&m);
+        }
+        while (dbus_next(&other, &m) == 1) {
+            if (m.type == DBUS_SIGNAL && m.iface && !strcmp(m.iface, "org.freedesktop.portal.Notification")) (*leaked)++;
+            dbus_msg_free(&m);
+        }
+        if (seen) break;
+    }
+    return seen;
+}
+
+static void test_notification_target(void) {
+    /* the validator: length, UTF-8, control characters */
+    char big[400];
+    memset(big, 'x', sizeof big); big[256] = 0;
+    CHECK(portal_note_target_ok("alarm-0", 7) && portal_note_target_ok("", 0) && portal_note_target_ok(big, 256));
+    CHECK(portal_note_target_ok("caf\xc3\xa9 \xe2\x8f\xb0 \xf0\x9f\x94\x94", 14));
+    big[257] = 0; big[256] = 'x';
+    CHECK(!portal_note_target_ok(big, 257));
+    CHECK(!portal_note_target_ok("a\x01" "b", 3) && !portal_note_target_ok("a\nb", 3) && !portal_note_target_ok("a\x7f", 2));
+    CHECK(!portal_note_target_ok("\xc2\x85", 2) && !portal_note_target_ok("\xc2\x9b", 2));       /* C1 controls */
+    CHECK(!portal_note_target_ok("\xff", 1) && !portal_note_target_ok("\xc3", 1) && !portal_note_target_ok("\xc0\xaf", 2));
+    CHECK(!portal_note_target_ok("\xe0\x80\xaf", 3) && !portal_note_target_ok("\xed\xa0\x80", 3) && !portal_note_target_ok("\xf4\x90\x80\x80", 4));
+    CHECK(!portal_note_target_ok("ab", 3) && !portal_note_target_ok(NULL, 0));           /* a length that isn't the string's */
+
+    int fd = dbus_connect_session();
+    CHECK(fd >= 0 && dbus_open(&other, fd, 2000) == 0);
+    other_match();
+    fake_app = "flatpak:org.gnome.clocks";
+    screen_blocked = 0;
+    char err[128], act[64], tgt[300], b256[257], b257[258];
+    memset(b256, 'k', 256); b256[256] = 0;
+    memset(b257, 'k', 257); b257[257] = 0;
+    /* GNOME Clocks' alarm: "Stop" carries the alarm's id; "Snooze" too; the shell's event never has a target */
+    const char *const alarm[][3] = { { "Stop", "app.stop-alarm", "alarm-7f3a" }, { "Snooze", "app.snooze-alarm", b256 }, { "Open", "app.open", NULL } };
+    emits_note = 0;
+    note_add_btns("alarm-7f3a", 3, alarm, err);
+    CHECK(!err[0] && emits_note == 1);
+    CHECK(strstr(last_json, "[[\"0\",\"Stop\"],[\"1\",\"Snooze\"],[\"2\",\"Open\"]]") && !strstr(last_json, "alarm-7f3a\"") && !strstr(last_json, "kkkk"));
+    CHECK(!strstr(last_json, "target"));
+    int nid = note_id(), n = 0, leaked = 0;
+    portal_note_action((uint32_t)nid, "0");
+    CHECK(note_invoked(act, tgt, &n, &leaked) == 1 && !strcmp(act, "app.stop-alarm") && n == 1 && !strcmp(tgt, "alarm-7f3a"));
+    CHECK(leaked == 0);                                       /* another program never hears it */
+    note_add_btns("alarm-7f3a", 3, alarm, err);
+    nid = note_id();
+    portal_note_action((uint32_t)nid, "1");
+    CHECK(note_invoked(act, tgt, &n, &leaked) == 1 && !strcmp(act, "app.snooze-alarm") && n == 1 && strlen(tgt) == 256);
+    note_add_btns("alarm-7f3a", 3, alarm, err);
+    nid = note_id();
+    portal_note_action((uint32_t)nid, "2");                  /* a button without a target: an empty parameter */
+    CHECK(note_invoked(act, tgt, &n, &leaked) == 1 && !strcmp(act, "app.open") && n == 0);
+    note_add_btns("alarm-7f3a", 3, alarm, err);
+    nid = note_id();
+    portal_note_action((uint32_t)nid, "default");            /* no default action here: nothing */
+    CHECK(note_invoked(act, tgt, &n, &leaked) == 0);
+    CHECK(leaked == 0);
+    /* the limits: a button whose target is too long, has a control character, isn't a string or is given twice
+     * is dropped; the others keep their indexes */
+    const char *const bad[][3] = { { "Long", "app.long", b257 }, { "Ctl", "app.ctl", "a\x1b[2Jb" }, { "C1", "app.c1", "x\xc2\x85y" },
+                                   { "Uint", "app.uint", "#u" } };
+    note_add_btns("bad-1", 4, bad, err);
+    CHECK(!err[0] && strstr(last_json, "\"actions\":[]") != NULL);
+    const char *const bad2[][3] = { { "Two", "app.two", "#2" }, { "Del", "app.del", "a\x7f" }, { "Good", "app.good", "\xe2\x8f\xb0 ok" } };
+    note_add_btns("bad-2", 3, bad2, err);
+    CHECK(!err[0] && strstr(last_json, "\"actions\":[[\"0\",\"Good\"]]") != NULL);
+    nid = note_id();
+    portal_note_action((uint32_t)nid, "0");
+    CHECK(note_invoked(act, tgt, &n, &leaked) == 1 && !strcmp(act, "app.good") && n == 1 && !strcmp(tgt, "\xe2\x8f\xb0 ok"));
+    portal_note_action((uint32_t)nid, "1");                  /* past its buttons: nothing */
+    CHECK(note_invoked(act, tgt, &n, &leaked) == 0);
+    /* a replacement takes the new buttons' targets, never the old ones' */
+    const char *const r1[][3] = { { "Stop", "app.stop-alarm", "old" } };
+    const char *const r2[][3] = { { "Stop", "app.stop-alarm", NULL } };
+    note_add_btns("alarm-r", 1, r1, err);
+    note_add_btns("alarm-r", 1, r2, err);
+    nid = note_id();
+    portal_note_action((uint32_t)nid, "0");
+    CHECK(note_invoked(act, tgt, &n, &leaked) == 1 && n == 0);
+    CHECK(leaked == 0);
+    dbus_close(&other);
+    fake_app = "flatpak:org.example.Notes";
+}
+
+int main(void) {
+    char home[] = "/tmp/portal-cast-XXXXXX";
+    if (!mkdtemp(home)) return 2;
+    setenv("HOME", home, 1);
+    CHECK(portal_start() == 0);
+    int fd = dbus_connect_session();
+    CHECK(fd >= 0 && dbus_open(&app, fd, 2000) == 0);
+    add_match();
+    CastSource mon = { .kind = CAST_SRC_MONITOR, .display = 51 };
+    CastStreamInfo info = { .node = 40, .w = 1440, .h = 900, .kind = CAST_SRC_MONITOR };
+
+    /* 1. a verified app's first share: the chooser, then a restore token in Start's answer */
+    char s1[400], s2[400], s3[400], s4[400];
+    emits_cast = 0;
+    cast_start("a1", NULL, s1);
+    CHECK(emits_cast == 1);                                     /* the chooser went up */
+    int id = json_id();
+    portal_cast_chosen(id, &mon, 1);
+    CHECK(begun == 1);
+    ngot = 0;
+    portal_cast_streams(id, &info, 1);
+    pump(100);
+    Got *g = last_response();
+    CHECK(g && g->code == 0 && strlen(g->token) == 32 && g->persist == 1);
+    char token[64];
+    snprintf(token, sizeof token, "%s", g ? g->token : "");
+    session_close(s1);
+
+    /* 2. its next session with that token: no chooser, the same source, and no new token */
+    emits_cast = 0;
+    cast_start("a2", token, s2);
+    CHECK(emits_cast == 0);
+    CHECK(begun == 2 && begun_n == 1 && begun_src[0].kind == CAST_SRC_MONITOR && begun_src[0].display == 51);
+    ngot = 0;
+    portal_cast_streams(begun_id, &info, 1);
+    pump(100);
+    g = last_response();
+    CHECK(g && g->code == 0 && !g->token[0]);                   /* a restored start gives none */
+    session_close(s2);
+
+    /* 3. the same token again: spent, so the chooser */
+    emits_cast = 0;
+    cast_start("a3", token, s3);
+    CHECK(emits_cast == 1);
+    portal_cast_chosen(json_id(), NULL, 0);
+    session_close(s3);
+
+    /* 4. another app with a token of the first one's: the chooser (a token is its app's alone) */
+    emits_cast = 0;
+    cast_start("a4", NULL, s4);
+    id = json_id();
+    portal_cast_chosen(id, &mon, 1);
+    ngot = 0;
+    portal_cast_streams(id, &info, 1);
+    pump(100);
+    g = last_response();
+    snprintf(token, sizeof token, "%s", g ? g->token : "");
+    session_close(s4);
+    fake_app = "flatpak:org.evil.App";
+    emits_cast = 0;
+    cast_start("a5", token, s4);
+    CHECK(emits_cast == 1);
+    portal_cast_chosen(json_id(), NULL, 0);
+    session_close(s4);
+    /* 5. an unknown program never gets one */
+    fake_app = NULL;
+    cast_start("a6", NULL, s4);
+    id = json_id();
+    portal_cast_chosen(id, &mon, 1);
+    ngot = 0;
+    portal_cast_streams(id, &info, 1);
+    pump(100);
+    g = last_response();
+    CHECK(g && g->code == 0 && !g->token[0]);
+    session_close(s4);
+
+    /* 5b. revoked (Claude Security F6/F7, 2026-11-22): the person's Stop, every share ending (cast_end_all: a lock, a
+     * user switch, the shell going) and a locked session each kill a token before it is spent */
+    fake_app = "flatpak:org.chromium.Chromium";
+    char t5[64];
+    id = shared("r1", s4, t5);
+    CHECK(strlen(t5) == 32);
+    portal_cast_stop(id);                                       /* the indicator's Stop */
+    pump(100);
+    CHECK(asks_again("r2", t5));                                /* dead: the chooser again */
+    shared("r3", s4, t5);
+    CHECK(strlen(t5) == 32);
+    session_close(s4);                                          /* the app's own Close keeps it (OBS restarts)... */
+    portal_cast_tokens_drop();                                  /* ...but cast_end_all revokes every one */
+    CHECK(asks_again("r4", t5));
+    shared("r5", s4, t5);
+    CHECK(strlen(t5) == 32);
+    session_close(s4);
+    portal_cast_away(1);                                        /* the screen locks */
+    CHECK(asks_again("r6", t5));                                /* refused while locked, and gone */
+    portal_cast_away(0);                                        /* the person is back */
+    CHECK(asks_again("r7", t5));                                /* still gone after the unlock */
+    shared("r8", s4, t5);
+    session_close(s4);
+    CHECK(!asks_again("r9", t5));                               /* a new token works again once unlocked */
+
+    /* 6. Screenshot: the chooser (always interactive), the file lent to a Flatpak app, the indicator */
+    fake_app = "flatpak:org.flameshot.Flameshot";
+    emits_shot = emits_taken = captured = 0;
+    shot_call("Screenshot");
+    CHECK(emits_shot == 1 && strstr(last_json, "\"shot\":true") && strstr(last_json, "\"color\":false") && strstr(last_json, "org.flameshot.Flameshot"));
+    id = json_id();
+    portal_shot_chosen(id, &mon, NULL, "/home/x/Pictures/Screenshots/Shot.png");
+    CHECK(captured == 1 && !captured_area && !strcmp(captured_path, "/home/x/Pictures/Screenshots/Shot.png"));
+    CHECK(!last_response());                                    /* nothing until the file is there */
+    portal_shot_saved(id, 1, "/home/x/Pictures/Screenshots/Shot.png");
+    pump(100);
+    g = last_response();
+    CHECK(g && g->code == 0 && !strncmp(g->uri, "file:///run/flatpak/app/org.example.App/doc/", 44) && strstr(g->uri, "/Shot.png"));
+    CHECK(emits_taken == 1);
+    /* an area, then its file failing */
+    shot_call("Screenshot");
+    id = json_id();
+    int area[4] = { 10, 20, 300, 200 };
+    portal_shot_chosen(id, &mon, area, "/home/x/Pictures/Screenshots/Shot (2).png");
+    CHECK(captured == 2 && captured_area);
+    portal_shot_saved(id, 0, NULL);
+    pump(100);
+    g = last_response();
+    CHECK(g && g->code == 2);
+    /* Cancel */
+    shot_call("Screenshot");
+    portal_shot_chosen(json_id(), NULL, NULL, NULL);
+    pump(100);
+    g = last_response();
+    CHECK(g && g->code == 1 && captured == 2);
+    /* a window with an area makes no sense: refused */
+    shot_call("Screenshot");
+    CastSource win = { .kind = CAST_SRC_WINDOW, .node = 5, .serial = 9 };
+    portal_shot_chosen(json_id(), &win, area, "/home/x/a.png");
+    pump(100);
+    g = last_response();
+    CHECK(g && g->code == 2 && captured == 2);
+    /* one at a time */
+    shot_call("Screenshot");
+    char req[400], err[128];
+    DBuf b; dw_init(&b);
+    dw_str(&b, "");
+    size_t a = dw_arr_begin(&b, 8);
+    dw_arr_end(&b, a);
+    call("org.freedesktop.portal.Screenshot", "Screenshot", "sa{sv}", &b, req, err);
+    dw_free(&b);
+    CHECK(err[0] != 0);
+    portal_shot_chosen(json_id(), NULL, NULL, NULL);
+    pump(100);
+    /* an app with "no screen capture": refused, no chooser */
+    screen_blocked = 1;
+    emits_shot = 0;
+    shot_call("Screenshot");
+    g = last_response();
+    CHECK(emits_shot == 0 && g && g->code == 2);
+    screen_blocked = 0;
+
+    /* 7. PickColor: the overlay, the point's color */
+    shot_call("PickColor");
+    CHECK(strstr(last_json, "\"color\":true") != NULL);
+    portal_color_chosen(json_id(), &mon, 25, 50);
+    pump(100);
+    g = last_response();
+    CHECK(g && g->code == 0 && g->has_color && g->color[0] > 0.24 && g->color[0] < 0.26 && g->color[1] > 0.49 && g->color[2] == 1);
+
+    /* 7b. the FileChooser says version 3, the one Chromium and Google Chrome need before they use it instead of their own
+     * GTK dialog (select_file_dialog_linux_portal.cc kXdgPortalRequiredVersion); Settings stays at 2 */
+    CHECK(prop_version("org.freedesktop.portal.FileChooser") == 3);
+    CHECK(prop_version("org.freedesktop.portal.Settings") == 2);
+    /* Chrome's Save as: SaveFile with current_name, a NUL-ended current_folder and a glob filter in Chromium's form */
+    {
+        fake_app = "desktop:google-chrome";
+        DBuf c; dw_init(&c);
+        dw_str(&c, "wayland:00000000000000000000000000000000");
+        dw_str(&c, "Save File");
+        size_t o = dw_arr_begin(&c, 8);
+        opt_s(&c, "handle_token", "chrome1");
+        opt_s(&c, "current_name", "report.pdf");
+        dw_struct(&c); dw_str(&c, "current_folder"); dw_variant(&c, "ay");
+        { static const uint8_t f[] = "/home/x/Downloads"; dw_bytes(&c, f, sizeof f); }   /* with its NUL, as Chromium sends it */
+        dw_struct(&c); dw_str(&c, "filters"); dw_variant(&c, "a(sa(us))");
+        { size_t fa = dw_arr_begin(&c, 8); dw_struct(&c); dw_str(&c, "PDF"); size_t pa = dw_arr_begin(&c, 8); dw_struct(&c); dw_u32(&c, 0); dw_str(&c, "*.[pP][dD][fF]"); dw_arr_end(&c, pa); dw_arr_end(&c, fa); }
+        dw_arr_end(&c, o);
+        ngot = 0;
+        call("org.freedesktop.portal.FileChooser", "SaveFile", "ssa{sv}", &c, req, err);
+        dw_free(&c);
+        pump(100);
+        CHECK(!err[0] && strstr(req, "/request/") && strstr(req, "chrome1"));
+        CHECK(!strcmp(last_kind, "portal-file") && strstr(last_json, "\"mode\":\"save\"") && strstr(last_json, "\"name\":\"report.pdf\"")
+              && strstr(last_json, "\"folder\":\"/home/x/Downloads\"") && strstr(last_json, "\"patterns\":[\"*.[pP][dD][fF]\"]")
+              && strstr(last_json, "\"parent\":0"));                         /* an unknown handle names no window */
+        const char *saved[] = { "/home/x/Downloads/report.pdf" };
+        portal_file_chosen(json_id(), saved, 1);
+        pump(100);
+        g = last_response();
+        CHECK(g && g->code == 0 && !strcmp(g->uri, "file:///home/x/Downloads/report.pdf"));
+    }
+
+    /* 8. the FileChooser: a Flatpak app gets the chosen file lent, anyone else the real path */
+    fake_app = "flatpak:org.gnome.TextEditor";
+    dw_init(&b);
+    dw_str(&b, "");
+    dw_str(&b, "Open");
+    a = dw_arr_begin(&b, 8);
+    opt_s(&b, "handle_token", "f1");
+    dw_arr_end(&b, a);
+    ngot = 0;
+    call("org.freedesktop.portal.FileChooser", "OpenFile", "ssa{sv}", &b, req, err);
+    dw_free(&b);
+    pump(100);
+    CHECK(!strcmp(last_kind, "portal-file"));
+    const char *paths[] = { "/home/x/Docs/chosen.txt" };
+    lent = 0;
+    portal_file_chosen(json_id(), paths, 1);
+    pump(100);
+    g = last_response();
+    CHECK(lent == 1 && g && g->code == 0 && strstr(g->uri, "file:///run/flatpak/app/org.example.App/doc/") && strstr(g->uri, "/chosen.txt"));
+    fake_app = "desktop:org.gnome.gedit";
+    dw_init(&b);
+    dw_str(&b, "");
+    dw_str(&b, "Open");
+    a = dw_arr_begin(&b, 8);
+    dw_arr_end(&b, a);
+    ngot = 0;
+    call("org.freedesktop.portal.FileChooser", "OpenFile", "ssa{sv}", &b, req, err);
+    dw_free(&b);
+    pump(100);
+    lent = 0;
+    portal_file_chosen(json_id(), paths, 1);
+    pump(100);
+    g = last_response();
+    CHECK(lent == 0 && g && !strcmp(g->uri, "file:///home/x/Docs/chosen.txt"));
+    /* a chosen path not written the plain way (an app's current_folder "/home/x/./.config") never reaches the lending
+     * (Claude Security F1/F2): dropped, and with none left the dialog counts as cancelled */
+    fake_app = "flatpak:org.gnome.TextEditor";
+    const char *odd[] = { "/home/x/./.config", "/home/x//.ssh", "/home/x/.config/", "/home/x/Docs/../.ssh", "/home/x/Docs/chosen.txt" };
+    for (int k = 0; k < 5; k++) {
+        dw_init(&b);
+        dw_str(&b, "");
+        dw_str(&b, "Open");
+        a = dw_arr_begin(&b, 8);
+        dw_arr_end(&b, a);
+        ngot = 0;
+        call("org.freedesktop.portal.FileChooser", "OpenFile", "ssa{sv}", &b, req, err);
+        dw_free(&b);
+        pump(100);
+        lent = 0;
+        portal_file_chosen(json_id(), &odd[k], 1);
+        pump(100);
+        g = last_response();
+        if (k < 4) CHECK(lent == 0 && g && g->code == 1 && !g->uri[0]);
+        else CHECK(lent == 1 && g && g->code == 0);                 /* the plain one still goes */
+    }
+    lent = 0;
+    dw_init(&b);
+    dw_str(&b, "");
+    dw_str(&b, "Open");
+    a = dw_arr_begin(&b, 8);
+    dw_arr_end(&b, a);
+    call("org.freedesktop.portal.FileChooser", "OpenFile", "ssa{sv}", &b, req, err);
+    dw_free(&b);
+    pump(100);
+    portal_file_chosen(json_id(), odd, 5);                          /* several: only the plain one is answered */
+    pump(100);
+    g = last_response();
+    CHECK(lent == 1 && g && g->code == 0 && strstr(g->uri, "/chosen.txt"));
+
+    char cmd[128];
+    snprintf(cmd, sizeof cmd, "rm -rf '%s'", home);
+    if (system(cmd)) {}
+    test_notification();
+    test_notification_target();
+    printf("portal-cast-test: %s (%d checks)\n", fails ? "FAILED" : "ok", passes + fails);
+    return fails != 0;
+}

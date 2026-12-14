@@ -1,0 +1,184 @@
+[
+ {
+  "id": "collins-01",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-01.jpg",
+  "variants": [
+   {
+    "w": 1672,
+    "h": 941,
+    "file": "collins/collins-01.jpg"
+   }
+  ],
+  "file": "collins/collins-01.jpg"
+ },
+ {
+  "id": "collins-02",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-02.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-02.jpg"
+   }
+  ],
+  "file": "collins/collins-02.jpg"
+ },
+ {
+  "id": "collins-03",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-03.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-03.jpg"
+   }
+  ],
+  "file": "collins/collins-03.jpg"
+ },
+ {
+  "id": "collins-04",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-04.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-04.jpg"
+   }
+  ],
+  "file": "collins/collins-04.jpg"
+ },
+ {
+  "id": "collins-05",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-05.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-05.jpg"
+   }
+  ],
+  "file": "collins/collins-05.jpg"
+ },
+ {
+  "id": "collins-06",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-06.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-06.jpg"
+   }
+  ],
+  "file": "collins/collins-06.jpg"
+ },
+ {
+  "id": "collins-07",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-07.jpg",
+  "variants": [
+   {
+    "w": 1672,
+    "h": 941,
+    "file": "collins/collins-07.jpg"
+   }
+  ],
+  "file": "collins/collins-07.jpg"
+ },
+ {
+  "id": "collins-08",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-08.jpg",
+  "variants": [
+   {
+    "w": 1672,
+    "h": 941,
+    "file": "collins/collins-08.jpg"
+   }
+  ],
+  "file": "collins/collins-08.jpg"
+ },
+ {
+  "id": "collins-09",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-09.jpg",
+  "variants": [
+   {
+    "w": 1672,
+    "h": 941,
+    "file": "collins/collins-09.jpg"
+   }
+  ],
+  "file": "collins/collins-09.jpg"
+ },
+ {
+  "id": "collins-10",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-10.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-10.jpg"
+   }
+  ],
+  "file": "collins/collins-10.jpg"
+ },
+ {
+  "id": "collins-11",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-11.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-11.jpg"
+   }
+  ],
+  "file": "collins/collins-11.jpg"
+ },
+ {
+  "id": "collins-12",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-12.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-12.jpg"
+   }
+  ],
+  "file": "collins/collins-12.jpg"
+ },
+ {
+  "id": "collins-13",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-13.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-13.jpg"
+   }
+  ],
+  "file": "collins/collins-13.jpg"
+ },
+ {
+  "id": "collins-14",
+  "category": "signature",
+  "thumb": "thumbs/collins/collins-14.jpg",
+  "variants": [
+   {
+    "w": 1344,
+    "h": 756,
+    "file": "collins/collins-14.jpg"
+   }
+  ],
+  "file": "collins/collins-14.jpg"
+ }
+]

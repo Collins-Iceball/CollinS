@@ -1,0 +1,20 @@
+{
+  "tray.open": "Open",
+  "tray.quit": "Quit",
+  "notify.open": "Open",
+  "download.done": "Download complete",
+  "download.failed": "Download failed",
+  "chooser.open": "Choose a file",
+  "chooser.openMany": "Choose files",
+  "offline.title": "No connection",
+  "offline.body": "This app couldn't reach its site. It will try again by itself as soon as the network is back.",
+  "offline.hint": "Press Ctrl+R to try now.",
+  "inspect.title": "Developer tools are on",
+  "inspect.body": "They opened in your browser and stay on until you close this window.",
+  "inspect.open": "Open in browser",
+  "inspect.failed": "Developer tools couldn't start",
+  "save.image": "Save Image",
+  "save.video": "Save Video",
+  "save.audio": "Save Audio",
+  "hang.reloaded": "The page wasn't responding and was loaded again"
+}

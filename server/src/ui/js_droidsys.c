@@ -1,0 +1,113 @@
+/* js_droidsys.c — lord.android.state(): what Settings → Android, the menu bar's Android item and the lifecycle
+ * (sdk/androidsys.js) need to know about the person's Android, read without root and without running anything
+ * (LordOS-bridge docs/ANDROID.md §2, §7; hook X7, approved 2026-12-07; AGENTS.md "Android (stage A1)"):
+ *
+ *   lord.android.state() → { installed, images, running, frozen, memoryMiB, tasks, shared, ready, busy, microg }
+ *     installed   /usr/lib/lordos/bin/lord-droid is there (the lordos-bridge-android package)
+ *     images      /var/lib/lordos/android/images/{system,vendor}.img are both there
+ *     running     the service lordos-android-<this uid>.service has a cgroup; frozen: its cgroup.freeze is 1
+ *     memoryMiB   its memory.current, tasks its pids.current (0 when stopped)
+ *     shared      whether ~/Android is shared with it (lord-droid's state file): "on", "on readonly", "off limit", "off refused",
+ *                 "off mapfail", "off firstboot" (a first start: the next one shares it), "off lost" (the bind went away
+ *                 while Android runs), or "" (stopped, or not told)
+ *     microgSupported  the installed lord-droid can run microG's switch (its "lord-droid-caps:" line)
+ *     microg      the person's saved microG choice is on (root's /var/lib/lordos/android/.<uid>.microg, written only
+ *                 by the admin helper's android-microg, M7; read here, never written)
+ *
+ * Starting, stopping, freezing, the images and the removal are the admin helper's closed android-* actions
+ * (droid/droid_admin.h), asked through lord.admin.request like every other one. The object is shared with the other
+ * lord.android members (Files' share, js_android.c): each adds its functions to the same object. */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+#include "js_droidsys.h"
+#include "../droid/droid_admin.h"
+
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+static long long read_num(const char *dir, const char *file) {
+    char p[512], v[32] = "";
+    snprintf(p, sizeof p, "%s/%s", dir, file);
+    int fd = open(p, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0) return 0;
+    ssize_t n = read(fd, v, sizeof v - 1);
+    close(fd);
+    if (n <= 0) return 0;
+    v[n] = 0;
+    return strtoll(v, NULL, 10);
+}
+
+/* Whether the installed lord-droid can do microG's whole switch: --microg (android-start passes it when the choice is on;
+ * an older lord-droid refuses an option it doesn't know) and removing microG Companion. The microG card stays hidden until
+ * then. Its usage text carries a capabilities line; the answer is kept until the program changes. */
+static int microg_supported(void) {
+    static struct stat seen;
+    static int known = -1;
+    struct stat st;
+    int fd = open(DROIDA_PROG, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0 || fstat(fd, &st) || !S_ISREG(st.st_mode) || st.st_size <= 0 || st.st_size > (32 << 20)) { if (fd >= 0) close(fd); return 0; }
+    if (known >= 0 && st.st_ino == seen.st_ino && st.st_dev == seen.st_dev && st.st_size == seen.st_size &&
+        st.st_mtim.tv_sec == seen.st_mtim.tv_sec && st.st_mtim.tv_nsec == seen.st_mtim.tv_nsec) { close(fd); return known; }
+    char *m = mmap(NULL, (size_t)st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+    close(fd);
+    if (m == MAP_FAILED) return 0;
+    /* its capabilities line (LordOS-bridge main.c): --microg and removing microG Companion, both needed by the card
+     * (QA M-3: a lord-droid that refused com.android.vending left microG installed after "off") */
+    static const char caps[] = "lord-droid-caps: microg microg-vending-remove";
+    known = memmem(m, (size_t)st.st_size, caps, sizeof caps - 1) != NULL;
+    munmap(m, (size_t)st.st_size);
+    seen = st;
+    return known;
+}
+
+static int regular(const char *p) { struct stat st; return !stat(p, &st) && S_ISREG(st.st_mode) && st.st_size > 0; }
+
+static JSValue f_state(JSContext *c, JSValueConst t, int argc, JSValueConst *argv) {
+    (void)t; (void)argc; (void)argv;
+    uid_t uid = getuid();
+    int frozen = 0, running = droida_running(uid, &frozen);
+    JSValue o = JS_NewObject(c);
+    JS_SetPropertyStr(c, o, "installed", JS_NewBool(c, regular(DROIDA_PROG)));
+    JS_SetPropertyStr(c, o, "images", JS_NewBool(c, regular(DROIDA_VAR "/images/system.img") && regular(DROIDA_VAR "/images/vendor.img")));
+    JS_SetPropertyStr(c, o, "running", JS_NewBool(c, running));
+    JS_SetPropertyStr(c, o, "frozen", JS_NewBool(c, running && frozen));
+    char unit[64], dir[256];
+    long long mem = 0, tasks = 0;
+    if (running && !droida_unit(uid, unit, sizeof unit)) {
+        snprintf(dir, sizeof dir, "%s/%s", DROIDA_CGROUP, unit);
+        mem = read_num(dir, "memory.current");
+        tasks = read_num(dir, "pids.current");
+    }
+    JS_SetPropertyStr(c, o, "memoryMiB", JS_NewInt64(c, mem / 1048576));
+    JS_SetPropertyStr(c, o, "tasks", JS_NewInt64(c, tasks));
+    char shared[16] = "", busy[16] = "";
+    int ready = 0;
+    if (running) droida_state(uid, shared, sizeof shared, &ready, busy, sizeof busy);
+    JS_SetPropertyStr(c, o, "shared", JS_NewString(c, shared));
+    JS_SetPropertyStr(c, o, "ready", JS_NewBool(c, running && ready));
+    JS_SetPropertyStr(c, o, "busy", JS_NewString(c, busy));
+    JS_SetPropertyStr(c, o, "microg", JS_NewBool(c, droida_microg(uid) == 1));
+    JS_SetPropertyStr(c, o, "microgSupported", JS_NewBool(c, microg_supported()));
+    return o;
+}
+
+static const JSCFunctionListEntry funcs[] = {
+    JS_CFUNC_DEF("state", 0, f_state),
+};
+
+void js_droidsys_register(JSContext *c, JSValue lord) {
+    JSValue o = JS_GetPropertyStr(c, lord, "android");
+    if (!JS_IsObject(o)) {
+        JS_FreeValue(c, o);
+        o = JS_NewObject(c);
+        JS_SetPropertyStr(c, lord, "android", JS_DupValue(c, o));
+    }
+    JS_SetPropertyFunctionList(c, o, funcs, sizeof funcs / sizeof funcs[0]);
+    JS_FreeValue(c, o);
+}

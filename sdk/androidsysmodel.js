@@ -1,0 +1,323 @@
+// androidsysmodel.js — the Android lifecycle's rules, pure (LordOS-bridge docs/PHASES.md "Android lifecycle", approved
+// by the maintainer 2026-12-07; sdk/androidsys.js runs them; tests: server/tests/android_sys_model_test.mjs).
+//
+//   on demand   Android starts only when an Android app is opened (Dock, launcher, Search) or installed: 'start'
+//   idle        when the last Android window closes it is frozen (memory kept, no CPU) after FREEZE_GRACE_MS, so a
+//               window closed and opened again doesn't freeze it; reopening thaws it ('thaw')
+//   stop        frozen for idleMinutes (default 10) → stopped, its memory freed
+//   background  an app the person lets run in the background keeps Android running (never frozen or stopped by idle)
+//   booting     never frozen before Android's launcher is up (lord.android.state().ready) and START_GRACE_MS more, so a
+//               fresh start (the app's own window not mapped yet) isn't frozen half-way; a launcher never seen up
+//               counts as up BOOT_LIMIT_MS (10 min) after the start, so Android is never kept running for ever; a launcher seen up
+//               and then down is a new start
+//   launching   an app being opened keeps Android awake until its window maps or the launch gives up ('launch-end'),
+//               LAUNCH_HOLD_MS at most: a thawed Android whose app took more than FREEZE_GRACE_MS to show its window was
+//               frozen again under it, and Android's `am start` hung in the frozen cgroup (ws237 e2e, twice). Each app's
+//               launch is held on its own (launches: package → when): one app's launch ending never ends another's
+//   no window   a start that never maps a window (Settings' Start, a failed launch) idles like a closed window: the
+//               idle clock starts at the first tick without a window
+//   busy        never frozen or stopped while Android is busy (state().busy, e.g. "install", or an install job of the
+//               Store's): an install must not be frozen half-way; and not for BUSY_SETTLE_MS after it ends either, so
+//               Android finishes what the install or removal set off (its launcher entry written or taken away, a
+//               system service it restarts after a crash) and a removal tried again finds it awake (ws235 e2e: frozen
+//               3 s after a Store removal ended, while Android restarted its services)
+//
+// step(state, event) → { state, action }   action: null | 'start' | 'thaw' | 'freeze' | 'stop'
+//   state  { phase: 'stopped' | 'running' | 'frozen', windows, idleSince }
+//   state  … readySince: when the launcher was first seen up in this run (0: not yet)
+//   events { type: 'sync', running, frozen, ready, now }   what lord.android.state() says now
+//          { type: 'windows', count, now }           Android windows on screen
+//          { type: 'open', now }                     an Android app is being opened (Android started or thawed)
+//          { type: 'launch', pkg, now }              an app's launch is pending (also when Android was awake)
+//          { type: 'launch-end', pkg, now }          that app's launch ended (its window mapped, it gave up)
+//          { type: 'busy', now }                     the Store's job started or runs (between two ticks: a short
+//                                                          job's settle time counts from it too)
+//          { type: 'tick', now, idleMinutes, background, busy }   background: some app may run in the background;
+//                                                          busy: Android is installing something
+export const FREEZE_GRACE_MS = 5000;
+export const START_GRACE_MS = 30000;     // after the launcher is up, before Android may be frozen
+export const BOOT_LIMIT_MS = 600000;  
+export const BUSY_LIMIT_MS = 15 * 60000;   // busy for longer than this (a stuck install, a stale busy=): no longer keeps Android from idling     // a launcher never seen up (an older image): treated as up this long after the start
+export const BUSY_SETTLE_MS = 60000;
+// a pending launch keeps Android awake at most this long: the launcher's wait for Android's own launcher
+// (LAUNCH_READY_MS) and its tries after it (LAUNCH_RETRY_MS each, LAUNCH_TRIES in all), with room to spare
+export const LAUNCH_READY_MS = 180000;
+export const LAUNCH_RETRY_MS = 15000;
+export const LAUNCH_TRIES = 3;
+export const LAUNCH_HOLD_MS = LAUNCH_READY_MS + LAUNCH_TRIES * LAUNCH_RETRY_MS + 30000;     // after the last (counted) busy tick, before Android may be frozen or stopped again
+export const IDLE_DEFAULT_MIN = 10;
+export const IDLE_CHOICES = [5, 10, 15, 30, 60];
+
+export const initial = () => ({ phase: 'stopped', windows: 0, idleSince: 0, readySince: 0, runningSince: 0, busySince: 0, busyAt: 0, launches: {} });
+// a launch's key in launches (a launch without a package has one of its own)
+const launchKey = (pkg) => `p:${typeof pkg === 'string' ? pkg : ''}`;
+const launchesOf = (s) => (s.launches && typeof s.launches === 'object' ? s.launches : {});
+
+export function idleMinutesOf(v) {
+  const n = Number(v);
+  return IDLE_CHOICES.includes(n) ? n : IDLE_DEFAULT_MIN;
+}
+
+// an Android window: app id "waydroid.<package>", or Android's own "Waydroid" window
+export function isAndroidWindowId(appId) {
+  const s = String(appId || '');
+  return s === 'Waydroid' || (s.startsWith('waydroid.') && s.length > 9);
+}
+
+// the package of a launcher entry's desktop id "waydroid.<package>" (Android's package grammar), or null
+const PKG = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/;
+export function androidPackageOfDesktop(desktopId) {
+  const s = String(desktopId || '');
+  if (!s.startsWith('waydroid.')) return null;
+  const p = s.slice(9);
+  return p.length <= 200 && PKG.test(p) ? p : null;
+}
+
+// the background exception list, cleaned: grammar-checked packages, no repeats, at most 64
+export function backgroundList(v) {
+  const out = [];
+  for (const p of Array.isArray(v) ? v : []) if (typeof p === 'string' && p.length <= 200 && PKG.test(p) && !out.includes(p) && out.length < 64) out.push(p);
+  return out;
+}
+
+export function step(state, ev) {
+  const s = { ...(state || initial()) };
+  if (!ev) return { state: s, action: null };
+  if (ev.type === 'sync') {
+    s.phase = ev.running ? (ev.frozen ? 'frozen' : 'running') : 'stopped';
+    const now = Number(ev.now) || 0;
+    if (s.phase === 'stopped') { s.idleSince = 0; s.readySince = 0; s.runningSince = 0; }
+    else {
+      // a launcher seen up and now down: Android started again between two looks (a stop and start this side didn't
+      // see): its boot is a new one
+      if (!ev.ready && s.readySince) s.runningSince = now;
+      if (!s.runningSince) s.runningSince = now;
+      if (!ev.ready) s.readySince = 0;                            // (still) booting
+      else if (!s.readySince) s.readySince = now;
+    }
+    return { state: s, action: null };
+  }
+  if (ev.type === 'launch') {
+    s.launches = { ...launchesOf(s), [launchKey(ev.pkg)]: Number(ev.now) || 0 };
+    s.idleSince = 0;
+    return { state: s, action: null };
+  }
+  if (ev.type === 'launch-end') {
+    // only that app's: another app's launch still pending keeps its hold
+    const l = { ...launchesOf(s) };
+    delete l[launchKey(ev.pkg)];
+    s.launches = l;
+    return { state: s, action: null };
+  }
+  if (ev.type === 'open') {
+    s.idleSince = 0;
+    if (s.phase === 'stopped') { s.readySince = 0; s.runningSince = Number(ev.now) || 0; }
+    if (s.phase === 'stopped') { s.phase = 'running'; return { state: s, action: 'start' }; }
+    if (s.phase === 'frozen') { s.phase = 'running'; return { state: s, action: 'thaw' }; }
+    return { state: s, action: null };
+  }
+  if (ev.type === 'windows') {
+    const n = Math.max(0, Number(ev.count) || 0);
+    if (n > 0) {
+      // a new window mapped: the launch that waited for it is done when only one was pending (the event doesn't say
+      // whose window it is; with more, each app's own launch-end ends its own)
+      if (n > (Number(s.windows) || 0) && Object.keys(launchesOf(s)).length === 1) s.launches = {};
+      s.idleSince = 0;
+      s.windows = n;
+      if (s.phase === 'frozen') { s.phase = 'running'; return { state: s, action: 'thaw' }; }   // a window came back (Android woke it)
+      return { state: s, action: null };
+    }
+    if (s.windows > 0 || !s.idleSince) s.idleSince = Number(ev.now) || 0;
+    s.windows = 0;
+    return { state: s, action: null };
+  }
+  if (ev.type === 'busy') {
+    // the same limit as a busy tick: busy for BUSY_LIMIT_MS in a row no longer renews the settle time
+    const now = Number(ev.now) || 0;
+    if (!s.busySince) s.busySince = now;
+    if (now - s.busySince < BUSY_LIMIT_MS) s.busyAt = Math.max(Number(s.busyAt) || 0, now);
+    return { state: s, action: null };
+  }
+  if (ev.type === 'tick') {
+    const now = Number(ev.now) || 0;
+    // busy (an install): kept from idling, but only for BUSY_LIMIT_MS in a row
+    if (!ev.busy) s.busySince = 0;
+    else if (!s.busySince) s.busySince = now;
+    const busy = !!ev.busy && now - s.busySince < BUSY_LIMIT_MS;
+    // and until BUSY_SETTLE_MS after it was last counted busy (a stale busy past the limit doesn't renew it)
+    if (busy) s.busyAt = now;
+    const settling = !!s.busyAt && now - s.busyAt < BUSY_SETTLE_MS;
+    // an app being opened (its window not mapped yet), for LAUNCH_HOLD_MS at most
+    // any app's: each launch younger than LAUNCH_HOLD_MS holds; older ones are dropped
+    const l = {};
+    for (const [k, at] of Object.entries(launchesOf(s))) if (now - (Number(at) || 0) < LAUNCH_HOLD_MS) l[k] = at;
+    s.launches = l;
+    const launching = Object.keys(l).length > 0;
+    if (s.windows > 0 || ev.background || busy || settling || launching || s.phase === 'stopped') return { state: s, action: null };
+    if (!s.idleSince) { s.idleSince = now; return { state: s, action: null }; }   // running with no window: the clock starts
+    if (s.phase === 'running') {
+      // not before the launcher is up and START_GRACE_MS more (or BOOT_LIMIT_MS after the start, if it never shows up);
+      // the idle grace counts from then at the earliest
+      const upAt = s.readySince ? s.readySince + START_GRACE_MS : s.runningSince ? s.runningSince + BOOT_LIMIT_MS : 0;
+      if (!upAt || now < upAt) return { state: s, action: null };
+      if (now - Math.max(s.idleSince, upAt - FREEZE_GRACE_MS) >= FREEZE_GRACE_MS) { s.phase = 'frozen'; return { state: s, action: 'freeze' }; }
+    }
+    if (s.phase === 'frozen' && now - s.idleSince >= idleMinutesOf(ev.idleMinutes) * 60000) {
+      s.phase = 'stopped';
+      s.idleSince = 0;
+      return { state: s, action: 'stop' };
+    }
+  }
+  return { state: s, action: null };
+}
+
+// ---- opening an app while Android starts (sdk/android.js launchAndroidEntry) ----
+// Its entry runs only once Android runs, not frozen, with its launcher up (lord.android.state().ready): lord-droid-wm
+// exits at once ("Android is not running (or paused)") when it runs earlier, and nothing tried again (ws237 e2e: the
+// launch ran when android-start answered, 23 s before Android's launcher was up; the loading window ended in "couldn't
+// start"). The wait ends:
+//   'ready'    Android can take the launch
+//   'stopped'  it was seen running and then not for LAUNCH_GONE_MS (the person stopped it), or never seen running
+//              LAUNCH_START_MS after the wait began: the launch gives up at once
+//   'timeout'  LAUNCH_READY_MS passed without a launcher (an older image that never says so): tried anyway
+//   'wait'     look again
+export const LAUNCH_GONE_MS = 3000;
+export const LAUNCH_START_MS = 60000;
+export const launchWaitStart = (now) => ({ since: Number(now) || 0, seen: false, goneAt: 0 });
+export function launchWait(w, st, now, limitMs = LAUNCH_READY_MS) {
+  const s = { ...(w || launchWaitStart(now)) };
+  const t = Number(now) || 0;
+  const a = st || {};
+  if (a.running && !a.frozen && a.ready) return { w: s, verdict: 'ready' };
+  if (a.running) { s.seen = true; s.goneAt = 0; }
+  else if (s.seen) {
+    if (!s.goneAt) s.goneAt = t;
+    else if (t - s.goneAt >= LAUNCH_GONE_MS) return { w: s, verdict: 'stopped' };
+  } else if (t - s.since >= LAUNCH_START_MS) return { w: s, verdict: 'stopped' };
+  if (t - s.since >= limitMs) return { w: s, verdict: 'timeout' };
+  return { w: s, verdict: 'wait' };
+}
+// LAUNCH_RETRY_MS after each launch: its window is on screen ('done'), or the entry runs again while Android can take it
+// ('again'; the launch that came too early, or was lost in a restart of Android's framework), or the try is counted
+// without one ('wait'); after LAUNCH_TRIES launches, or with Android stopped, it gives up ('give-up').
+// tries: the launches made so far (1 after the first)
+export function relaunchStep({ shown, tries, st }) {
+  if (shown) return 'done';
+  const a = st || {};
+  if (!a.running || (Number(tries) || 0) >= LAUNCH_TRIES) return 'give-up';
+  return !a.frozen && a.ready ? 'again' : 'wait';
+}
+
+// The menu bar's item: shown while Android runs or is paused; its first line
+export function itemState(st) {
+  if (!st || !st.running) return { shown: false };
+  return { shown: true, key: st.frozen ? 'android.status.paused' : 'android.status.running', memoryMiB: Math.max(0, Number(st.memoryMiB) || 0) };
+}
+
+// ---- whether ~/Android is shared with Android (lord.android.state().shared, lord-droid's state file) ----
+export const SHARED_OFF = ['limit', 'refused', 'mapfail', 'firstboot', 'lost'];
+// The reason word of a shared value ("off limit" → "limit"), '' for "on", none, or anything else
+export function sharedOffWhy(v) {
+  const m = /^off (limit|refused|mapfail|firstboot|lost)$/.exec(typeof v === 'string' ? v : '');
+  return m ? m[1] : '';
+}
+// The notice to show when the state moves from prev to cur: once per Android run (a new reason, or after "on" or a
+// stop), never for "on" or when nothing changed. "on readonly": shared, but Android apps can't write there (the
+// person's group is shared with other accounts). "off firstboot": Android's first start has no bind by design (the
+// next start shares it): its own title and a calm text, not a sticky warning (QA 2026-12-13, B4: the notice blamed the
+// disk). "off lost": the bind went away while Android runs (it restarted its system services, B3).
+// { key, title?, calm? } or null.
+export function sharedNotice(prev, cur) {
+  if (cur === 'on readonly') return prev === cur ? null : { key: 'android.shared.readonly', title: 'android.shared.readonlyTitle' };
+  const why = sharedOffWhy(cur);
+  if (!why || sharedOffWhy(prev) === why) return null;
+  if (why === 'firstboot') return { key: 'android.shared.off.firstboot', title: 'android.shared.firstbootTitle', calm: true };
+  return { key: `android.shared.off.${why}` };
+}
+
+// ---- an AI agent's launch (Hands' open_app, open_path, a click on a launcher entry) ----
+// Starting or thawing Android is an administrator action, refused to an agent's input (hands.c hands_admin_allowed): a
+// launch that needs one would only leave the loading window ending in "couldn't start". So an agent's launch runs only
+// while Android can take it at once: running, not paused, and no pause ordered that the state doesn't show yet (the
+// lifecycle's own android-freeze, still on its way to the root side). The look and the launch are one turn of the
+// shell, and the launch itself holds the lifecycle's pause (noteAndroidLaunch), so nothing pauses it in between (the
+// review's race of 2026-12-13). The person's own launch always goes on (Android starts or wakes for them).
+// stopping: the person's Stop or Restart is on its way (the state still says running).
+export function launchGate({ agent, st, freezing, stopping } = {}) {
+  if (!agent) return 'go';
+  const a = st || {};
+  return a.running && !a.frozen && !freezing && !stopping ? 'go' : 'android-off';
+}
+// a pause ordered at `since` (ms; 0 none) still counts at `now`: until the order is answered, and no longer than
+// FREEZE_ORDER_MS (an answer that never came must not keep an agent's launches refused for the whole session)
+export const FREEZE_ORDER_MS = 20000;
+// (a clock set back meanwhile counts as ordered: closed, not open)
+export const freezeOrdered = (since, now) => Number(since) > 0 && Number(now) - Number(since) < FREEZE_ORDER_MS;
+
+// android-start's argument when the first try was refused as an invalid argument: the same without the language and
+// the time zone, once. A root helper older than this bundle (the session's lord-server started before an update, a
+// bundle loaded after it) knows only "" and "mic=on" and would refuse every start until the next login; Android then
+// starts in the language it had (lord.android.applySettings sets them once it is up). null: no
+// second try (another error, or nothing to leave out).
+export function startRetryArg(arg, err) {
+  const code = err && typeof err === 'object' ? String(err.code || err.message || '') : String(err || '');
+  if (code !== 'admin.invalidArgument') return null;
+  const words = String(arg || '').split(' ').filter(Boolean);
+  const kept = words.filter((w) => !w.startsWith('locale=') && !w.startsWith('tz='));
+  return kept.length === words.length ? null : kept.join(' ');
+}
+
+// ---- android-start's argument (droid_admin.c droida_start_parse) ----
+// "mic=on" when the person allowed the microphone, and the language and time zone Android follows (set: what
+// androidSettingsOf gave) as "locale=<tag>" and "tz=<Area/City>", so Android's very first boot comes up in them (QA
+// 2026-12-13, B12: the first session was in English until Android was started again). Only values the root side's
+// grammar takes (androidSettingsOf left the others out); the root side checks them again and passes them only to a
+// lord-droid that knows the options.
+export function startArgOf({ mic, set } = {}) {
+  const words = [];
+  if (mic === true) words.push('mic=on');
+  const s = set && typeof set === 'object' ? set : {};
+  if (typeof s.locale === 'string' && s.locale && androidLocaleTagOk(s.locale)) words.push(`locale=${s.locale}`);
+  if (typeof s.tz === 'string' && TZ_RE.test(s.tz) && s.tz.length <= 64) words.push(`tz=${s.tz}`);
+  return words.join(' ');
+}
+
+// ---- which computers can turn Android on ----
+// LordOS's Android images and lordos-bridge-android are built for x86-64 only for now (LordOS-bridge
+// docs/ANDROID-IMAGE.md: lordos_android_x86_64); an arm64 computer (a Raspberry Pi) gets the switch off with a note.
+// arch: lord.system.info().arch (uname's machine). An unknown arch is not supported.
+export const ANDROID_ARCHES = ['x86_64'];
+export const androidArchOk = (arch) => ANDROID_ARCHES.includes(String(arch || ''));
+
+// ---- what Android follows of LordOS (decision B, 2026-12-08) ----
+// The locale tag Android gets from LordOS's language and formats region: 'es' + 'es_AR' → 'es-AR', 'zh-Hant' + 'zh_TW'
+// → 'zh-Hant-TW', a region of another language is left out ('en' + 'es_AR' → 'en'). '' when the language isn't one
+// Android's grammar takes (the root side checks it again).
+const LANG_RE = /^([a-z]{2,3})(-[A-Z][a-z]{3})?$/;
+export function androidLocaleTag(lang, region) {
+  const m = LANG_RE.exec(String(lang || ''));
+  if (!m) return '';
+  const r = /^([a-z]{2,3})_([A-Z]{2}|[0-9]{3})$/.exec(String(region || ''));
+  return r && r[1] === m[1] ? `${m[0]}-${r[2]}` : m[0];
+}
+// a whole tag of the shapes the root side takes: ll, lll, ll-Scri, ll-RR, ll-419, ll-Scri-RR
+const androidLocaleTagOk = (tag) => /^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$/.test(String(tag || '')) && String(tag).length < 16;
+const TZ_RE = /^[A-Za-z0-9][A-Za-z0-9_+-]{0,29}(\/[A-Za-z0-9][A-Za-z0-9_+-]{0,29}){0,2}$/;
+// What lord.android.applySettings gets: only values the root side's grammar takes; others are left out.
+export function androidSettingsOf({ lang, region, zone, dark, accent }) {
+  const out = {};
+  const tag = androidLocaleTag(lang, region);
+  if (tag) out.locale = tag;
+  if (TZ_RE.test(String(zone || '')) && String(zone).length <= 64) out.tz = String(zone);
+  if (typeof dark === 'boolean') out.dark = dark;
+  if (/^[0-9a-f]{6}$/.test(String(accent || ''))) out.accent = accent;
+  return out;
+}
+
+// The Android source's store (sdk/androidstore.js): Android counts as busy while a Store install or removal runs, or
+// microG's job (busy: true; its downloads take minutes with no Android window open, QA ws239 M-1)
+export function storeJobsRunning(st) {
+  const s = st && typeof st === 'object' ? st : {};
+  const jobs = s.jobs && typeof s.jobs === 'object' && !Array.isArray(s.jobs) ? s.jobs : {};
+  return Object.keys(jobs).length > 0 || s.busy === true;
+}

@@ -1,0 +1,20 @@
+{
+  "tray.open": "Öffnen",
+  "tray.quit": "Beenden",
+  "notify.open": "Öffnen",
+  "download.done": "Download abgeschlossen",
+  "download.failed": "Download fehlgeschlagen",
+  "chooser.open": "Datei auswählen",
+  "chooser.openMany": "Dateien auswählen",
+  "offline.title": "Keine Verbindung",
+  "offline.body": "Diese App konnte ihre Website nicht erreichen. Sie versucht es von selbst erneut, sobald das Netzwerk wieder da ist.",
+  "offline.hint": "Drücken Sie Strg+R, um es jetzt zu versuchen.",
+  "inspect.title": "Entwicklertools sind an",
+  "inspect.body": "Sie wurden in deinem Browser geöffnet und bleiben an, bis du dieses Fenster schließt.",
+  "inspect.open": "Im Browser öffnen",
+  "inspect.failed": "Die Entwicklertools konnten nicht starten",
+  "save.image": "Bild speichern",
+  "save.video": "Video speichern",
+  "save.audio": "Audio speichern",
+  "hang.reloaded": "Die Seite hat nicht reagiert und wurde neu geladen"
+}

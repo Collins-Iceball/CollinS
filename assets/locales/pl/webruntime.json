@@ -1,0 +1,20 @@
+{
+  "tray.open": "Otwórz",
+  "tray.quit": "Zakończ",
+  "notify.open": "Otwórz",
+  "download.done": "Pobieranie zakończone",
+  "download.failed": "Pobieranie nie powiodło się",
+  "chooser.open": "Wybierz plik",
+  "chooser.openMany": "Wybierz pliki",
+  "offline.title": "Brak połączenia",
+  "offline.body": "Ta aplikacja nie mogła połączyć się ze swoją witryną. Spróbuje ponownie sama, gdy tylko sieć wróci.",
+  "offline.hint": "Naciśnij Ctrl+R, aby spróbować teraz.",
+  "inspect.title": "Narzędzia deweloperskie są włączone",
+  "inspect.body": "Otworzyły się w przeglądarce i działają, dopóki nie zamkniesz tego okna.",
+  "inspect.open": "Otwórz w przeglądarce",
+  "inspect.failed": "Nie udało się uruchomić narzędzi deweloperskich",
+  "save.image": "Zapisz obraz",
+  "save.video": "Zapisz wideo",
+  "save.audio": "Zapisz dźwięk",
+  "hang.reloaded": "Strona nie odpowiadała i została wczytana ponownie"
+}

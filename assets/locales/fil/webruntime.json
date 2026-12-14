@@ -1,0 +1,20 @@
+{
+  "tray.open": "Buksan",
+  "tray.quit": "Umalis",
+  "notify.open": "Buksan",
+  "download.done": "Tapos na ang download",
+  "download.failed": "Nabigo ang download",
+  "chooser.open": "Pumili ng file",
+  "chooser.openMany": "Pumili ng mga file",
+  "offline.title": "Walang koneksyon",
+  "offline.body": "Hindi maabot ng app na ito ang site nito. Kusa itong susubok muli sa sandaling bumalik ang network.",
+  "offline.hint": "Pindutin ang Ctrl+R para subukan ngayon.",
+  "inspect.title": "Naka-on ang mga tool ng developer",
+  "inspect.body": "Nabuksan ang mga ito sa iyong browser at mananatiling naka-on hanggang isara mo ang window na ito.",
+  "inspect.open": "Buksan sa browser",
+  "inspect.failed": "Hindi masimulan ang mga tool ng developer",
+  "save.image": "I-save ang larawan",
+  "save.video": "I-save ang video",
+  "save.audio": "I-save ang audio",
+  "hang.reloaded": "Hindi tumutugon ang page kaya muli itong ni-load"
+}

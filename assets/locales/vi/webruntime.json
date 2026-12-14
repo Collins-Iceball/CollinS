@@ -1,0 +1,20 @@
+{
+  "tray.open": "Mở",
+  "tray.quit": "Thoát",
+  "notify.open": "Mở",
+  "download.done": "Tải xuống hoàn tất",
+  "download.failed": "Tải xuống thất bại",
+  "chooser.open": "Chọn một tệp",
+  "chooser.openMany": "Chọn các tệp",
+  "offline.title": "Không có kết nối",
+  "offline.body": "Ứng dụng này không thể truy cập trang của nó. Ứng dụng sẽ tự thử lại ngay khi mạng trở lại.",
+  "offline.hint": "Nhấn Ctrl+R để thử ngay.",
+  "inspect.title": "Công cụ nhà phát triển đang bật",
+  "inspect.body": "Công cụ đã mở trong trình duyệt của bạn và vẫn bật cho đến khi bạn đóng cửa sổ này.",
+  "inspect.open": "Mở trong trình duyệt",
+  "inspect.failed": "Không thể khởi động công cụ nhà phát triển",
+  "save.image": "Lưu hình ảnh",
+  "save.video": "Lưu video",
+  "save.audio": "Lưu âm thanh",
+  "hang.reloaded": "Trang không phản hồi và đã được tải lại"
+}

@@ -1,0 +1,20 @@
+{
+  "tray.open": "Aç",
+  "tray.quit": "Çıx",
+  "notify.open": "Aç",
+  "download.done": "Endirmə tamamlandı",
+  "download.failed": "Endirmə alınmadı",
+  "chooser.open": "Fayl seçin",
+  "chooser.openMany": "Fayllar seçin",
+  "offline.title": "Bağlantı yoxdur",
+  "offline.body": "Bu tətbiq öz saytına çata bilmədi. Şəbəkə qayıdan kimi özü yenidən cəhd edəcək.",
+  "offline.hint": "İndi cəhd etmək üçün Ctrl+R düymələrini basın.",
+  "inspect.title": "Tərtibatçı alətləri aktivdir",
+  "inspect.body": "Brauzerinizdə açıldı və bu pəncərəni bağlayana qədər aktiv qalır.",
+  "inspect.open": "Brauzerdə aç",
+  "inspect.failed": "Tərtibatçı alətləri başlamadı",
+  "save.image": "Şəkli saxla",
+  "save.video": "Videonu saxla",
+  "save.audio": "Audionu saxla",
+  "hang.reloaded": "Səhifə cavab vermirdi və yenidən yükləndi"
+}

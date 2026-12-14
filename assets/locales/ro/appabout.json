@@ -1,0 +1,9 @@
+{
+  "isolated": "Rulează izolat, în propriul proces",
+  "linux": "Aplicație Linux",
+  "lordos": "Aplicație CollinS",
+  "package": "Aplicație instalată (.lpk)",
+  "system": "Aplicație de sistem – parte din CollinS, verificată împreună cu acesta",
+  "title": "Despre {app}",
+  "version": "Versiunea {v}"
+}

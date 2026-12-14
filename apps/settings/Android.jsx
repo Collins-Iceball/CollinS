@@ -1,0 +1,241 @@
+// Settings → Android (LordOS-bridge docs/ANDROID.md §2, docs/PHASES.md A1 item 7 and "Android lifecycle", approved
+// 2026-12-07; sdk/androidsys.js): the "Turn on Android apps" switch (the lordos-bridge-android package, the binder
+// modules and LordOS's own Android images, each a closed admin action), what Android is doing now, when it stops by
+// itself, the apps allowed to keep it running in the background, the microphone (off by default; person-only), the
+// shared folder ~/Android, the space it takes and "Remove Android": its data deleted (it can't go to the Trash: it
+// belongs to Android's own users), the person's ~/Android folder to the Trash, and for an administrator the images too.
+// Every switch here is the person's: lord.admin.request is refused to an AI agent's input, and the page is person-only.
+// microG (LordOS-bridge docs/proto/microg-eval.md, M1–M7, approved 2026-12-08): off by default; its card shows only
+// when the Android store can install from microG's own source (sdk/microg.js), with the honest list of what works and
+// what doesn't, a confirmation, and "Keep Android running for notifications" (M5) while it is on.
+import {
+  View, Text, useLocale, useTheme, useStore, Button, Toggle, ConfirmDialog, WindowSheet, errorText, wm, spacing, typeScale,
+  admin, useSettings, fs, useLauncherApps, launchApp, direction, formatBytes, useSystemInfo,
+  androidSys, refreshAndroidSys, androidSupported, ensureAndroid, androidInfo, turnOnAndroid, removeAndroid, stopAndroid, setAndroidMic, androidPrefs, setAndroidPrefs,
+  ANDROID_IDLE_CHOICES, microgAvailable, setMicrog, microgLeftoversNow, restartAndroid,
+} from '@lordos/sdk';
+import { useEffect, useState } from 'react';
+import { Stack, Section, SettingRow, ValueRow, Note, Actions, Message, PopUp } from './ui.jsx';
+
+const homeDir = () => { try { return lord.fs.home(); } catch (e) { return ''; } };
+// a path reads left to right in every language, at the row's start
+const exists = (p) => { try { return !!fs.stat(p); } catch (e) { return false; } };
+const pathStyle = () => ({ direction: 'ltr', textAlign: direction() === 'rtl' ? 'right' : 'left' });
+
+export function AndroidSettings() {
+  const { t: tr } = useLocale();
+  const th = useTheme();
+  const [s] = useSettings();
+  const info = useSystemInfo(60000);
+  const isAdmin = admin.available() && !!info.admin;
+  const st = useStore(androidSys);
+  const prefs = androidPrefs(s);
+  const [step, setStep] = useState(null);
+  const [msg, setMsg] = useState(null);
+  const [ask, setAsk] = useState(null);          // 'data' | 'all' | 'microgOn' | 'microgOff' while the confirmation shows
+  const [mgStep, setMgStep] = useState(null);
+  const [mgMsg, setMgMsg] = useState(null);      // the switch's outcome, said in its own card (QA: failures were silent)
+  const [mgLeft, setMgLeft] = useState(() => microgLeftoversNow());
+  const launcher = useLauncherApps({ all: true });
+  const apps = launcher.filter((a) => String(a.id || '').startsWith('desktop:waydroid.'))
+    .map((a) => ({ pkg: String(a.id).slice('desktop:waydroid.'.length), name: a.name, Icon: a.Icon,
+      version: Number.isFinite(a.androidVersion) ? a.androidVersion : null }));
+  useEffect(() => {
+    refreshAndroidSys();
+    const id = setInterval(refreshAndroidSys, 3000);
+    return () => clearInterval(id);
+  }, []);
+  const on = st.installed && st.images;
+  // Android's own Settings app ("Android settings" in the launcher), opened like any Android app: Android starts or
+  // thaws first (sdk/apps.js), then its window opens
+  const ANDROID_SETTINGS = 'com.android.settings';
+  const hasAndroidSettings = apps.some((a) => a.pkg === ANDROID_SETTINGS);
+  const openAndroidApp = (pkg) => { setMsg(null); launchApp(`desktop:waydroid.${pkg}`); };
+  // x86-64 only for now: elsewhere the switch stays off and says why (an Android already on keeps its other rows)
+  const supported = androidSupported();
+  const home = homeDir();
+  const shared = home ? `${home}/Android` : '';
+
+  const turnOn = async () => {
+    setMsg(null);
+    try {
+      await turnOnAndroid((k) => setStep(k));
+      setMsg({ ok: true, text: tr('android.settings.ready') });
+    } catch (e) {
+      setMsg({ ok: false, text: errorText(e) });
+    } finally { setStep(null); }
+  };
+  // mode: 'on' | 'off' | 'update' | 'remove' — called in the click itself (setMicrog issues the store job before any await)
+  const microg = async (mode) => {
+    setAsk(null);
+    setMgMsg(null);
+    let o;
+    try { o = await setMicrog(mode, setMgStep); } catch (e) { o = { ok: false, key: 'android.microg.failed', code: (e && e.code) || '' }; }
+    setMgStep(null);
+    setMgLeft(microgLeftoversNow());
+    const why = o.code ? errorText(o.code) : '';
+    const names = (o.leftovers || []).map((p) => tr(p === 'com.android.vending' ? 'android.microg.companion' : 'android.microg.services')).join(', ');
+    setMgMsg({ ok: !!o.ok, text: tr(o.key, { apps: names }) + (why && !o.ok ? ` (${why})` : '') });
+  };
+  const remove = async () => {
+    const all = ask === 'all';
+    setAsk(null);
+    setMsg(null);
+    try {
+      await removeAndroid(all);
+      if (shared && exists(shared)) { try { fs.trash(shared); } catch (e) { /* the folder stays; Android's data is gone */ } }
+      setMsg({ ok: true, text: tr('android.settings.removed') });
+    } catch (e) { setMsg({ ok: false, text: errorText(e) }); }
+  };
+  const openShared = () => {
+    try { if (shared && !exists(shared)) fs.mkdir(shared); } catch (e) { /* Files says so */ }
+    wm.open('files', { new: true, args: { path: shared, nonce: Date.now() } });
+  };
+  const toggleBackground = (pkg, v) => {
+    const list = prefs.background.filter((p) => p !== pkg);
+    setAndroidPrefs({ background: v ? [...list, pkg] : list });
+  };
+  const stateText = st.running ? (st.frozen ? tr('android.status.paused') : st.memoryMiB
+    ? tr('android.status.runningMemory', { mb: String(st.memoryMiB) }) : tr('android.status.running')) : tr('android.settings.stopped');
+  const busy = !!st.busy || !!step;
+
+  return (
+    <Stack>
+      <Section title={tr('android.settings.title')} footer={tr('android.settings.footer')}>
+        <SettingRow label={tr('android.settings.turnOn')} hint={tr('android.settings.turnOnHint')} handsFinal>
+          <Toggle small pending on={on || !!step} disabled={busy || on || !supported || !admin.available()} onChange={(v) => { if (v) turnOn(); }} />
+        </SettingRow>
+        {!supported && !on ? <Note>{tr('android.settings.needsPc')}</Note> : null}
+        {step ? <Note>{tr(`android.settings.step.${step}`)}</Note> : null}
+        {on ? <ValueRow label={tr('android.settings.state')} value={stateText} /> : null}
+        {on && st.running ? (
+          <Actions style={{ paddingVertical: spacing.s }}>
+            <Button small label={tr('android.status.stop')} disabled={busy} onClick={() => stopAndroid().catch((e) => setMsg({ ok: false, text: errorText(e) }))} />
+          </Actions>
+        ) : null}
+        {/* stopped: start it here too (the same on-demand start as opening an Android app, sdk/androidsys.js) */}
+        {on && !st.running ? (
+          <Actions style={{ paddingVertical: spacing.s }}>
+            <Button small label={tr('android.settings.start')} disabled={busy || !supported}
+              onClick={() => { setMsg(null); ensureAndroid().catch((e) => setMsg({ ok: false, text: errorText(e) })); }} />
+          </Actions>
+        ) : null}
+        {st.busy === 'starting' ? <Note>{tr('android.settings.starting')}</Note> : null}
+        {on && hasAndroidSettings ? (
+          <Actions style={{ paddingVertical: spacing.s }}>
+            <Button small label={tr('android.settings.openAndroidSettings')} disabled={busy || !supported} onClick={() => openAndroidApp(ANDROID_SETTINGS)} />
+          </Actions>
+        ) : null}
+      </Section>
+      {on ? (
+        <Section title={tr('android.settings.appsTitle')}>
+          {apps.length ? apps.map((a) => (
+            <SettingRow key={a.pkg} label={a.name} icon={a.Icon ? <a.Icon size={22} /> : null}
+              hint={a.version != null ? tr('android.settings.version', { v: String(a.version) }) : undefined}>
+              <Actions>
+                {/* Android's own App info for it (permissions, storage, notifications, open by default): person-only */}
+                <Button small label={tr('android.settings.appInfo')} disabled={busy || !supported}
+                  onClick={() => { setMsg(null); ensureAndroid().then(() => androidInfo(a.pkg), (e) => setMsg({ ok: false, text: errorText(e) })); }} />
+                <Button small label={tr('android.action.open')} disabled={busy || !supported} onClick={() => openAndroidApp(a.pkg)} />
+              </Actions>
+            </SettingRow>
+          )) : <Note>{tr('android.settings.noApps')}</Note>}
+        </Section>
+      ) : null}
+      {on ? (
+        <Section title={tr('android.settings.whenTitle')} footer={tr('android.settings.whenFooter')}>
+          <SettingRow label={tr('android.settings.idle')}>
+            <PopUp value={prefs.idleMinutes} onChange={(v) => setAndroidPrefs({ idleMinutes: Number(v) })}
+              options={ANDROID_IDLE_CHOICES.map((m) => [m, tr('android.settings.minutes', { count: m })])} />
+          </SettingRow>
+        </Section>
+      ) : null}
+      {on ? (
+        <Section title={tr('android.settings.backgroundTitle')} footer={tr('android.settings.backgroundFooter')}>
+          {apps.length ? apps.map((a) => (
+            <SettingRow key={a.pkg} label={a.name} icon={a.Icon ? <a.Icon size={22} /> : null}>
+              <Toggle small on={prefs.background.includes(a.pkg)} onChange={(v) => toggleBackground(a.pkg, v)} />
+            </SettingRow>
+          )) : <Note>{tr('android.settings.noApps')}</Note>}
+        </Section>
+      ) : null}
+      {on ? (
+        <Section title={tr('android.settings.privacyTitle')}>
+          <SettingRow label={tr('android.settings.mic')} hint={tr('android.settings.micHint')} handsFinal>
+            <Toggle small on={prefs.mic} onChange={(v) => setAndroidMic(v).catch((e) => setMsg({ ok: false, text: errorText(e) }))} />
+          </SettingRow>
+        </Section>
+      ) : null}
+      {on && (st.microg || microgAvailable()) ? (
+        <Section title={tr('android.microg.title')} footer={tr('android.microg.footer')}>
+          <Note>{tr('android.microg.what')}</Note>
+          <Note>{tr('android.microg.works')}</Note>
+          <Note>{tr('android.microg.doesnt')}</Note>
+          <SettingRow label={tr('android.microg.turnOn')} hint={tr('android.microg.turnOnHint')} handsFinal>
+            <Toggle small pending on={st.microg || mgStep === 'install'} disabled={busy || !!mgStep}
+              onChange={(v) => setAsk(v ? 'microgOn' : 'microgOff')} />
+          </SettingRow>
+          {mgStep ? <Note>{tr(`android.microg.step.${mgStep}`)}</Note> : null}
+          {mgMsg ? <Message msg={mgMsg} /> : null}
+          {!st.microg && mgLeft.length && !mgStep ? (
+            <SettingRow label={tr('android.microg.leftTitle')}
+              hint={mgLeft.map((p) => tr(p === 'com.android.vending' ? 'android.microg.companion' : 'android.microg.services')).join(', ')}>
+              <Button small destructive handsDeny="never" label={tr('android.microg.removeLeft')} disabled={busy} onClick={() => microg('remove')} />
+            </SettingRow>
+          ) : null}
+          {st.microg ? (
+            <SettingRow label={tr('android.microg.push')}
+              hint={st.running && st.memoryMiB ? tr('android.microg.pushHint', { mb: String(st.memoryMiB) }) : tr('android.microg.pushHintIdle')}>
+              <Toggle small on={prefs.microgPush} onChange={(v) => setAndroidPrefs({ microgPush: v })} />
+            </SettingRow>
+          ) : null}
+          {st.microg ? (
+            <Actions style={{ paddingVertical: spacing.s }}>
+              {microgAvailable() ? <Button small handsDeny="never" label={tr('android.microg.update')} disabled={busy || !!mgStep}
+                onClick={() => microg('update')} /> : null}
+              {st.running ? <Button small label={tr('android.microg.restart')} disabled={busy || !!mgStep}
+                onClick={() => restartAndroid().catch((e) => setMsg({ ok: false, text: errorText(e) }))} /> : null}
+            </Actions>
+          ) : null}
+        </Section>
+      ) : null}
+      {on ? (
+        <Section title={tr('android.settings.sharedTitle')} footer={tr('android.settings.sharedFooter')}>
+          <ValueRow label={tr('android.settings.sharedFolder')}>
+            <Text style={{ fontSize: typeScale.body, color: th.textDim, ...pathStyle() }}>{shared ? '~/Android' : '—'}</Text>
+          </ValueRow>
+          <Actions style={{ paddingVertical: spacing.s }}>
+            <Button small label={tr('android.settings.openShared')} disabled={!shared} onClick={openShared} />
+          </Actions>
+        </Section>
+      ) : null}
+      {st.installed || st.images ? (
+        <Section title={tr('android.settings.storageTitle')} footer={tr('android.settings.storageFooter')}>
+          <ValueRow label={tr('android.settings.memory')} value={st.running ? formatBytes(st.memoryMiB * 1048576) : '—'} />
+          <Actions style={{ paddingVertical: spacing.s }}>
+            <Button small destructive label={tr('android.settings.removeData')} disabled={busy} onClick={() => setAsk('data')} />
+            {isAdmin ? <Button small destructive label={tr('android.settings.removeAll')} disabled={busy} onClick={() => setAsk('all')} /> : null}
+          </Actions>
+        </Section>
+      ) : null}
+      {st.busy === 'removing' ? <Note>{tr('android.settings.removing')}</Note> : null}
+      {msg ? <Message msg={msg} /> : null}
+      {ask === 'microgOn' || ask === 'microgOff' ? (
+        <WindowSheet>{(area) => (
+          <ConfirmDialog area={area} destructive={ask === 'microgOff'} handsDeny="never" title={tr(ask === 'microgOn' ? 'android.microg.onTitle' : 'android.microg.offTitle')}
+            detail={tr(ask === 'microgOn' ? 'android.microg.onDetail' : 'android.microg.offDetail')}
+            okLabel={tr(ask === 'microgOn' ? 'android.microg.onOk' : 'android.microg.offOk')} cancelLabel={tr('android.settings.cancel')}
+            onOk={() => microg(ask === 'microgOn' ? 'on' : 'off')} onCancel={() => setAsk(null)} />
+        )}</WindowSheet>
+      ) : null}
+      {ask === 'data' || ask === 'all' ? (
+        <WindowSheet>{(area) => (
+          <ConfirmDialog area={area} destructive title={tr(ask === 'all' ? 'android.settings.removeAllTitle' : 'android.settings.removeDataTitle')}
+            detail={tr(ask === 'all' ? 'android.settings.removeAllDetail' : 'android.settings.removeDataDetail')}
+            okLabel={tr(ask === 'all' ? 'android.settings.removeAll' : 'android.settings.removeData')} cancelLabel={tr('android.settings.cancel')}
+            onOk={remove} onCancel={() => setAsk(null)} />
+        )}</WindowSheet>
+      ) : null}
+    </Stack>
+  );
+}

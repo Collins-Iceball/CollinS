@@ -1,0 +1,9 @@
+{
+  "isolated": "Toimii eristettynä omassa prosessissaan",
+  "linux": "Linux-sovellus",
+  "lordos": "CollinS-sovellus",
+  "package": "Asennettu sovellus (.lpk)",
+  "system": "Järjestelmäsovellus – osa CollinS:ää ja varmennettu sen mukana",
+  "title": "Tietoja: {app}",
+  "version": "Versio {v}"
+}

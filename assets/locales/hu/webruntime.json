@@ -1,0 +1,20 @@
+{
+  "tray.open": "Megnyitás",
+  "tray.quit": "Kilépés",
+  "notify.open": "Megnyitás",
+  "download.done": "A letöltés befejeződött",
+  "download.failed": "A letöltés sikertelen",
+  "chooser.open": "Fájl kiválasztása",
+  "chooser.openMany": "Fájlok kiválasztása",
+  "offline.title": "Nincs kapcsolat",
+  "offline.body": "Ez az alkalmazás nem érte el a webhelyét. Amint a hálózat visszatér, magától újra megpróbálja.",
+  "offline.hint": "Nyomja meg a Ctrl+R billentyűket a mostani próbálkozáshoz.",
+  "inspect.title": "A fejlesztői eszközök be vannak kapcsolva",
+  "inspect.body": "Megnyíltak a böngészőjében, és bekapcsolva maradnak, amíg be nem zárja ezt az ablakot.",
+  "inspect.open": "Megnyitás böngészőben",
+  "inspect.failed": "A fejlesztői eszközök nem indultak el",
+  "save.image": "Kép mentése",
+  "save.video": "Videó mentése",
+  "save.audio": "Hang mentése",
+  "hang.reloaded": "Az oldal nem válaszolt, ezért újra betöltődött"
+}

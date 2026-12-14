@@ -1,0 +1,14 @@
+/* LordOS's GTK 4 theme with flat window buttons (Flat, light mode): GTK 4's own style, as in the LordOS theme, with
+ * the window controls flat like the Classic and Workspaces frames: no circle behind the icon, a tint under the pointer,
+ * close red. GTK 4 draws its own symbolic icons (restore while maximized) in the button's color. libadwaita apps ignore
+ * gtk-theme: they get the same buttons through the GTK 4 user style sheet LordOS keeps.
+ * Idea and first version: Arthur Lozano (@arthurlozano), PR #300. */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");
+
+/* the flat window controls (the same sheet the GTK 4 user style sheet imports for libadwaita apps) */
+@import url("windowcontrols.css");
+
+/* Maximized and tiled windows keep their corners, as LordOS's own frames do in every style but fullscreen (GTK 4
+ * squares them); LordOS also clips the window to the running style's radius. Fullscreen stays square. */
+window.csd.maximized, window.csd.tiled, window.csd.tiled-top, window.csd.tiled-left, window.csd.tiled-right,
+window.csd.tiled-bottom { border-radius: 8px 8px 0 0; }

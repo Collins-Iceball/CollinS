@@ -1,0 +1,9 @@
+{
+  "isolated": "الگ تھلگ، اپنے پروسیس میں چلتی ہے",
+  "linux": "Linux ایپ",
+  "lordos": "CollinS ایپ",
+  "package": "انسٹال شدہ ایپ (.lpk)",
+  "system": "سسٹم ایپ — CollinS کا حصہ، اس کے ساتھ تصدیق شدہ",
+  "title": "{app} کے بارے میں",
+  "version": "ورژن {v}"
+}
