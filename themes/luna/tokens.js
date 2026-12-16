@@ -12,6 +12,14 @@ export const accents = {
   violeta: '#6b4fbb',
   rosa: '#c6306f',
   grafito: '#5f6b7a',
+  rojo: '#ff453a',
+  fucsia: '#ff4fa3',
+  marron: '#a9744f',
+  morado: '#a259ff',
+  turquesa: '#2ec4b6',
+  celeste: '#4fb8f0',
+  vino: '#b33a55',
+  gris: '#8e8e93',
 };
 
 // Luna's own picture (theme.json "wallpaper": { "id" }) is Paper hills from LordOS's wallpaper catalog; its 1080p copy is

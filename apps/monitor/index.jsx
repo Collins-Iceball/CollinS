@@ -32,7 +32,7 @@ import { GpuTab } from './GpuView.jsx';
 export function Icon({ size }) { return <MonitorIcon size={size} />; }
 
 // Series colors (TangoOS's)
-export const C = { mem: '#8b5cf6', system: '#5b4bc4', cache: '#c4b5fd', rx: '#22c55e', tx: '#f97316', read: '#2f7cf6', write: '#ec4899' };
+export const C = { mem: '#e0a100', system: '#8a6200', cache: '#ffdf80', rx: '#22c55e', tx: '#f97316', read: '#2f7cf6', write: '#ec4899' };
 
 // Settings → Privacy → Monitor (the page belongs to another module: registered if it exists).
 if (typeof sdk.registerPrivacySection === 'function') sdk.registerPrivacySection({ id: 'monitor', order: 10, Component: MonitorPrivacy });

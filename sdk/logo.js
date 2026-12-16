@@ -9,7 +9,6 @@ const LordOSLogoSame = memo(function LordOSLogo({ size: s = 64 }) {
   return h(View, {
     style: {
       width: s, height: s, borderRadius: s * 0.22,
-      boxShadow: s > 24 ? `0 ${s * 0.04}px ${s * 0.12}px rgba(0,0,0,0.5)` : 'none',
     },
   }, h(Image, { src: `asset:icons/lordos-icon-${px}.png`, style: { width: s, height: s } }));
 });

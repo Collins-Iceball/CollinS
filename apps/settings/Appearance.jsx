@@ -633,7 +633,7 @@ function GeneralTab({ e }) {
       <Section>
         {themeSupports(e, 'accent') ? (
           <SettingRow label={tr('shell.cc.accent')}>
-            <View style={{ flexDirection: 'row', gap: spacing.s, direction: 'ltr' }}>
+            <View style={{ flexWrap: 'wrap'/*accents*/, flexDirection: 'row', gap: spacing.s, direction: 'ltr' }}>
               {Object.entries(t.accents || {}).map(([name, c]) => (
                 <View key={name} focusable onClick={() => set({ accent: name })} onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { set({ accent: name }); return true; } return false; }}
                   accessibilityRole="radio" accessibilityLabel={name} accessibilityState={{ checked: (s.accent || t.accentName) === name }}

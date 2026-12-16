@@ -1,13 +1,13 @@
 ---
-title: Instalar o LordOS
+title: Instalar o CollinS
 app: installer
 section: apps
 order: 40
 keywords: instalar, disco, live, usb, instalador
 ---
-# Instalar o LordOS
+# Instalar o CollinS
 
-No sistema ao vivo (o pendrive ou o CD do LordOS), o assistente **Instalar o LordOS** copia o
+No sistema ao vivo (o pendrive ou o CD do CollinS), o assistente **Instalar o CollinS** copia o
 sistema para o disco.
 
 1. Idioma, região e fuso horário.

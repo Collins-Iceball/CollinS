@@ -12,6 +12,14 @@ export const accents = {
   naranja: '#ea7a0c',
   verde: '#16a34a',
   grafito: '#6b7280',
+  rojo: '#ff453a',
+  fucsia: '#ff4fa3',
+  marron: '#a9744f',
+  morado: '#a259ff',
+  turquesa: '#2ec4b6',
+  celeste: '#4fb8f0',
+  vino: '#b33a55',
+  gris: '#8e8e93',
 };
 
 export const wallpapers = lordosWallpapers;

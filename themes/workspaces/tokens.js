@@ -24,6 +24,14 @@ export const accents = {
   // the proposal's amber (origin.accent #F4AE48 / #A9650A): deeper in dark mode so the white text apps put on the
   // accent keeps 3:1; with it the focus ring stays the brand's violet (origin.focus)
   ambar: '#C27A12',
+  rojo: '#ff453a',
+  fucsia: '#ff4fa3',
+  marron: '#a9744f',
+  morado: '#a259ff',
+  turquesa: '#2ec4b6',
+  celeste: '#4fb8f0',
+  vino: '#b33a55',
+  gris: '#8e8e93',
 };
 // The same hues one step deeper: text and white-on-accent fills in light mode keep 4.5:1 or close to it.
 export const deep = {
@@ -34,6 +42,14 @@ export const deep = {
   verde: '#15803D',
   grafito: '#5D5B78',
   ambar: '#A9650A',
+  rojo: '#c9231a',
+  fucsia: '#c4246f',
+  marron: '#7d5030',
+  morado: '#7230c9',
+  turquesa: '#0f766e',
+  celeste: '#0b6fa4',
+  vino: '#8a2239',
+  gris: '#5f5f66',
 };
 
 // The accent of a user who never chose one (settings.accent null): rosa, which goes with the default wallpaper's neon.

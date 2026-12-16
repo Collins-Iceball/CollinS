@@ -22,7 +22,7 @@ export function Icon({ size }) {
   const s = size;
   return (
     <View style={{ width: s, height: s, borderRadius: s * 0.225, overflow: 'hidden', direction: 'ltr',
-      background: 'linear-gradient(160deg, #1b1f6b 0%, #0d1138 100%)' }}>
+      background: 'linear-gradient(160deg, #2a1c00 0%, #0d0a02 100%)' }}>
       <View style={{ position: 'absolute', left: s * 0.47, top: s * 0.12, width: s * 0.06, height: s * 0.46, borderRadius: s * 0.03, backgroundColor: '#EEEAFF' }} />
       <View style={{ position: 'absolute', left: s * 0.39, top: s * 0.54, width: s * 0.22, height: s * 0.08, borderRadius: s * 0.02, backgroundColor: '#ffffff' }} />
       <View style={{ position: 'absolute', left: s * 0.3, top: s * 0.62, width: s * 0.4, height: s * 0.24,

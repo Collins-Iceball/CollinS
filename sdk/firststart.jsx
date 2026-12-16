@@ -24,7 +24,7 @@ import { DesktopStyleThumb } from './stylethumb.jsx';
 import { DESKTOPS, FLOAT_W, shouldShow, startState, cleanState, choose, next, back, canNext, themeToApply, clampFloat, floatPlace } from './firststartmodel.js';
 
 // its own look in every theme, as in the approved design: a dark glass panel and the brand's violet
-const INK = '#f4f4f6', DIM = 'rgba(244,244,246,0.62)', LINE = 'rgba(255,255,255,0.14)', GLASS = 'rgba(24,22,34,0.86)', VIOLET = '#7C5CFF';
+const INK = '#f4f4f6', DIM = 'rgba(244,244,246,0.62)', LINE = 'rgba(255,255,255,0.14)', GLASS = 'rgba(24,22,34,0.86)', VIOLET = '#FFC61A';
 const AMBER = '#f5b43c';
 const FLOAT_H = 186;            // the floating box's height, for keeping it inside the work area
 
@@ -102,7 +102,7 @@ function Btn({ label, onClick, main, disabled, grow }) {
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       style={{ height: 34, paddingHorizontal: 18, borderRadius: 10, alignItems: 'center', justifyContent: 'center', ...(grow ? { flex: 1 } : null),
         backgroundColor: main ? VIOLET : hover ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.10)', opacity: disabled ? 0.35 : hover && main ? 0.88 : 1 }}>
-      <Text style={{ fontSize: 14, fontWeight: 600, color: main ? '#fff' : INK, whiteSpace: 'nowrap' }}>{label}</Text>
+      <Text style={{ fontSize: 14, fontWeight: 600, color: main ? '#1d1602' : INK, whiteSpace: 'nowrap' }}>{label}</Text>
     </View>
   );
 }
@@ -126,7 +126,7 @@ function Card({ id, desk, on, width }) {
   return (
     <View onClick={() => pick(id)} focusable accessibilityLabel={desk.name} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
       style={{ width, padding: 10, paddingBottom: 14, borderRadius: 16, border: `2px solid ${on ? VIOLET : 'transparent'}`,
-        backgroundColor: on ? 'rgba(124,92,255,0.14)' : hover ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.05)' }}>
+        backgroundColor: on ? 'rgba(255,198,26,0.14)' : hover ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.05)' }}>
       <View style={{ width: thumbW, height: thumbH, borderRadius: 10, overflow: 'hidden', border: `1px solid ${LINE}` }}>
         <Image src={`asset:desktops/${id}.jpg`} style={{ width: thumbW, height: thumbH }} />
       </View>
@@ -307,9 +307,9 @@ function Floating({ cur }) {
             return (
               <View key={id} onClick={() => { if (!on) pick(id); }} focusable accessibilityLabel={cur.desks[id]?.name || id}
                 style={{ height: 30, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, borderRadius: 8,
-                  border: `1.5px solid ${on ? VIOLET : 'transparent'}`, backgroundColor: on ? 'rgba(124,92,255,0.16)' : 'rgba(255,255,255,0.05)' }}>
+                  border: `1.5px solid ${on ? VIOLET : 'transparent'}`, backgroundColor: on ? 'rgba(255,198,26,0.16)' : 'rgba(255,255,255,0.05)' }}>
                 <Text style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: INK, textAlign: 'start', whiteSpace: 'nowrap' }}>{cur.desks[id]?.name || id}</Text>
-                {on ? <Text style={{ fontSize: 13, color: '#b9a8ff' }}>✓</Text> : null}
+                {on ? <Text style={{ fontSize: 13, color: '#FFDB6E' }}>✓</Text> : null}
               </View>
             );
           })}

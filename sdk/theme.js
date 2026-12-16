@@ -81,7 +81,7 @@ function publishTokens(value) {
 // GTK order: traffic lights on the left, or buttons on the right in a taskbar-style theme, unless the person chose
 // a side in Settings → Desktop & Dock → Title bars (sdk/windowbuttons.js, issue #58). gtkButtonStyle is their look,
 // 'round' or 'flat' (gtkButtonStyle in sdk/windowbuttons.js): lord-server names the GTK theme by it.
-const GNOME_ACCENTS = { azul: 'blue', violeta: 'purple', rosa: 'pink', naranja: 'orange', verde: 'green', grafito: 'slate',
+const GNOME_ACCENTS = { fucsia: 'pink', marron: 'orange', morado: 'purple', vino: 'red', gris: 'slate', azul: 'blue', violeta: 'purple', rosa: 'pink', naranja: 'orange', verde: 'green', grafito: 'slate',
   rojo: 'red', amarillo: 'yellow', turquesa: 'teal', celeste: 'blue' };
 let portalSent = '';
 // the side chosen for the running style (Style settings → Windows, per style since 0.8.9.6.3): Linux apps that draw

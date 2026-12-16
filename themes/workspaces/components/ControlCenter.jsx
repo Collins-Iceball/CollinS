@@ -23,7 +23,7 @@ import { activities, newActivity } from '../state.js';
 import { tween, EASE } from '../motion.js';
 
 export const CC_W = 360;
-const QUICK = ['lumo-celestial', 'crystal-crown', 'royal-flow', 'event-horizon'];
+const QUICK = ['collins-01', 'collins-02', 'collins-03', 'collins-04'];
 const openSettings = (onClose, section, page) => { onClose(); wm.open('settings', { args: { section, ...(page ? { page } : null) } }); };
 
 function Tile({ t, children, style }) {

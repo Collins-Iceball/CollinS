@@ -450,7 +450,7 @@ const char *fp_create(const char *disk, uint64_t start, uint64_t end, FpUndo *u)
 #ifdef FP_TEST
     if (fp_test_fail == 2) { fp_undo(u); return "install.formatRootFailed"; }
 #endif
-    { const char *const m[] = { "/usr/sbin/mkfs.ext4", "-F", "-q", "-L", "LordOS", u->root, NULL };
+    { const char *const m[] = { "/usr/sbin/mkfs.ext4", "-F", "-q", "-L", "CollinS", u->root, NULL };
       if (admin_run(m)) { fp_undo(u); return "install.formatRootFailed"; } }
     return NULL;
 }

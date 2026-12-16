@@ -22,10 +22,10 @@ terminal-box: "terminal_box_*.png"
 
 # the crown, small, above the menu
 + image {
-    left = 50%-48
-    top = 50%-250
-    width = 96
-    height = 96
+    left = 50%-80
+    top = 50%-280
+    width = 160
+    height = 160
     file = "crown.png"
 }
 

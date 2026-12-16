@@ -13,7 +13,7 @@
 #                    tab instead of the installer. lord-server reads it (lord.system.info().liveCheck,
 #                    sdk/livestart.js); nothing is needed here either.
 set -u
-USER_NAME=lordos
+USER_NAME=collins
 # The OVA image (docs/ISO.md): the person made their account on the first boot, in the session of the
 # setup account, which could not be removed from inside. Nothing logs in as it now.
 if [ -e /etc/lordos/first-account.done ]; then

@@ -679,7 +679,7 @@ const passFilled = () => !!(pw.pass && pw.pass.filled);
 const passSame = () => !!(pw.pass && pw.pass2 && samePasswords(pw.pass, pw.pass2));
 const userErrors = (s, tr) => ({
   fullname: !s.fullname.trim() ? tr('installer.user.errFull') : /[:,\n]/.test(s.fullname) ? tr('installer.user.errFullChars') : null,
-  user: !RE_USER.test(s.user) ? tr('installer.user.errUser') : RESERVED.includes(s.user) || (FIRST_ACCOUNT && s.user === 'lordos') ? tr('installer.user.errReserved') : null,
+  user: !RE_USER.test(s.user) ? tr('installer.user.errUser') : RESERVED.includes(s.user) || (FIRST_ACCOUNT && s.user === 'collins') ? tr('installer.user.errReserved') : null,
   pass: !passFilled() ? tr('installer.user.errPass') : null,
   pass2: !passSame() ? tr('installer.user.errPass2') : null,
   host: !RE_HOST.test(s.host) ? tr('installer.user.errHost') : null,
@@ -785,7 +785,8 @@ function Summary() {
 function dryText(w, tr) {
   const role = (r) => mountName(ROLE_MOUNT[r] || r, tr);
   switch (w.op) {
-    case 'table': return tr('installer.dry.table', { cmd: (w.argv || []).map((x) => String(x).replace(/^\/usr\/s?bin\//, '')).join(' ') });
+    case 'wipe': return (w.argv || []).map((x) => String(x).replace(/^\/usr\/s?bin\//, '')).join(' ');
+    case 'table': return tr('installer.dry.table', { cmd: w.argv ? w.argv.map((x) => String(x).replace(/^\/usr\/s?bin\//, '')).join(' ') : `${w.layout} ${w.dev}` });
     case 'format': return w.erases ? tr('installer.dry.formatErases', { dev: w.dev, fs: fsName(w.fs), mount: role(w.role), erases: w.erases }) : tr('installer.dry.format', { dev: w.dev, fs: fsName(w.fs), mount: role(w.role) });
     case 'copy': return tr('installer.dry.copy', { dev: w.dev });
     case 'fstab': return tr('installer.dry.fstab', { dev: w.dev, mount: mountName(w.mount, tr), fs: fsName(w.fs) });

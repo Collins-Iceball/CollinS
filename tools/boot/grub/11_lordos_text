@@ -11,7 +11,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="${GRUB_CMDLINE_LINUX_DEFAULT:-} lordos.text=1" GRUB_
     !on && /^menuentry / { on = 1 }
     on { print }
     on && /^}/ { exit }
-' | sed -e "1s/^menuentry '[^']*'/menuentry 'LordOS (text mode)'/" \
+' | sed -e "1s/^menuentry '[^']*'/menuentry 'CollinS (text mode)'/" \
         -e "1s/\\\$menuentry_id_option '[a-z]*-simple-/\$menuentry_id_option 'lordos-text-/" \
         -e "1s/\\\$menuentry_id_option 'gnulinux-[^']*-advanced-/\$menuentry_id_option 'lordos-text-/" \
         -e "s/ vt.global_cursor_default=0//"

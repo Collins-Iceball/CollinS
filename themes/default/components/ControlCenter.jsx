@@ -18,7 +18,7 @@ import { useEffect, useRef, useState } from 'react';
 
 // Four wallpapers fit in the tile: the current one and a few from the collection (all of them are
 // in Settings → Wallpaper, which «Change Wallpaper…» opens).
-const QUICK = ['lumo-celestial', 'crystal-crown', 'royal-flow', 'event-horizon', 'aurora'];
+const QUICK = ['collins-01', 'collins-02', 'collins-03', 'collins-04'];
 function quickWallpapers(list, cur) {
   const current = findWallpaper(list, cur);
   const rest = QUICK.map((id) => list.find((w) => w.id === id)).filter((w) => w && w !== current);
@@ -290,7 +290,7 @@ export function ControlCenter({ t, top, onClose, area = null, at = null }) {
         ) : null}
         <Tile t={t} style={{ gap: 10 }}>
           <TileTitle t={t} onClick={() => openSettings(onClose, 'appearance')}>{tr('shell.cc.accent')}</TileTitle>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
+          <View style={{ flexWrap: 'wrap'/*accents*/, flexDirection: 'row', gap: 10 }}>
             {Object.entries(t.accents).map(([name, c]) => (
               <View key={name} onClick={() => set({ accent: name })} style={{ width: 22, height: 22, borderRadius: 11,
                 backgroundColor: c, border: (s.accent || t.accentName) === name ? `2px solid ${t.text}` : '0 solid transparent' }} />

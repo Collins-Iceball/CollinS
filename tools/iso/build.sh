@@ -121,18 +121,20 @@ PKGS_SSH="openssh-server openssh-sftp-server"
 # CollinS OS confirmed hardware & usability fixes (Latitude E5450 NVIDIA Tesla 535, UDisks2, FUSE2/3 + i386, GDebi, MTP, 7zip/unrar, VLC, VA-API)
 PKGS_COLLINS="wine wine64 wine32:i386 winetricks libwine libwine:i386 fonts-wine libgl1-mesa-dri:i386 libgl1:i386 mesa-vulkan-drivers:i386 libvulkan1 libvulkan1:i386 libasound2-plugins:i386 libsdl2-2.0-0:i386 libfreetype6:i386 udisks2 exfatprogs smartmontools fuse3 libfuse3-4 libfuse2t64 libfuse2t64:i386 gdebi gvfs gvfs-backends gvfs-fuse libmtp-runtime mtp-tools 7zip unrar vlc lutris i965-va-driver intel-media-va-driver vainfo"
 if [ "$ARCH" = "amd64" ]; then
-    PKGS_COLLINS="$PKGS_COLLINS linux-headers-amd64 nvidia-tesla-535-driver nvidia-tesla-535-kernel-dkms nvidia-settings-tesla-535 nvidia-tesla-535-vulkan-icd"
+    PKGS_COLLINS="$PKGS_COLLINS"
 fi
 
 
+PKGS_COLLINS="$PKGS_COLLINS jmtpfs"
 echo "== LordOS $VERSION: live ISO in $WORK"
 umount_all() {
-    for m in dev/pts dev proc sys run; do mountpoint -q "$CH/$m" 2>/dev/null && umount -l "$CH/$m" || true; done
+    for m in var/cache/apt/archives dev/pts dev proc sys run; do mountpoint -q "$CH/$m" 2>/dev/null && umount -l "$CH/$m" || true; done
 }
 trap umount_all EXIT
 umount_all
 rm -rf "$CH" "$IMG"
 mkdir -p "$CH" "$IMG/live" "$IMG/boot/grub" "$OUT"
+mkdir -p "$WORK/debs/partial"
 
 # 1. the LordOS packages: collins and the tested-hardware snapshot it depends on (docs/BENCHMARK.md)
 sh tools/iso/mkdeb.sh "$DEB"
@@ -156,7 +158,7 @@ echo "   $(basename "$RCDEB")"
 
 # 2. sistema base
 echo "== debootstrap $SUITE (minbase)"
-debootstrap --variant=minbase --components=main,contrib,non-free,non-free-firmware \
+debootstrap --cache-dir="$WORK/debs" --variant=minbase --components=main,contrib,non-free,non-free-firmware \
     "$SUITE" "$CH" "$MIRROR" > "$WORK/debootstrap.log" 2>&1 || { tail -20 "$WORK/debootstrap.log"; exit 1; }
 
 cat > "$CH/etc/apt/sources.list" <<EOF
@@ -164,11 +166,11 @@ deb $MIRROR $SUITE main contrib non-free non-free-firmware
 deb $MIRROR $SUITE-updates main contrib non-free non-free-firmware
 deb http://security.debian.org/debian-security $SUITE-security main contrib non-free non-free-firmware
 EOF
-echo lordos-live > "$CH/etc/hostname"
+echo CollinS-live > "$CH/etc/hostname"
 # networking is handled by LordOS (its own DHCP): no ifupdown or system interfaces (live-boot writes
 # its own on boot; lordos-live-prep resets it to just lo)
 mkdir -p "$CH/etc/network"; printf 'auto lo\niface lo inet loopback\n' > "$CH/etc/network/interfaces"
-printf '127.0.0.1\tlocalhost\n127.0.1.1\tlordos-live\n::1\tlocalhost ip6-localhost ip6-loopback\n' > "$CH/etc/hosts"
+printf '127.0.0.1\tlocalhost\n127.0.1.1\tCollinS-live\n::1\tlocalhost ip6-localhost ip6-loopback\n' > "$CH/etc/hosts"
 # no systemd-resolved: LordOS networking writes /etc/resolv.conf (a regular file, not a symlink)
 rm -f "$CH/etc/resolv.conf"; cp /etc/resolv.conf "$CH/etc/resolv.conf" 2>/dev/null || : > "$CH/etc/resolv.conf"
 # keep dpkg from starting services inside the chroot
@@ -179,6 +181,8 @@ mount -t proc proc "$CH/proc"; mount -t sysfs sysfs "$CH/sys"; mount -t tmpfs tm
 in_ch() { chroot "$CH" env DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 PATH=/usr/sbin:/usr/bin:/sbin:/bin "$@"; }
 
 echo "== paquetes"
+mount --bind "$WORK/debs" "$CH/var/cache/apt/archives"
+echo 'Acquire::Retries "10";' > "$CH/etc/apt/apt.conf.d/80collins-retries"
 [ "$ARCH" = "amd64" ] && in_ch dpkg --add-architecture i386
 in_ch apt-get update -q > "$WORK/apt.log" 2>&1
 # shellcheck disable=SC2086
@@ -203,29 +207,29 @@ install -D -m 644 tools/iso/rootfs/etc/wireplumber/wireplumber.conf.d/lordos-blu
 # a Bluetooth headset plays in high fidelity until its microphone is chosen (issue #78, docs/SOUND.md)
 install -D -m 644 tools/iso/rootfs/etc/wireplumber/wireplumber.conf.d/lordos-bluez-profiles.conf "$CH/etc/wireplumber/wireplumber.conf.d/lordos-bluez-profiles.conf"
 install -D -m 644 tools/iso/rootfs/etc/wireplumber/wireplumber.conf.d/lordos-volume.conf "$CH/etc/wireplumber/wireplumber.conf.d/lordos-volume.conf"
+install -D -m 644 tools/iso/rootfs/etc/polkit-1/rules.d/49-collins-udisks-mount.rules "$CH/etc/polkit-1/rules.d/49-collins-udisks-mount.rules"
+install -D -m 644 tools/iso/rootfs/etc/xdg/mimeapps.list "$CH/etc/xdg/mimeapps.list"
+install -D -m 644 tools/iso/rootfs/etc/modules-load.d/collins-fuse.conf "$CH/etc/modules-load.d/collins-fuse.conf"
+install -D -m 755 tools/iso/rootfs/usr/local/bin/phone "$CH/usr/local/bin/phone"
 install -D -m 644 tools/iso/rootfs/etc/pipewire/pipewire-pulse.conf.d/lordos-no-modules.conf "$CH/etc/pipewire/pipewire-pulse.conf.d/lordos-no-modules.conf"
 rm -f "$CH/tmp/lordos.deb" "$CH/tmp/lordos-hwdata.deb" "$CH/tmp/lordos-rclone.deb" "$CH/tmp/lordos-themes.deb"
 
 
-# Install ONLYOFFICE Desktop Editors out of the box (latest amd64 .deb from GitHub releases)
-if [ "$ARCH" = "amd64" ]; then
-    echo "== installing ONLYOFFICE Desktop Editors"
-    OO_API=$(printf "https://%s/repos/%s/%s/releases/latest" https://github.com ONLYOFFICE DesktopEditors)
-    OO_URL=$(curl -fsSL "$OO_API" | grep -oE 'https://[^"]+onlyoffice-desktopeditors_amd64\.deb' | head -n 1)
-    if [ -n "$OO_URL" ]; then
-        curl -fL "$OO_URL" -o "$CH/tmp/onlyoffice.deb" && \
-        in_ch apt-get install -y -q --no-install-recommends /tmp/onlyoffice.deb >> "$WORK/apt.log" 2>&1 || true
-        rm -f "$CH/tmp/onlyoffice.deb"
-    fi
-fi
 
+# ONLYOFFICE (about 280 MB, kept for the next run)
+if [ "$ARCH" = amd64 ]; then
+    echo "== ONLYOFFICE Desktop Editors"
+    [ -s "$WORK/onlyoffice.deb" ] || { curl -fL -C - https://github.com/ONLYOFFICE/DesktopEditors/releases/latest/download/onlyoffice-desktopeditors_amd64.deb -o "$WORK/onlyoffice.part" && mv "$WORK/onlyoffice.part" "$WORK/onlyoffice.deb"; }
+    cp "$WORK/onlyoffice.deb" "$CH/tmp/onlyoffice.deb"
+    in_ch apt-get install -y -q --no-install-recommends /tmp/onlyoffice.deb >> "$WORK/apt.log" 2>&1
+    rm -f "$CH/tmp/onlyoffice.deb"
+fi
 # Install LocalSend out of the box (latest amd64 .deb from GitHub releases)
 if [ "$ARCH" = "amd64" ]; then
     echo "== installing LocalSend"
-    LS_API=$(printf "https://%s/repos/%s/%s/releases/latest" https://github.com localsend localsend)
-    LS_URL=$(curl -fsSL "$LS_API" | grep -oE 'https://[^"]+linux-x86-64\.deb' | head -n 1)
+    LS_URL=$(curl -fsSL https://api.github.com/repos/localsend/localsend/releases/latest | grep -oE 'https://[^"]+linux-x86-64\.deb' | head -n 1)
     if [ -n "$LS_URL" ]; then
-        curl -fL "$LS_URL" -o "$CH/tmp/localsend.deb" && \
+        { [ -s "$WORK/localsend.deb" ] || { curl -fL -C - "$LS_URL" -o "$WORK/localsend.part" && mv "$WORK/localsend.part" "$WORK/localsend.deb"; }; } && cp "$WORK/localsend.deb" "$CH/tmp/localsend.deb" && \
         in_ch apt-get install -y -q --no-install-recommends /tmp/localsend.deb >> "$WORK/apt.log" 2>&1 || true
         rm -f "$CH/tmp/localsend.deb"
     fi
@@ -238,6 +242,9 @@ in_ch systemctl disable ssh.service ssh.socket > /dev/null 2>&1 || true
 
 # 3. configuration
 echo "== configuration"
+# the system's name; diverted so a Debian update does not bring the old one back
+in_ch dpkg-divert --local --no-rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+sed -i -e "s/^PRETTY_NAME=.*/PRETTY_NAME=\"CollinS $VERSION (Debian 13)\"/" -e 's/^NAME=.*/NAME="CollinS"/' "$CH/usr/lib/os-release"
 cat > "$CH/etc/locale.gen" <<'EOF'
 es_ES.UTF-8 UTF-8
 es_AR.UTF-8 UTF-8
@@ -265,7 +272,7 @@ printf '# Live ISO: logs in automatically as the collins user. The installed sys
 in_ch useradd --system --home-dir /var/lib/lordos-greeter --create-home --shell /usr/sbin/nologin --comment LordOS lordos-greeter
 in_ch usermod -aG render,video lordos-greeter
 install -m 440 tools/iso/rootfs/etc/sudoers.d/lordos-live "$CH/etc/sudoers.d/lordos-live"
-mkdir -p "$CH/var/lib/systemd/linger"; : > "$CH/var/lib/systemd/linger/lordos"
+mkdir -p "$CH/var/lib/systemd/linger"; : > "$CH/var/lib/systemd/linger/collins"
 # user PipeWire (the packages already enable the global units; just in case)
 in_ch systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service > /dev/null 2>&1 || true
 # LordOS on tty1 instead of the text login; the other consoles remain (Ctrl+Alt+F2)
@@ -278,7 +285,7 @@ in_ch systemctl enable bluetooth.service > /dev/null
 in_ch systemctl enable lordos-autoinstall.service > /dev/null   # runs only with lordos.auto=1 (docs/UNATTENDED.md)
 in_ch systemctl mask getty@tty1.service > /dev/null
 # the boot splash: the LordOS theme (the initramfs below is built with it); docs/ISO.md, "Boot splash"
-in_ch plymouth-set-default-theme collins
+in_ch plymouth-set-default-theme lordos
 # quiet and faster boot
 in_ch systemctl mask systemd-networkd-wait-online.service > /dev/null 2>&1 || true
 printf 'root:lordos\n' | in_ch chpasswd     # emergency console: root / collins (documented)
@@ -287,6 +294,7 @@ rm -f "$CH/usr/sbin/policy-rc.d"
 # the image's source packages and versions, published next to it (docs/SOURCE-OFFER.md); before the APT lists
 # go, so each package's origin is read from them
 sh tools/release/image-sources.sh "$CH" "$OUT/lordos-live-$VERSION-$ARCH.sources.tsv"
+umount "$CH/var/cache/apt/archives"
 in_ch apt-get clean
 rm -rf "$CH/var/lib/apt/lists/"* "$CH/var/cache/apt/"*.bin "$CH/tmp/"* "$CH/var/log/"*.log
 : > "$CH/etc/resolv.conf"
@@ -377,7 +385,7 @@ menuentry "Install automatically · lordos-auto.conf: erases the disk it names" 
 EOF
 echo "== ISO"
 rm -f "$ISO"
-grub-mkrescue -o "$ISO" "$IMG" -- -volid LORDOS_LIVE > "$WORK/grub-mkrescue.log" 2>&1 || { tail -20 "$WORK/grub-mkrescue.log"; exit 1; }
+grub-mkrescue -o "$ISO" "$IMG" -- -volid COLLINSLIVE > "$WORK/grub-mkrescue.log" 2>&1 || { tail -20 "$WORK/grub-mkrescue.log"; exit 1; }
 (cd "$OUT" && sha256sum "$(basename "$ISO")" > "$(basename "$ISO").sha256")
 
 T1=$(date +%s)
