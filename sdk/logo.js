@@ -2,7 +2,7 @@ import { createElement as h, memo } from 'react';
 import { View, Text, Image } from '@lordos/runtime';
 import { useTheme } from './theme.js';
 
-const ICON_SIZES =;
+const ICON_SIZES = [16, 20, 22, 24, 32, 36, 48, 64, 96, 128, 192, 256, 512];
 
 const LordOSLogoSame = memo(function LordOSLogo({ size: s = 64 }) {
   const px = ICON_SIZES.find((z) => z >= (s > 32 ? s * 2 : s)) || 1024;

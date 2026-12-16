@@ -8,12 +8,12 @@
 #   (the themes: npm run build on the development machine; the .bundle.js files travel with the tree)
 #   sudo tools/iso/build.sh [work folder]   # default /var/tmp/lordos-iso
 #
-# Result: <work>/out/collins-live-<version>-<arch>.iso, lordos_<version>_<arch>.deb,
-# lordos-hwdata_<snapshot date>_all.deb (the signed tested-hardware snapshot, which lordos depends on),
-# lordos-themes_<version>_all.deb (Classic, Workspaces and Luna, which lordos recommends; 0.8.9.6.3),
+# Result: <work>/out/lordos-live-<version>-<arch>.iso, lordos_<version>_<arch>.deb,
+# lordos-hwdata_<snapshot date>_all.deb (the signed tested-hardware snapshot, which collins depends on),
+# lordos-themes_<version>_all.deb (Classic, Workspaces and Luna, which collins recommends; 0.8.9.6.3),
 # lordos-machines_<version>_<arch>.deb and lordos-databases_<version>_<arch>.deb (the optional apps' programs, for the
 # release and the repository, never installed in the image; 0.8.9.6.3, docs/PACKAGES.md "Optional LordOS apps") and
-# collins-live-<version>-<arch>.sources.tsv (the image's source packages, tools/release/image-sources.sh)
+# lordos-live-<version>-<arch>.sources.tsv (the image's source packages, tools/release/image-sources.sh)
 set -eu
 
 [ "$(id -u)" = 0 ] || { echo "build.sh: run as root (sudo)" >&2; exit 1; }
@@ -42,7 +42,7 @@ case "$ARCH" in
     arm64) PKG_KERNEL=linux-image-arm64; PKGS_GRUB="grub-efi-arm64-bin"; GRUB_DIR=arm64-efi; SQUASHFS_BCJ=""; PKGS_MICROCODE=""; PKGS_FIRMWARE_ARCH=""; GRUB_META="grub-efi-arm64" ;;
     *) echo "build.sh: LordOS builds a live ISO for amd64 and arm64, not $ARCH" >&2; exit 1 ;;
 esac
-ISO="$OUT/collins-live-$VERSION-$ARCH.iso"
+ISO="$OUT/lordos-live-$VERSION-$ARCH.iso"
 DEB="$OUT/lordos_${VERSION}_$ARCH.deb"
 T0=$(date +%s)
 
@@ -54,12 +54,12 @@ done
 # Live system packages. LordOS does not use GNOME or KDE: only what is below (xwayland only for X11 apps).
 PKGS_BASE="$PKG_KERNEL initramfs-tools live-boot live-boot-initramfs-tools systemd-sysv udev kmod dbus dbus-user-session sudo locales tzdata
  iproute2 iputils-ping less nano ca-certificates apt dpkg passwd procps"
-# command-line tools, the same in the ISO and the Raspberry Pi image (also Recommends of the lordos package)
+# command-line tools, the same in the ISO and the Raspberry Pi image (also Recommends of the collins package)
 . "$ROOT/tools/iso/packages-tools.sh"
 # gsettings-desktop-schemas: without it GTK 3 apps can't read gtk-theme from the keyfile backend
 # lord-server writes, and they draw light Adwaita instead of LordOS / LordOS-dark (docs/WAYLAND.md)
 # file: xdg-open (Chromium's "open the download") finds a file's type with it, else a browser opens every file; also a
-# Depends of the lordos package (tools/iso/mkdeb.sh OPENDEPS)
+# Depends of the collins package (tools/iso/mkdeb.sh OPENDEPS)
 PKGS_LORDOS="systemd-zram-generator libwayland-server0 libwayland-client0 libxkbcommon0 xkb-data pipewire pipewire-pulse pipewire-alsa wireplumber rtkit polkitd pkexec
  alsa-ucm-conf wpasupplicant openvpn fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji libthai-data
  skkdic rime-data-pinyin-simp fonts-dejavu-core
@@ -82,7 +82,7 @@ PKGS_APPS="foot featherpad qt6-wayland chromium firefox-esr"
 # The toolkit audit (lordos-testbench --toolkits, docs/TOOLKIT-AUDIT.md) and every Python GTK or Qt app: the GTK 3 and
 # GTK 4 bindings and typelibs, PyQt5 and PyQt6, and Qt's Wayland plugins (without them a Qt app falls back to X11).
 # qgnomeplatform-qt5/-qt6: the Qt platform theme lord-server names (QT_QPA_PLATFORMTHEME=gnome, server/src/wl/toolkitenv.h),
-# with which Qt 5 and Qt 6 apps follow LordOS's dark mode. Also Recommends of the lordos package (tools/iso/mkdeb.sh).
+# with which Qt 5 and Qt 6 apps follow LordOS's dark mode. Also Recommends of the collins package (tools/iso/mkdeb.sh).
 # librsvg2-common: gdk-pixbuf's SVG loader, a Recommends of libgtk-3-0 and libgtk-4-1 that --no-install-recommends
 # leaves out. Adwaita's symbolic icons are SVG only, so without it every GTK 3 and GTK 4 app (GNOME Web's header bar)
 # drew the missing-image placeholder instead of its icons.
@@ -97,7 +97,7 @@ PKGS_TOOLKITS="python3-gi gir1.2-gtk-3.0 gir1.2-gtk-4.0 python3-pyqt5 python3-py
 # item's: disk-format/disk-label and lord.disks.tools() check its marker, not the program. Mounting NTFS stays the
 # kernel's ntfs3 (disk-mount names the type), never ntfs-3g's FUSE helper.
 PKGS_INSTALLER="gdisk dosfstools e2fsprogs xfsprogs btrfs-progs ntfs-3g squashfs-tools util-linux grub-common grub2-common efibootmgr os-prober $PKGS_GRUB"
-# the boot splash (the LordOS Plymouth theme comes in the lordos package; plymouth-label draws the
+# the boot splash (the LordOS Plymouth theme comes in the collins package; plymouth-label draws the
 # password prompt's text for encrypted disks)
 PKGS_SPLASH="plymouth plymouth-label"
 # GRUB's firmware package for the installed system (0.8.10, approved by the maintainer 2026-12-06; src/pkg/grubmeta.h):
@@ -134,7 +134,7 @@ umount_all
 rm -rf "$CH" "$IMG"
 mkdir -p "$CH" "$IMG/live" "$IMG/boot/grub" "$OUT"
 
-# 1. the LordOS packages: lordos and the tested-hardware snapshot it depends on (docs/BENCHMARK.md)
+# 1. the LordOS packages: collins and the tested-hardware snapshot it depends on (docs/BENCHMARK.md)
 sh tools/iso/mkdeb.sh "$DEB"
 HWDEB=$(sh tools/iso/mkdeb-hwdata.sh "$OUT")
 echo "   $(basename "$HWDEB")"
@@ -143,7 +143,7 @@ echo "   $(basename "$HWDEB")"
 THDEB=$(sh tools/iso/mkdeb-themes.sh "$OUT")
 echo "   $(basename "$THDEB")"
 # (0.8.9.6.3) Machines' and Databases' programs: optional apps a new system doesn't have (the Store installs them; an
-# upgrade from a lordos that still had them installs them as lordos's new Recommends). Built for the release, not installed
+# upgrade from a collins that still had them installs them as lordos's new Recommends). Built for the release, not installed
 for s in machines databases; do
     OPTDEB=$(sh "tools/iso/mkdeb-$s.sh" "$OUT") || exit 1
     echo "   $(basename "$OPTDEB")"
@@ -164,11 +164,11 @@ deb $MIRROR $SUITE main contrib non-free non-free-firmware
 deb $MIRROR $SUITE-updates main contrib non-free non-free-firmware
 deb http://security.debian.org/debian-security $SUITE-security main contrib non-free non-free-firmware
 EOF
-echo collins-live > "$CH/etc/hostname"
+echo lordos-live > "$CH/etc/hostname"
 # networking is handled by LordOS (its own DHCP): no ifupdown or system interfaces (live-boot writes
-# its own on boot; collins-live-prep resets it to just lo)
+# its own on boot; lordos-live-prep resets it to just lo)
 mkdir -p "$CH/etc/network"; printf 'auto lo\niface lo inet loopback\n' > "$CH/etc/network/interfaces"
-printf '127.0.0.1\tlocalhost\n127.0.1.1\tcollins-live\n::1\tlocalhost ip6-localhost ip6-loopback\n' > "$CH/etc/hosts"
+printf '127.0.0.1\tlocalhost\n127.0.1.1\tlordos-live\n::1\tlocalhost ip6-localhost ip6-loopback\n' > "$CH/etc/hosts"
 # no systemd-resolved: LordOS networking writes /etc/resolv.conf (a regular file, not a symlink)
 rm -f "$CH/etc/resolv.conf"; cp /etc/resolv.conf "$CH/etc/resolv.conf" 2>/dev/null || : > "$CH/etc/resolv.conf"
 # keep dpkg from starting services inside the chroot
@@ -206,6 +206,19 @@ install -D -m 644 tools/iso/rootfs/etc/wireplumber/wireplumber.conf.d/lordos-vol
 install -D -m 644 tools/iso/rootfs/etc/pipewire/pipewire-pulse.conf.d/lordos-no-modules.conf "$CH/etc/pipewire/pipewire-pulse.conf.d/lordos-no-modules.conf"
 rm -f "$CH/tmp/lordos.deb" "$CH/tmp/lordos-hwdata.deb" "$CH/tmp/lordos-rclone.deb" "$CH/tmp/lordos-themes.deb"
 
+
+# Install ONLYOFFICE Desktop Editors out of the box (latest amd64 .deb from GitHub releases)
+if [ "$ARCH" = "amd64" ]; then
+    echo "== installing ONLYOFFICE Desktop Editors"
+    OO_API=$(printf "https://%s/repos/%s/%s/releases/latest" https://github.com ONLYOFFICE DesktopEditors)
+    OO_URL=$(curl -fsSL "$OO_API" | grep -oE 'https://[^"]+onlyoffice-desktopeditors_amd64\.deb' | head -n 1)
+    if [ -n "$OO_URL" ]; then
+        curl -fL "$OO_URL" -o "$CH/tmp/onlyoffice.deb" && \
+        in_ch apt-get install -y -q --no-install-recommends /tmp/onlyoffice.deb >> "$WORK/apt.log" 2>&1 || true
+        rm -f "$CH/tmp/onlyoffice.deb"
+    fi
+fi
+
 # Install LocalSend out of the box (latest amd64 .deb from GitHub releases)
 if [ "$ARCH" = "amd64" ]; then
     echo "== installing LocalSend"
@@ -235,7 +248,7 @@ fr_FR.UTF-8 UTF-8
 it_IT.UTF-8 UTF-8
 EOF
 in_ch locale-gen > /dev/null
-echo 'LANG=en_US.UTF-8' > "$CH/etc/default/locale"     # English by default (collins-live-prep switches it)
+echo 'LANG=en_US.UTF-8' > "$CH/etc/default/locale"     # English by default (lordos-live-prep switches it)
 ln -sf /usr/share/zoneinfo/UTC "$CH/etc/localtime"; echo UTC > "$CH/etc/timezone"
 
 # ping without root (in the live system the executable's cap_net_raw capability does not survive)
@@ -244,14 +257,14 @@ echo 'net.ipv4.ping_group_range = 0 2147483647' > "$CH/etc/sysctl.d/50-lordos-pi
 # live session user: no password, passwordless sudo. Logs in automatically (lord-sessiond
 # autologin); locking the screen unlocks again with the empty password (only on the monitor and
 # only for the autologin user; see docs/SESSIONS.md)
-in_ch useradd -m -s /bin/bash -c "LordOS" -G sudo,audio,video,input,render,lpadmin,pipewire,plugdev lordos
-in_ch passwd -d lordos > /dev/null
+in_ch useradd -m -s /bin/bash -c "CollinS" -G sudo,audio,video,input,render,lpadmin,pipewire,plugdev collins
+in_ch passwd -d collins > /dev/null
 mkdir -p "$CH/etc/lordos"
-printf '# Live ISO: logs in automatically as the lordos user. The installed system uses the login screen.\nAUTOLOGIN=lordos\n' > "$CH/etc/lordos/session.conf"
+printf '# Live ISO: logs in automatically as the collins user. The installed system uses the login screen.\nAUTOLOGIN=collins\n' > "$CH/etc/lordos/session.conf"
 # the login screen's system user (lord-sessiond also creates it if missing)
 in_ch useradd --system --home-dir /var/lib/lordos-greeter --create-home --shell /usr/sbin/nologin --comment LordOS lordos-greeter
 in_ch usermod -aG render,video lordos-greeter
-install -m 440 tools/iso/rootfs/etc/sudoers.d/collins-live "$CH/etc/sudoers.d/collins-live"
+install -m 440 tools/iso/rootfs/etc/sudoers.d/lordos-live "$CH/etc/sudoers.d/lordos-live"
 mkdir -p "$CH/var/lib/systemd/linger"; : > "$CH/var/lib/systemd/linger/lordos"
 # user PipeWire (the packages already enable the global units; just in case)
 in_ch systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service > /dev/null 2>&1 || true
@@ -265,15 +278,15 @@ in_ch systemctl enable bluetooth.service > /dev/null
 in_ch systemctl enable lordos-autoinstall.service > /dev/null   # runs only with lordos.auto=1 (docs/UNATTENDED.md)
 in_ch systemctl mask getty@tty1.service > /dev/null
 # the boot splash: the LordOS theme (the initramfs below is built with it); docs/ISO.md, "Boot splash"
-in_ch plymouth-set-default-theme lordos
+in_ch plymouth-set-default-theme collins
 # quiet and faster boot
 in_ch systemctl mask systemd-networkd-wait-online.service > /dev/null 2>&1 || true
-printf 'root:lordos\n' | in_ch chpasswd     # emergency console: root / lordos (documented)
+printf 'root:lordos\n' | in_ch chpasswd     # emergency console: root / collins (documented)
 
 rm -f "$CH/usr/sbin/policy-rc.d"
 # the image's source packages and versions, published next to it (docs/SOURCE-OFFER.md); before the APT lists
 # go, so each package's origin is read from them
-sh tools/release/image-sources.sh "$CH" "$OUT/collins-live-$VERSION-$ARCH.sources.tsv"
+sh tools/release/image-sources.sh "$CH" "$OUT/lordos-live-$VERSION-$ARCH.sources.tsv"
 in_ch apt-get clean
 rm -rf "$CH/var/lib/apt/lists/"* "$CH/var/cache/apt/"*.bin "$CH/tmp/"* "$CH/var/log/"*.log
 : > "$CH/etc/resolv.conf"
@@ -297,7 +310,7 @@ mksquashfs "$CH" "$IMG/live/filesystem.squashfs" -comp xz $SQUASHFS_BCJ -b 1M -n
 
 # 5. grub (BIOS + UEFI in the same hybrid ISO on amd64; UEFI on arm64: grub-mkrescue builds for the
 # platforms it finds in /usr/lib/grub). GRUB menus are English; the entries with a
-# language name pass lordos.lang to collins-live-prep (English is the default).
+# language name pass lordos.lang to lordos-live-prep (English is the default).
 # The LordOS boot menu theme (dark, small crown, rounded selection); "safe mode" boots
 # without the splash (text), the other entries with it.
 # Legacy BIOS (0.8.0 bug): the theme's terminal font was Inter, a proportional font, and GRUB's

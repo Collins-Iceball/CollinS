@@ -1021,7 +1021,7 @@ static void sh_reread(void) {
         char dev[1024], mnt[2048], fstype[64];
         if (sscanf(line, "%1023s %2047s %63s", dev, mnt, fstype) != 3 || !fsops_share_fs(fstype)) continue;
         unescape_mount(mnt);
-        size_t l3 = strlen(remote_root), l4 = strlen(gvfs_root);
+        size_t l3 = strlen(remote_root), l4 = strlen(gvfs_root); (void)l4; (void)l4;
         if (!((!strncmp(mnt, media1, l1) && mnt[l1] == '/') || (!strncmp(mnt, media2, l2) && mnt[l2] == '/') || (!strncmp(mnt, remote_root, l3) && mnt[l3] == '/'))) continue;
         memset(&fresh[n], 0, sizeof fresh[n]);
         snprintf(fresh[n].mnt, sizeof fresh[n].mnt, "%s", mnt);
@@ -1089,7 +1089,7 @@ void fs_volumes(FsVolFn fn, void *ud) {
         if (sscanf(line, "%1023s %2047s %63s", dev, mnt, fstype) != 3) continue;
         unescape_mount(mnt);
         size_t l1 = strlen(media1), l2 = strlen(media2);
-        size_t l3 = strlen(remote_root), l4 = strlen(gvfs_root);
+        size_t l3 = strlen(remote_root), l4 = strlen(gvfs_root); (void)l4; (void)l4;
         int ok = (!strncmp(mnt, media1, l1) && mnt[l1] == '/') || (!strncmp(mnt, media2, l2) && mnt[l2] == '/') || (!strncmp(mnt, remote_root, l3) && mnt[l3] == '/') || (l4 > 1 && !strncmp(mnt, gvfs_root, l4) && mnt[l4] == '/');
         if (!ok) continue;
         struct statvfs vs;
