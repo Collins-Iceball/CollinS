@@ -1,9 +1,9 @@
-# CollinS OS updates: signed package repository.
-# CollinS Store -> Updates and apt both read this file.
-# Set Enabled: yes once your GitHub Pages APT repository is live.
-Enabled: no
+# CollinS updates. CollinS Store -> Updates and apt both read this file.
+# Debian's own updates come from Debian's sources, as before.
+Enabled: yes
 Types: deb
-URIs: https://github.io
+URIs: https://collins-iceball.github.io/collins-apt
 Suites: stable
 Components: main
+Architectures: amd64
 Signed-By: /usr/share/keyrings/lordos-archive-keyring.gpg
