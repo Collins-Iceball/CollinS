@@ -222,7 +222,7 @@ static void argv_built(void) {
              (unsigned long long)(101 * MIB + 18 * GIB), (unsigned long long)(101 * MIB + 20 * GIB - 1)); mp_parse_create(s, &p);
     WHY(&facts, &p, NULL);
     int n = mp_sgdisk_argv(&p, "/usr/sbin/sgdisk", "/dev/sda", "8304", buf, sizeof buf, argv);
-    static const char *const want[] = { "/usr/sbin/sgdisk", "-d", "3", "-n", "2:206848:37955583", "-t", "2:8304", "-c", "2:LordOS",
+    static const char *const want[] = { "/usr/sbin/sgdisk", "-d", "3", "-n", "2:206848:37955583", "-t", "2:8304", "-c", "2:CollinS",
                                         "-n", "3:37955584:42149887", "-t", "3:8200", "-c", "3:swap", "/dev/sda", NULL };
     T(n == 16);
     for (int i = 0; want[i] && i < n; i++) if (strcmp(argv[i], want[i])) { fails++; printf("FAILED argv[%d]: %s, wanted %s\n", i, argv[i], want[i]); }

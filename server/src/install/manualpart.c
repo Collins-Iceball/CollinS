@@ -130,7 +130,7 @@ static int run_ok(const char *const argv[]) { return admin_run(argv) == 0; }
 
 /* wipefs, then the role's file system. Labels are fixed words of this file (xfs takes at most 12). */
 static const char *format(MpRole role, MpFs fs, const char *dev) {
-    static const char *const labels[MP_ROLES] = { "LordOS", "home", "swap", "EFI", "boot", "var", "varlib", "varlog", "srv", "opt", "" };
+    static const char *const labels[MP_ROLES] = { "CollinS", "home", "swap", "EFI", "boot", "var", "varlib", "varlog", "srv", "opt", "" };
     const char *fail = role == MP_ROOT ? "install.formatRootFailed" : role == MP_HOME ? "install.manual.formatHomeFailed"
                      : role == MP_SWAP ? "install.manual.formatSwapFailed" : role == MP_ESP ? "install.formatEfiFailed"
                      : "install.manual.formatFailed";

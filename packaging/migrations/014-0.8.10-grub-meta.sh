@@ -34,7 +34,7 @@ if [ -d "$R/sys/firmware/efi" ]; then
     if [ -z "$R" ] && ! mountpoint -q /boot/efi 2>/dev/null; then say "no EFI partition at /boot/efi: nothing changed"; exit 0; fi
     E="$R/boot/efi/EFI"
     ours=0; rem=0; others=0
-    [ -f "$E/LordOS/$efiname" ] || [ -f "$E/lordos/$efiname" ] && ours=1
+    [ -f "$E/CollinS/$efiname" ] || [ -f "$E/LordOS/$efiname" ] || [ -f "$E/lordos/$efiname" ] && ours=1
     if [ -f "$E/BOOT/$removable" ] && grep -aq 'GRUB' "$E/BOOT/$removable" 2>/dev/null; then rem=1; fi
     for d in "$E"/*; do
         [ -d "$d" ] || continue

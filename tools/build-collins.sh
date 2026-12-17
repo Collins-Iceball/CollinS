@@ -126,7 +126,7 @@ kill $TAILPID 2>/dev/null || true
 CH=/var/tmp/collins-iso/chroot
 echo "== checking what is really inside the ISO"
 installed=$(chroot "$CH" dpkg -l | awk '$1=="ii"{print $2}')
-for pkg in wine lutris vlc localsend jmtpfs gdebi lordos onlyoffice; do
+for pkg in wine lutris vlc localsend jmtpfs gdebi lordos onlyoffice gparted gnome-disk-utility; do
     if grep -qi "^$pkg" <<<"$installed"; then echo "  ok       $pkg"; else echo "  MISSING  $pkg"; fi
 done
 [ -f "$CH/etc/polkit-1/rules.d/49-collins-udisks-mount.rules" ] && echo "  ok       drive-mount rule" || echo "  MISSING  drive-mount rule"

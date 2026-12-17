@@ -341,7 +341,7 @@ int fp_create_argv(const FspChoice *c, const char *dev, char *buf, size_t n, con
     /* the root entry first: argv[4] is its type (FP_TEST's fail 3 replaces it) */
     PUT("-n"); PUT("%u:%llu:%llu", c->num, (unsigned long long)c->root_start, (unsigned long long)c->root_end);
     PUT("-t"); PUT("%u:%s", c->num, ROOT_CODE);
-    PUT("-c"); PUT("%u:LordOS", c->num);
+    PUT("-c"); PUT("%u:CollinS", c->num);
     if (c->bios_new) {
         if (!c->bios_num || c->bios_num == c->num) return -1;
         PUT("-n"); PUT("%u:%llu:%llu", c->bios_num, (unsigned long long)c->bios_start, (unsigned long long)c->bios_end);

@@ -18,9 +18,9 @@ o=$(run "$R"); check "uefi full: package" "$o" "would ask for grub-efi-amd64"
 check "uefi full: removable kept up to date" "$o" "force_efi_extra_removable boolean true"
 check "uefi full: NVRAM untouched" "$o" "update_nvram boolean false"
 check "uefi full: never fails" "$o" "rc=0"
-# UEFI beside Windows: EFI/LordOS, never the removable path (it may be Windows')
-R="$T/uefi-shared"; mkdir -p "$R/boot/grub" "$R/sys/firmware/efi" "$R/boot/efi/EFI/LordOS" "$R/boot/efi/EFI/Microsoft/Boot" "$R/boot/efi/EFI/BOOT"
-touch "$R/boot/grub/grub.cfg" "$R/boot/efi/EFI/LordOS/grubx64.efi"; printf 'MSFT' > "$R/boot/efi/EFI/BOOT/BOOTX64.EFI"
+# UEFI beside Windows: EFI/CollinS, never the removable path (it may be Windows')
+R="$T/uefi-shared"; mkdir -p "$R/boot/grub" "$R/sys/firmware/efi" "$R/boot/efi/EFI/CollinS" "$R/boot/efi/EFI/Microsoft/Boot" "$R/boot/efi/EFI/BOOT"
+touch "$R/boot/grub/grub.cfg" "$R/boot/efi/EFI/CollinS/grubx64.efi"; printf 'MSFT' > "$R/boot/efi/EFI/BOOT/BOOTX64.EFI"
 o=$(run "$R"); check "uefi shared: package" "$o" "would ask for grub-efi-amd64"
 check "uefi shared: no removable path" "$o" "force_efi_extra_removable boolean false"
 # UEFI, an EFI partition with nothing of LordOS's

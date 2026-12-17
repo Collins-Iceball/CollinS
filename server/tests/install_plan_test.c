@@ -198,7 +198,7 @@ int main(void) {
       said[0] = 0;
       dry_run(&dp);
       static const char *const want_bios =
-        "LOG write {\"op\":\"table\",\"argv\":[\"/usr/sbin/sgdisk\",\"-d\",\"3\",\"-n\",\"3:1054720:42997759\",\"-t\",\"3:8304\",\"-c\",\"3:LordOS\","
+        "LOG write {\"op\":\"table\",\"argv\":[\"/usr/sbin/sgdisk\",\"-d\",\"3\",\"-n\",\"3:1054720:42997759\",\"-t\",\"3:8304\",\"-c\",\"3:CollinS\","
             "\"-n\",\"6:42997760:44046335\",\"-t\",\"6:8300\",\"-c\",\"6:boot\",\"/dev/sda\"]}\n"
         "LOG write {\"op\":\"format\",\"dev\":\"/dev/sda3\",\"fs\":\"ext4\",\"role\":\"root\",\"erases\":\"\"}\n"
         "LOG write {\"op\":\"format\",\"dev\":\"/dev/sda4\",\"fs\":\"swap\",\"role\":\"swap\",\"erases\":\"sda4\"}\n"
@@ -217,7 +217,7 @@ int main(void) {
       /* the same plan's typed names: sda3 (deleted) and sda4 (mkswap), not the kept /home */
       T(parse_plan("{\"disk\":\"sda\",\"typed\":{\"sda3\":\"sda3\",\"sda4\":\"sda4\"}}", &p) == 0 && typed_check(&p, &v_mpl) == NULL);
 
-      /* UEFI: the ESP kept, grub in EFI/LordOS and a firmware entry, no boot code */
+      /* UEFI: the ESP kept, grub in EFI/CollinS and a firmware entry, no boot code */
       t.p[0] = (FspPart){ 1, M, 101 * M - 1, 1, 0 }; t.n = 1;
       memset(&v_mp, 0, sizeof v_mp);
       v_mp.fp.table = t;
@@ -236,7 +236,7 @@ int main(void) {
       T(strstr(said, "\"-n\",\"2:206848:63121407\",\"-t\",\"2:8304\"") && strstr(said, "\"-n\",\"3:63121408:71510015\",\"-t\",\"3:8300\",\"-c\",\"3:varlog\""));
       T(strstr(said, "{\"op\":\"fstab\",\"mount\":\"/boot/efi\",\"dev\":\"/dev/sda1\",\"fs\":\"vfat\"}") != NULL);
       T(strstr(said, "{\"op\":\"swapfile\",\"mib\":2048}") != NULL);
-      T(strstr(said, "{\"op\":\"efi\",\"dev\":\"/dev/sda1\",\"folder\":\"EFI/LordOS\"}\nLOG write {\"op\":\"nvram\",\"entry\":\"LordOS\"}") != NULL);
+      T(strstr(said, "{\"op\":\"efi\",\"dev\":\"/dev/sda1\",\"folder\":\"EFI/CollinS\"}\nLOG write {\"op\":\"nvram\",\"entry\":\"CollinS\"}") != NULL);
       T(!strstr(said, "bootcode") && !strstr(said, "biosgrub"));
       T(!strstr(said, "\"op\":\"format\",\"dev\":\"/dev/sda1\""));    /* the kept ESP is never formatted */
 
@@ -250,7 +250,7 @@ int main(void) {
       fp_test_uefi = -1;
       said[0] = 0;
       dry_run(&dp);
-      T(strstr(said, "LOG write {\"op\":\"table\",\"argv\":[\"/usr/sbin/sgdisk\",\"-n\",\"1:4096:268433407\",\"-t\",\"1:8304\",\"-c\",\"1:LordOS\","
+      T(strstr(said, "LOG write {\"op\":\"table\",\"argv\":[\"/usr/sbin/sgdisk\",\"-n\",\"1:4096:268433407\",\"-t\",\"1:8304\",\"-c\",\"1:CollinS\","
                      "\"-n\",\"2:2048:4095\",\"-t\",\"2:ef02\",\"-c\",\"2:biosboot\",\"/dev/nvme0n1\"]}") != NULL);
       T(strstr(said, "{\"op\":\"biosgrub\",\"dev\":\"/dev/nvme0n1p2\",\"bytes\":1048576}") != NULL);
       T(strstr(said, "{\"op\":\"format\",\"dev\":\"/dev/nvme0n1p1\",\"fs\":\"ext4\",\"role\":\"root\",\"erases\":\"\"}") != NULL);

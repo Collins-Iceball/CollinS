@@ -70,12 +70,12 @@
     for (const m of made) if (m.role !== 'bios') out.push({ op: 'format', dev: dev(m.num), fs: m.role === 'swap' ? 'swap' : m.role === 'esp' ? 'vfat' : fsOf[m.role] || 'ext4', role: m.role, erases: '' });
     for (const role of ['root', 'boot', 'var', 'varlib', 'varlog', 'srv', 'opt', 'swap']) if (pl[`${role}Part`]) out.push({ op: 'format', dev: dev(pl[`${role}Part`]), fs: role === 'swap' ? 'swap' : fsOf[role] || 'ext4', role, erases: erased(pl[`${role}Part`]) });
     if (pl.homePart && pl.homeFormat) out.push({ op: 'format', dev: dev(pl.homePart), fs: fsOf.home || 'ext4', role: 'home', erases: erased(pl.homePart) });
-    if (pl.mode === 'free') out.push({ op: 'table', argv: ['/usr/sbin/sgdisk', '-n', `6:${pl.freeStart}:${pl.freeEnd}`, '-t', '6:8304', '-c', '6:LordOS', d.path] }, { op: 'format', dev: dev(6), fs: 'ext4', role: 'root', erases: '' });
+    if (pl.mode === 'free') out.push({ op: 'table', argv: ['/usr/sbin/sgdisk', '-n', `6:${pl.freeStart}:${pl.freeEnd}`, '-t', '6:8304', '-c', '6:CollinS', d.path] }, { op: 'format', dev: dev(6), fs: 'ext4', role: 'root', erases: '' });
     const root = made.find((m) => m.role === 'root');
     out.push({ op: 'copy', dev: root ? dev(root.num) : pl.rootPart ? dev(pl.rootPart) : dev(6) });
     for (const m of made) if (m.role !== 'bios' && m.role !== 'root') out.push({ op: 'fstab', mount: { boot: '/boot', esp: '/boot/efi', home: '/home', var: '/var', varlib: '/var/lib', varlog: '/var/log', srv: '/srv', opt: '/opt', swap: 'swap' }[m.role], dev: dev(m.num), fs: m.role === 'swap' ? 'swap' : 'ext4' });
     if (pl.boot === 'bios') out.push({ op: 'bootcode', dev: d.path, offset: 0, length: 440 }, { op: 'biosgrub', dev: dev(1), bytes: 1048576 });
-    else out.push({ op: 'efi', dev: dev(1), folder: 'EFI/LordOS' }, { op: 'nvram', entry: 'LordOS' });
+    else out.push({ op: 'efi', dev: dev(1), folder: 'EFI/CollinS' }, { op: 'nvram', entry: 'CollinS' });
     return out;
   }
   let next = 1;

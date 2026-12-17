@@ -1,0 +1,9 @@
+Explanation: nothing from lordos.org may be installed or upgraded...
+Package: *
+Pin: origin lordos.org
+Pin-Priority: -1
+
+Explanation: ...except these apps (the OS packages stay blocked)
+Package: llama.cpp llama.cpp-cuda goose codex-cli opencode whisper.cpp artcraft-launcher lordos-disk-formats lordos-studio-camera lordos-voice-*
+Pin: origin lordos.org
+Pin-Priority: 500

@@ -11,7 +11,7 @@ static const char *const role_names[MP_ROLES] = { "root", "home", "swap", "esp",
 static const char *const role_mounts[MP_ROLES] = { "/", "/home", "swap", "/boot/efi", "/boot", "/var", "/var/lib", "/var/log", "/srv", "/opt", "" };
 /* sgdisk's codes and names of the new partitions; root's code is the architecture's (install.c) */
 static const char *const role_codes[MP_ROLES] = { NULL, "8302", "8200", "ef00", "8300", "8300", "8300", "8300", "8300", "8300", "ef02" };
-static const char *const role_labels[MP_ROLES] = { "LordOS", "home", "swap", "EFI", "boot", "var", "varlib", "varlog", "srv", "opt", "biosboot" };
+static const char *const role_labels[MP_ROLES] = { "CollinS", "home", "swap", "EFI", "boot", "var", "varlib", "varlog", "srv", "opt", "biosboot" };
 static const char *const fs_names[MP_FS_COUNT] = { "ext4", "xfs", "btrfs" };
 /* the same types as they lie on disk: Linux /home, Linux swap, EFI system, Linux file system */
 static const uint8_t home_guid[16] = { 0xe1, 0xc7, 0x3a, 0x93, 0xb4, 0x2e, 0x13, 0x4f, 0xb8, 0x44, 0x0e, 0x14, 0xe2, 0xae, 0xf9, 0x15 };

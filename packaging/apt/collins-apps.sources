@@ -1,0 +1,9 @@
+# Apps for the CollinS Store, from LordOS's signed repository.
+# Only the packages named in /etc/apt/preferences.d/collins-apps.pref can come from here.
+Enabled: yes
+Types: deb
+URIs: https://lordos.org/apt
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/lordos-apps-keyring.gpg

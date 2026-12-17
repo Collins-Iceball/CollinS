@@ -108,14 +108,14 @@ if [ -d /usr/lib/grub/x86_64-efi ] && command -v grub-install >/dev/null; then
     echo "== grub's arguments on the ESP, run from this machine (not the chroot of an install)"
     B=$W/boot; mkdir -p "$B"
     mount "${LOOP}p1" "$MNT"
-    grub-install --target=x86_64-efi --efi-directory="$MNT" --boot-directory="$B" --bootloader-id=LordOS --no-nvram 2>&1 | tail -1 | sed 's/^/  /'
-    [ -f "$MNT/EFI/LordOS/grubx64.efi" ] && ok "grub is in EFI/LordOS" || bad "grub missing"
+    grub-install --target=x86_64-efi --efi-directory="$MNT" --boot-directory="$B" --bootloader-id=CollinS --no-nvram 2>&1 | tail -1 | sed 's/^/  /'
+    [ -f "$MNT/EFI/CollinS/grubx64.efi" ] && ok "grub is in EFI/CollinS" || bad "grub missing"
     if ( cd "$MNT" && sha256sum --quiet -c "$W/esp.sums" ); then ok "fallback loader and the other system's folder unchanged"; else bad "grub touched them"; fi
-    want "ESP files outside EFI/LordOS" "$(wc -l <"$W/esp.sums")" "$(cd "$MNT" && find . -type f -not -path './EFI/LordOS/*' | wc -l)"
+    want "ESP files outside EFI/CollinS" "$(wc -l <"$W/esp.sums")" "$(cd "$MNT" && find . -type f -not -path './EFI/CollinS/*' | wc -l)"
     ls "$MNT/EFI" | sed 's/^/  EFI\//'
     umount "$MNT"
     out=$("$CLI" probe "$L" --uefi)
-    case "$out" in *why=install.free.espHasLordOS*|*why=install.free.noRoom*) ok "EFI/LordOS now present: not offered again" ;; *) bad "$out" ;; esac
+    case "$out" in *why=install.free.espHasLordOS*|*why=install.free.noRoom*) ok "EFI/CollinS now present: not offered again" ;; *) bad "$out" ;; esac
 fi
 detach
 

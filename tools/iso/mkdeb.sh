@@ -874,6 +874,11 @@ if [ "$1" = remove ] || [ "$1" = purge ]; then
 fi
 C
 chmod 755 "$PKG/DEBIAN/postrm"
+# apps from LordOS's repository; the pin blocks every other package there, so it never updates the system
+install -D -m 644 packaging/apt/collins-apps.sources "$PKG/etc/apt/sources.list.d/collins-apps.sources"
+install -D -m 644 packaging/apt/collins-apps.pref "$PKG/etc/apt/preferences.d/collins-apps.pref"
+install -D -m 644 packaging/keys/lordos-apps-keyring.gpg "$PKG/usr/share/keyrings/lordos-apps-keyring.gpg"
+
 # files under /etc are conffiles (lintian: file-in-etc-not-marked-as-conffile)
 ( cd "$PKG" && find etc -type f | sed 's|^|/|' ) > "$PKG/DEBIAN/conffiles"
 chmod 644 "$PKG/DEBIAN/conffiles"

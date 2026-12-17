@@ -1281,11 +1281,11 @@ void install_act_run(const AdminReq *r, const char *arg, size_t len) {
 #if INSTALL_BIOS
     { const char *const a[] = { "/usr/sbin/sgdisk", "-n", "1:0:+1M", "-t", "1:ef02", "-c", "1:biosboot",
                                 "-n", "2:0:+512M", "-t", "2:ef00", "-c", "2:EFI",
-                                "-n", "3:0:0", "-t", "3:8304", "-c", "3:LordOS", dev, NULL };
+                                "-n", "3:0:0", "-t", "3:8304", "-c", "3:CollinS", dev, NULL };
       if (run(a)) FAIL("install.partitionFailed"); }
 #else
     { const char *const a[] = { "/usr/sbin/sgdisk", "-n", "1:0:+512M", "-t", "1:ef00", "-c", "1:EFI",
-                                "-n", "2:0:0", "-t", "2:8305", "-c", "2:LordOS", dev, NULL };
+                                "-n", "2:0:0", "-t", "2:8305", "-c", "2:CollinS", dev, NULL };
       if (run(a)) FAIL("install.partitionFailed"); }
 #endif
     progress("partition", 1, 4);

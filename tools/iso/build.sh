@@ -125,7 +125,7 @@ if [ "$ARCH" = "amd64" ]; then
 fi
 
 
-PKGS_COLLINS="$PKGS_COLLINS jmtpfs"
+PKGS_COLLINS="$PKGS_COLLINS jmtpfs gparted gnome-disk-utility"
 echo "== LordOS $VERSION: live ISO in $WORK"
 umount_all() {
     for m in var/cache/apt/archives dev/pts dev proc sys run; do mountpoint -q "$CH/$m" 2>/dev/null && umount -l "$CH/$m" || true; done
@@ -244,7 +244,17 @@ in_ch systemctl disable ssh.service ssh.socket > /dev/null 2>&1 || true
 echo "== configuration"
 # the system's name; diverted so a Debian update does not bring the old one back
 in_ch dpkg-divert --local --no-rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
-sed -i -e "s/^PRETTY_NAME=.*/PRETTY_NAME=\"CollinS $VERSION (Debian 13)\"/" -e 's/^NAME=.*/NAME="CollinS"/' "$CH/usr/lib/os-release"
+cat > "$CH/usr/lib/os-release" <<OSREL
+PRETTY_NAME="CollinS $VERSION (Debian 13)"
+NAME="CollinS"
+VERSION_ID="1.1"
+VERSION="1.1 (Raven)"
+VERSION_CODENAME=raven
+COLLINS_VERSION_FULL=1.1
+ID=collins
+ID_LIKE=debian
+DEBIAN_CODENAME=trixie
+OSREL
 cat > "$CH/etc/locale.gen" <<'EOF'
 es_ES.UTF-8 UTF-8
 es_AR.UTF-8 UTF-8
