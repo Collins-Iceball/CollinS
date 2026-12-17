@@ -39,4 +39,4 @@ libre. Sus usos aparecen así:
 Sin navegador, abrí **Terminal** y ejecutá `lordos-issue --gpu`: imprime el mismo informe, listo para pegar.
 
 El equipo de CollinS lee cada informe. Un modelo con buenos informes pasa de *experimental* a *verificado* en la lista
-de tarjetas gráficas probadas de lordos.org.
+de tarjetas gráficas probadas del proyecto LordOS.

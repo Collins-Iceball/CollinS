@@ -2,7 +2,7 @@
   "name": "lordos",
   "private": true,
   "version": "0.8.10.1",
-  "description": "LordOS — React themes and apps for lord-server",
+  "description": "CollinS — React themes and apps for lord-server",
   "lordos": {
     "channel": "beta",
     "media": "0.8.8",

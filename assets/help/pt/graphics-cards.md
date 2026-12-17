@@ -40,4 +40,4 @@ Seus usos aparecem assim:
 Sem navegador, abra o **Terminal** e execute `lordos-issue --gpu`: ele imprime o mesmo relatório, pronto para colar.
 
 A equipe do CollinS lê cada relatório. Um modelo com bons relatórios passa de *experimental* a *verificado* na lista de
-placas de vídeo testadas em lordos.org.
+placas de vídeo testadas do projeto LordOS.

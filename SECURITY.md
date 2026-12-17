@@ -1,35 +1,16 @@
 # Security policy
 
-The full policy (scope, safe harbour, response times) is at
-**[lordos.org/legal/security](https://lordos.org/legal/security/)**.
+## Report a vulnerability
 
-## Reporting a vulnerability
+Please do **not** open a public issue. On this repository, open **Security → Report a vulnerability**
+to send a private report.
 
-Please report vulnerabilities **privately**, never in a public issue:
-
-- Use the IPERFEX contact form, <https://www.iperfex.com/contacto/?lang=en>, and put **"Security"**
-  in the subject.
-- Once this repository is public, GitHub private vulnerability reporting will be available too.
-
-Include the LordOS version (shown in the About LordOS app), how you installed it (ISO,
-Raspberry Pi 5 image or Debian package), the steps to reproduce and the impact. English, Spanish and
-Portuguese are all fine.
+Include the CollinS version, the steps to reproduce the problem and what an attacker could do.
 
 ## Supported versions
 
-Until 1.0, only the **latest beta** gets security fixes. Debian packages get their fixes from
-Debian's security updates, installed through the Store or apt. See
-[lordos.org/legal/support-lifecycle](https://lordos.org/legal/support-lifecycle/).
+Only the latest release gets fixes. CollinS is beta software maintained by a small project, so there is
+no guaranteed response time.
 
-## Verifying releases
-
-Release files are listed in `SHA256SUMS`, signed with the LordOS release key (Ed25519,
-`tools/release/lordos-release.pub.pem`). Fingerprint (SHA-256 of the DER public key):
-
-```
-c7155b8e6bbbb180f907381994d06af76d333016cd6f3facf67cadd053ea108e
-```
-
-How to check a download and how `.lpk` apps and Debian packages are signed:
-[lordos.org/legal/code-signing](https://lordos.org/legal/code-signing/) and
-[docs/SIGNING.md](docs/SIGNING.md).
+Problems in the LordOS components can also affect LordOS. Problems in Debian packages are fixed by
+Debian's security updates.

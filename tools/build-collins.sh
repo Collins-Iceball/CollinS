@@ -8,7 +8,7 @@
 # Safe to run again after a network drop: downloaded packages are kept.
 set -euo pipefail
 
-SRC=${SRC:-/home/collins/Me/Software/CollinS/source}
+SRC=${SRC:-$(cd "$(dirname "$0")/.." && pwd)}
 BUILD_DIR=${BUILD_DIR:-/var/tmp/collins-builder}
 B="$BUILD_DIR/deb13"
 BS="$SRC/tools/iso/build.sh"

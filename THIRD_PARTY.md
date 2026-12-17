@@ -1,6 +1,24 @@
-# Third-party components
+# Third-party software
 
-LordOS's own code is released under the MIT License (see `LICENSE`). It bundles or links
+CollinS is based on [LordOS](https://github.com/lordbasex/LordOS) (MIT, iPERFEX and contributors) and
+[Debian 13](https://www.debian.org/). CollinS adds these applications, each under its own license:
+
+| Software | License |
+|---|---|
+| [Wine](https://www.winehq.org/) | LGPL-2.1-or-later |
+| [Lutris](https://lutris.net/) | GPL-3.0 |
+| [ONLYOFFICE Desktop Editors](https://github.com/ONLYOFFICE/DesktopEditors) | AGPL-3.0 |
+| [LocalSend](https://github.com/localsend/localsend) | Apache-2.0 |
+| [VLC](https://www.videolan.org/) | GPL-2.0-or-later |
+| unrar | non-free (unRAR license) |
+
+The license files of installed Debian packages are in `/usr/share/doc/`.
+The notices below were written for LordOS and apply to the parts CollinS takes from it.
+
+---
+
+
+CollinS's own code is released under the MIT License (see `LICENSE`). It bundles or links
 the components below, each under its own license.
 
 ## Bundled in this repository (`third_party/`)
@@ -51,8 +69,8 @@ upstream's license (`tools/upscale/LICENSE-Real-ESRGAN.txt`) in its `copyright` 
 ## Fetched at build time for the GVT-g option ROM (in development)
 
 `tools/firmware/build-gvt-gop.sh` downloads EDK2 at one pinned tag (tarball SHA-256 and embedded commit checked) into
-a work folder outside the repository and builds LordOS's own GVT-g GOP driver (`firmware/gvt-gop`, MIT, sources in
-its `NOTICE.md`) against it. The option ROM links EDK2 library code; nothing else in LordOS does. Unmodified.
+a work folder outside the repository and builds CollinS's own GVT-g GOP driver (`firmware/gvt-gop`, MIT, sources in
+its `NOTICE.md`) against it. The option ROM links EDK2 library code; nothing else in CollinS does. Unmodified.
 
 | Component (version) | Used for | License |
 |---|---|---|
@@ -66,15 +84,15 @@ its `NOTICE.md`) against it. The option ROM links EDK2 library code; nothing els
 | Natural Earth (`assets/monitor/land.bin`) | world map in Monitor | public domain |
 | Unicode Character Database / CLDR (generated tables) | text, bidi, emoji names | Unicode License v3 |
 | Inter (`assets/fonts/Inter-*.ttf`) | UI text | SIL OFL 1.1 (`assets/fonts/Inter-LICENSE.txt`) |
-| Plus Jakarta Sans 2.7.1 (`assets/fonts/PlusJakartaSans-ExtraBold.ttf`, `-Medium.ttf`) | the LordOS wordmark: live text in the UI (fontFamily `brand`) and outlined in `assets/brand/*.svg` | SIL OFL 1.1 (`assets/fonts/PlusJakartaSans-LICENSE.txt`) |
+| Plus Jakarta Sans 2.7.1 (`assets/fonts/PlusJakartaSans-ExtraBold.ttf`, `-Medium.ttf`) | the CollinS wordmark: live text in the UI (fontFamily `brand`) and outlined in `assets/brand/*.svg` | SIL OFL 1.1 (`assets/fonts/PlusJakartaSans-LICENSE.txt`) |
 | JetBrains Mono (`assets/fonts/JetBrainsMono-*.ttf`) | terminal and code text | SIL OFL 1.1 (`assets/fonts/JetBrainsMono-LICENSE.txt`) |
 | Noto Sans Arabic, Devanagari, Thai and CJK SC, subset (`server/src/bench/fonts/`) | built into `lord-bench` for LordBench's shaping workload (subset by `tools/gen-lbfonts.py`) | SIL OFL 1.1 (`server/src/bench/fonts/OFL.txt`) |
-| MediaPipe Selfie Segmenter (landscape) and BlazeFace short range, by Google (`third_party/studio-models/`: the original `.tflite` files and Google's model cards; converted by `tools/studio/tflite2lnn.mjs` into `assets/studio/models/*.lnn`, which LordOS ships) | LordOS Studio's person segmentation (Portrait, Background) and, in later phases, face finding; run by LordOS's own inference code in `lord-studio` (`server/src/media/studio/nn.c`), no ML library | Apache-2.0 (`third_party/studio-models/LICENSE`; sources, hashes and the modification notice in `third_party/studio-models/README.md`) |
-| LordOS Studio's test frames (`server/tests/data/studio/`): ten photographs from Wikimedia Commons, cropped and scaled | `build/studio-nn-test`, `build/studio-test` (not shipped) | CC0 1.0 (authors and pages in `server/tests/data/studio/README.md`) |
+| MediaPipe Selfie Segmenter (landscape) and BlazeFace short range, by Google (`third_party/studio-models/`: the original `.tflite` files and Google's model cards; converted by `tools/studio/tflite2lnn.mjs` into `assets/studio/models/*.lnn`, which CollinS ships) | CollinS Studio's person segmentation (Portrait, Background) and, in later phases, face finding; run by CollinS's own inference code in `lord-studio` (`server/src/media/studio/nn.c`), no ML library | Apache-2.0 (`third_party/studio-models/LICENSE`; sources, hashes and the modification notice in `third_party/studio-models/README.md`) |
+| CollinS Studio's test frames (`server/tests/data/studio/`): ten photographs from Wikimedia Commons, cropped and scaled | `build/studio-nn-test`, `build/studio-test` (not shipped) | CC0 1.0 (authors and pages in `server/tests/data/studio/README.md`) |
 
 ### Local changes to bundled components
 
-Each change is marked `LordOS patch` in the source and has to be applied again when the component is
+Each change is marked `CollinS patch` in the source and has to be applied again when the component is
 updated. Nothing else in `third_party/` differs from upstream.
 
 | Component (upstream version) | Change | Files | Why | Since |
@@ -84,20 +102,20 @@ updated. Nothing else in `third_party/` differs from upstream.
 ## Moving wallpapers
 
 Downloaded on demand, not in this repository; each clip's author, license and source are in Settings → Wallpaper → Credits
-and in the README of the `LordOS-wallpapers` repository. NASA material (public domain), CC0, CC BY 3.0 and CC BY-SA 4.0
+and in the README of the `CollinS-wallpapers` repository. NASA material (public domain), CC0, CC BY 3.0 and CC BY-SA 4.0
 works; see `docs/WALLPAPERS.md`. The built-in clip is the project's own.
 
-## LordOS Studio's backgrounds
+## CollinS Studio's backgrounds
 
 The catalog `assets/studio/backgrounds.json` lists 158 backgrounds (121 pictures, 37 short loops) with each one's title,
 author, license, license URL, source page and, for CC BY and CC BY-SA works, its credit line; the camera popover shows
 them under Background → Credits. Their thumbnails and seven pictures (one per category) ship in
-`assets/studio/backgrounds/`; the full files are downloaded on demand from the `LordOS-wallpapers` repository's
+`assets/studio/backgrounds/`; the full files are downloaded on demand from the `CollinS-wallpapers` repository's
 `studio/` folder, whose README credits every file.
 
-The 121 pictures (72 backgrounds and 49 stills of moving scenes) were generated with ChatGPT for LordOS from the
+The 121 pictures (72 backgrounds and 49 stills of moving scenes) were generated with ChatGPT for CollinS from the
 project's own prompts on 2026-11-22 and approved by the maintainer the same day. OpenAI's terms assign the output to
-the user; the LordOS project releases them under CC0 1.0 (`"ai": true` in the catalog; the credits page says
+the user; the CollinS project releases them under CC0 1.0 (`"ai": true` in the catalog; the credits page says
 "Generated with AI"). No photograph, person, logo or readable text was used or asked for. They are made by
 `tools/studio/build-ai-backgrounds.py`.
 
@@ -106,8 +124,8 @@ Wikimedia Commons (CC0, CC BY 2.0/3.0/4.0 and CC BY-SA 4.0; the share-alike appl
 project's own renders (MIT, `tools/studio/gen-studio-loops.py`). The record of each loop's license check is
 `tools/studio/bg-sources.json`. Nothing from Unsplash, Pexels or Pixabay (`docs/CAMERA-STUDIO-PLAN.md` 6.1).
 
-LordOS Studio's Noise Reduction uses PipeWire's own echo-cancel module with WebRTC Audio Processing (BSD-3-Clause), both
-Debian packages LordOS already installs (`libspa-0.2-modules`, `libwebrtc-audio-processing-1-3`); LordOS ships only the
+CollinS Studio's Noise Reduction uses PipeWire's own echo-cancel module with WebRTC Audio Processing (BSD-3-Clause), both
+Debian packages CollinS already installs (`libspa-0.2-modules`, `libwebrtc-audio-processing-1-3`); CollinS ships only the
 configuration file that loads them.
 
 ## Voices
@@ -125,15 +143,15 @@ into `/usr/share/lordos/voice`. The voices offered and the license of each one's
 | The recorded previews (`lordos-voice-previews`) | hearing a voice before downloading it | made with the models and voices above, under their licenses |
 
 Kyutai forbids cloning a voice without the person's explicit consent, impersonation and presenting generated speech as
-a real recording; LordOS shows that notice where voices are created. Voices whose recording does not allow
+a real recording; CollinS shows that notice where voices are created. Voices whose recording does not allow
 redistribution and commercial use are left out (jean, from EARS: non-commercial only; cosette, javert and marius: their
 recordings' origin isn't documented).
 
 ## Community themes
 
-LordOS ships no community theme. Celeste (by u/ExcuseOutside4981, adapted for LordOS by the LordOS team, inspired by
+CollinS ships no community theme. Celeste (by u/ExcuseOutside4981, adapted for CollinS by the CollinS team, inspired by
 Caelestia Shell, caelestia-dots/shell, GPL-3.0, with no code or assets from it) shipped as `themes/celeste` until
-0.8.9.6.2 and is now in [LordOS-themes-community](https://github.com/lordbasex/LordOS-themes-community), where its
+0.8.9.6.2 and is now in [CollinS-themes-community](https://github.com/lordbasex/LordOS-themes-community), where its
 `PROVENANCE.md` carries the credit (MIT).
 
 ## npm packages (bundled into the theme JavaScript at build time)
@@ -155,13 +173,13 @@ These are not part of this repository; they are installed from Debian.
 | libcrypt | lord-sessiond | LGPL-2.1+ |
 | Poppler (glib), cairo, freetype, fontconfig | lord-doc | GPL-2.0-or-later / LGPL / FTL |
 | libarchive | lord-doc | BSD-2-Clause |
-| FFmpeg (libavcodec, libavformat, libavutil, libswscale, libswresample), libva | lord-media, lord-stream and lord-studio (LordOS Studio's camera, which also links Mesa's libgbm, libEGL and libGLESv2 like lord-bench) | LGPL-2.1+; Debian's build is GPL-2.0-or-later |
+| FFmpeg (libavcodec, libavformat, libavutil, libswscale, libswresample), libva | lord-media, lord-stream and lord-studio (CollinS Studio's camera, which also links Mesa's libgbm, libEGL and libGLESv2 like lord-bench) | LGPL-2.1+; Debian's build is GPL-2.0-or-later |
 | Tesseract (libtesseract5) and its English, Spanish, Portuguese, French and Italian data (`tesseract-ocr-*`) | lord-ocr (0.8.8.6: Screenshots' copy the text, the markup editor's Transcribe) | Apache-2.0 |
 | Vulkan loader (libvulkan1), OpenMP (libgomp1), the C++ runtime (libstdc++6) | lord-tts (0.8.8.6) | Apache-2.0 (Vulkan loader); GPL-3.0 with the GCC Runtime Library Exception |
 
 Note: `lord-doc` and `lord-media` (and `lord-stream` and `lord-studio`, built from its sources) are separate helper processes. Because they link Poppler and
 Debian's FFmpeg build, those two binaries as distributed are covered by the GPL; the MIT-licensed
-LordOS source they are built from is GPL-compatible. `lord-server` itself does not link them.
+CollinS source they are built from is GPL-compatible. `lord-server` itself does not link them.
 `lord-tts` links audio.cpp and ggml (above) in the same way: a separate sandboxed helper.
 On the Raspberry Pi image, and on a Pi updated to 0.8.7, `lord-media` runs on Raspberry Pi's build of FFmpeg (`+rpt`, the
 same package names), pinned from its archive for the Pi 5's hardware HEVC (`docs/WALLPAPERS.md`).
@@ -174,14 +192,14 @@ New on the images in 0.8.8 (installed from Debian, not linked; each keeps its ow
 
 | Package | Images | What for | License |
 |---|---|---|---|
-| `polkitd`, `pkexec` | both ISOs and the Raspberry Pi image; dependencies of `lordos` | administrator rights for Linux apps that run `pkexec`, answered by LordOS's own prompt (`docs/PRIVACY.md`) | LGPL-2.0-or-later |
+| `polkitd`, `pkexec` | both ISOs and the Raspberry Pi image; dependencies of `lordos` | administrator rights for Linux apps that run `pkexec`, answered by CollinS's own prompt (`docs/PRIVACY.md`) | LGPL-2.0-or-later |
 | `libnss-mdns` | both ISOs and the Raspberry Pi image; recommended by `lordos` | `.local` names | LGPL-2.1-or-later |
 | `wireless-regdb` | both ISOs and the Raspberry Pi image | Wi-Fi's country rules for the kernel | ISC |
 | `firmware-brcm80211` | both ISOs (the Raspberry Pi image already had it, from Raspberry Pi's archive) | Broadcom Wi-Fi cards such as the BCM43602 | **non-free firmware** (Debian's `non-free-firmware`): Broadcom's binary licence, which allows redistribution unmodified; no source |
 | `firmware-mediatek`, `firmware-intel-graphics` | both ISOs (in development, after 0.8.9.5-beta) | MediaTek Wi-Fi and Bluetooth such as the MT7921/MT7922 (#227); Intel graphics firmware (i915 DMC/GuC/HuC, xe) | **non-free firmware** (Debian's `non-free-firmware`): the vendors' binary licences, which allow redistribution unmodified; no source |
 | `xfsprogs`, `btrfs-progs` | both ISOs (in development, after 0.8.9.6.3-beta) | the disk installer's XFS and Btrfs choices for advanced mount points (`mkfs.xfs`, `mkfs.btrfs`), and their checks on installed systems | xfsprogs: GPL-2.0 (libhandle LGPL-2.1); btrfs-progs: GPL-2.0 (libbtrfsutil LGPL-2.1-or-later); Debian's `copyright` files list the build scripts' own licences |
 | `firmware-intel-sound` | both ISOs (in development, after 0.8.9.6.3-beta) | Intel sound DSP firmware older than Sound Open Firmware: Bay Trail and Cherry Trail (SST), Skylake and Kaby Lake (#345, #332) | **non-free firmware** (Debian's `non-free-firmware`): Intel's binary licence, which allows redistribution unmodified; no source |
-| `ntfs-3g` (and `libntfs-3g89t64`) | both ISOs and the Raspberry Pi image (in development, after 0.8.9.6.3-beta); recommended by `lordos` | `ntfsresize` for Disks' resize of an NTFS partition, run contained (`server/src/disk/fstool.c`); not linked by LordOS, NTFS is mounted by the kernel's ntfs3 | GPL-2.0-or-later (libntfs-3g LGPL-2.0-or-later) |
+| `ntfs-3g` (and `libntfs-3g89t64`) | both ISOs and the Raspberry Pi image (in development, after 0.8.9.6.3-beta); recommended by `lordos` | `ntfsresize` for Disks' resize of an NTFS partition, run contained (`server/src/disk/fstool.c`); not linked by CollinS, NTFS is mounted by the kernel's ntfs3 | GPL-2.0-or-later (libntfs-3g LGPL-2.0-or-later) |
 | `firmware-nvidia-graphics` | the amd64 ISO (in development, after 0.8.9.6.3-beta) | NVIDIA's GSP, ACR and GR firmware for nouveau: RTX 40 (Ada) cards need it to work at all, RTX 30 (Ampere) for acceleration | **non-free firmware** (Debian's `non-free-firmware`): NVIDIA's binary licence, which allows redistribution unmodified; no source |
 | `ucf`, and the `.deb` files of `grub-pc` and `grub-efi-amd64` (`grub-efi-arm64` on arm64) | both ISOs (in development, after 0.8.9.6.3-beta); the installer installs the one for the firmware | GRUB's firmware package on the installed system, so Debian's GRUB updates rewrite the boot loader (`server/src/pkg/grubmeta.h`) | ucf: GPL-2.0-or-later; GRUB: GPL-3.0-or-later |
 
@@ -192,8 +210,8 @@ New on the images in 0.8.8.6 (installed from Debian, not linked):
 | `libtesseract5`, `tesseract-ocr-eng`, `-spa`, `-por`, `-fra`, `-ita` | both ISOs and the Raspberry Pi image; `libtesseract5` and English are dependencies of `lordos` when it ships `lord-ocr`, the other four are Recommends | text recognition (lord-ocr, above) | Apache-2.0 |
 | `intel-microcode`, `amd64-microcode` | the amd64 ISO; a dependency of `lordos` on amd64 | the processor's microcode updates, loaded at boot | **non-free firmware** (Debian's `non-free-firmware`): Intel's and AMD's binary licences, which allow redistribution unmodified; no source |
 
-## Tools used to make website media (not shipped in LordOS)
+## Tools used to make website media (not shipped in CollinS)
 
 | Tool | Used for | License |
 |---|---|---|
-| Kokoro-82M (model and voices, run with kokoro-onnx) | the English narration of the LordOS Imager guide video on lordos.org/imager (voice `am_michael`) | Apache-2.0 |
+| Kokoro-82M (model and voices, run with kokoro-onnx) | the English narration of the CollinS Imager guide video on lordos.org/imager (voice `am_michael`) | Apache-2.0 |

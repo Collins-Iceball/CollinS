@@ -37,4 +37,4 @@ computer offers it for an NVIDIA card while the free driver is in use. Its uses 
 Without a browser, open **Terminal** and run `lordos-issue --gpu`: it prints the same report, ready to paste.
 
 Each report is read by CollinS's team. A model with good reports moves from *experimental* to *verified* in the list
-of tested graphics cards on lordos.org.
+of tested graphics cards from the LordOS project.
