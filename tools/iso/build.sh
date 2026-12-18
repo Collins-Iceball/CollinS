@@ -126,7 +126,7 @@ fi
 
 
 PKGS_COLLINS="$PKGS_COLLINS jmtpfs gparted gnome-disk-utility"
-echo "== LordOS $VERSION: live ISO in $WORK"
+echo "== CollinS $VERSION: live ISO in $WORK"
 umount_all() {
     for m in var/cache/apt/archives dev/pts dev proc sys run; do mountpoint -q "$CH/$m" 2>/dev/null && umount -l "$CH/$m" || true; done
 }
@@ -324,7 +324,7 @@ cp "$CH/boot/vmlinuz-$KVER" "$IMG/live/vmlinuz"
 cp "$CH/boot/initrd.img-$KVER" "$IMG/live/initrd.img"
 rm -f "$IMG/live/filesystem.squashfs"
 # shellcheck disable=SC2086 # $SQUASHFS_BCJ: empty, or an option and its value
-mksquashfs "$CH" "$IMG/live/filesystem.squashfs" -comp xz $SQUASHFS_BCJ -b 1M -noappend -quiet > /dev/null
+mksquashfs "$CH" "$IMG/live/filesystem.squashfs" -comp xz $SQUASHFS_BCJ -b 1M -noappend
 
 # 5. grub (BIOS + UEFI in the same hybrid ISO on amd64; UEFI on arm64: grub-mkrescue builds for the
 # platforms it finds in /usr/lib/grub). GRUB menus are English; the entries with a
