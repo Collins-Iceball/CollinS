@@ -11,7 +11,7 @@ run() { LORDOS_MIGRATION_ROOT=$1 LORDOS_MIGRATION_DISK=${2:-} sh -eu "$M" 2>&1; 
 # no GRUB
 mkdir -p "$T/none/boot"
 check "no grub.cfg" "$(run "$T/none")" "doesn't boot with GRUB"
-# UEFI, a disk LordOS had alone: removable path only
+# UEFI, a disk CollinS had alone: removable path only
 R="$T/uefi-full"; mkdir -p "$R/boot/grub" "$R/sys/firmware/efi" "$R/boot/efi/EFI/BOOT"; touch "$R/boot/grub/grub.cfg"
 printf 'xxGRUBxx' > "$R/boot/efi/EFI/BOOT/BOOTX64.EFI"
 o=$(run "$R"); check "uefi full: package" "$o" "would ask for grub-efi-amd64"
@@ -23,9 +23,9 @@ R="$T/uefi-shared"; mkdir -p "$R/boot/grub" "$R/sys/firmware/efi" "$R/boot/efi/E
 touch "$R/boot/grub/grub.cfg" "$R/boot/efi/EFI/CollinS/grubx64.efi"; printf 'MSFT' > "$R/boot/efi/EFI/BOOT/BOOTX64.EFI"
 o=$(run "$R"); check "uefi shared: package" "$o" "would ask for grub-efi-amd64"
 check "uefi shared: no removable path" "$o" "force_efi_extra_removable boolean false"
-# UEFI, an EFI partition with nothing of LordOS's
+# UEFI, an EFI partition with nothing of CollinS's
 R="$T/uefi-other"; mkdir -p "$R/boot/grub" "$R/sys/firmware/efi" "$R/boot/efi/EFI/debian"; touch "$R/boot/grub/grub.cfg"
-check "uefi: no LordOS GRUB" "$(run "$R")" "no LordOS GRUB on the EFI partition"
+check "uefi: no CollinS GRUB" "$(run "$R")" "no CollinS GRUB on the EFI partition"
 # Legacy BIOS: GRUB in the first sector, a by-id name
 R="$T/bios"; mkdir -p "$R/boot/grub/i386-pc" "$R/dev/disk/by-id"; touch "$R/boot/grub/grub.cfg" "$R/boot/grub/i386-pc/core.img"
 { printf 'xxxGRUB '; head -c 504 /dev/zero; } > "$R/dev/sda"

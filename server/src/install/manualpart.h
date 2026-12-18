@@ -22,7 +22,7 @@ typedef struct {
     int bios;                   /* booted through Legacy BIOS: GRUB i386-pc into dev[MP_BIOS] and sector 0 */
     uint64_t bios_off, bios_len;    /* the bios_grub partition, in bytes */
     unsigned esp_num;
-    int esp_formatted;          /* the EFI partition is new or was formatted: it holds only LordOS */
+    int esp_formatted;          /* the EFI partition is new or was formatted: it holds only CollinS */
     int table_changed;
     int kept_new_table;         /* deletions were formatted over: a failure from here on keeps the new table */
 } MppResult;

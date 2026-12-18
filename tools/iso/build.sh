@@ -403,7 +403,29 @@ menuentry "Install automatically · lordos-auto.conf: erases the disk it names" 
 EOF
 echo "== ISO"
 rm -f "$ISO"
-grub-mkrescue -o "$ISO" "$IMG" -- -volid COLLINSLIVE > "$WORK/grub-mkrescue.log" 2>&1 || { tail -20 "$WORK/grub-mkrescue.log"; exit 1; }
+# grub-mkrescue prints nothing while it writes, so the bar follows the size of the ISO file against the size of
+# what goes into it (the ISO is those files plus a few MB of boot images)
+total=$(du -sb "$IMG" | cut -f1)
+grub-mkrescue -o "$ISO" "$IMG" -- -volid COLLINSLIVE > "$WORK/grub-mkrescue.log" 2>&1 &
+mk=$!
+last=-1
+while kill -0 "$mk" 2>/dev/null; do
+    cur=$(stat -c %s "$ISO" 2>/dev/null || echo 0)
+    pct=$(( cur * 100 / total ))
+    if [ "$pct" -gt 99 ]; then pct=99; fi
+    if [ -t 1 ]; then
+        fill=$(( pct * 40 / 100 ))
+        printf '\r[%s%s] %3d%%  %d / %d MB ' "$(printf '%*s' "$fill" '' | tr ' ' '#')" "$(printf '%*s' $(( 40 - fill )) '' | tr ' ' '.')" "$pct" $(( cur / 1048576 )) $(( total / 1048576 ))
+    elif [ $(( pct / 10 )) -ne "$last" ]; then
+        last=$(( pct / 10 )); echo "   ISO $pct%"
+    fi
+    sleep 1
+done
+if wait "$mk"; then
+    if [ -t 1 ]; then printf '\r[%s] 100%%  %d MB            \n' "$(printf '%*s' 40 '' | tr ' ' '#')" $(( $(stat -c %s "$ISO") / 1048576 )); fi
+else
+    echo; tail -20 "$WORK/grub-mkrescue.log"; exit 1
+fi
 (cd "$OUT" && sha256sum "$(basename "$ISO")" > "$(basename "$ISO").sha256")
 
 T1=$(date +%s)

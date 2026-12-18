@@ -115,7 +115,7 @@ if [ -d /usr/lib/grub/x86_64-efi ] && command -v grub-install >/dev/null; then
     ls "$MNT/EFI" | sed 's/^/  EFI\//'
     umount "$MNT"
     out=$("$CLI" probe "$L" --uefi)
-    case "$out" in *why=install.free.espHasLordOS*|*why=install.free.noRoom*) ok "EFI/CollinS now present: not offered again" ;; *) bad "$out" ;; esac
+    case "$out" in *why=install.free.espHasCollinS*|*why=install.free.noRoom*) ok "EFI/CollinS now present: not offered again" ;; *) bad "$out" ;; esac
 fi
 detach
 

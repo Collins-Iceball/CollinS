@@ -1171,7 +1171,7 @@ do_uninstall() {
     fi
     [ -n "$(state_get GROUPS_ADDED)" ] && say "  - remove $(state_get GROUPS_USER) from the groups the installer added: $(state_get GROUPS_ADDED)"
     [ "$(state_get GREETER_CREATED)" = 1 ] && say "  - delete the $GREETER_USER system user"
-    [ "$(state_get GRUB_DROPIN)" = 1 ] && say "  - remove the LordOS GRUB settings ($GRUB_DROPIN) and run update-grub"
+    [ "$(state_get GRUB_DROPIN)" = 1 ] && say "  - remove the CollinS GRUB settings ($GRUB_DROPIN) and run update-grub"
     [ -n "$(state_get PREV_PLYMOUTH_THEME)" ] && say "  - put back the previous boot splash theme"
     [ -e "$REMOTE_CONF" ] && say "  - remove the remote desktop configuration ($REMOTE_CONF)"
     say "  Your home folder and LordOS settings in it (~/.config/lordos) are kept."

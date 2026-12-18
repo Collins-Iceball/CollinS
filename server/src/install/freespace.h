@@ -58,7 +58,7 @@ typedef struct {
     int fat_not_esp;            /* no EFI partition, but a FAT partition typed otherwise (cfdisk's default "Linux filesystem", #361) */
     int esp_fat;                /* the ESP really is FAT */
     int esp_read;               /* it could be mounted read-only and measured */
-    int esp_has_ours;           /* EFI/LordOS already exists on it */
+    int esp_has_ours;           /* EFI/CollinS already exists on it */
     uint64_t esp_free;
 } FspFacts;
 

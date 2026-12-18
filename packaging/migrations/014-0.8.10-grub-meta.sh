@@ -7,7 +7,7 @@
 # pkg_act_upgrade; packages are never installed from inside a package's postinst, which holds dpkg's lock). Never both
 # packages (they conflict):
 #   - UEFI (/sys/firmware/efi): grub-efi-amd64 (grub-efi-arm64), only when the EFI partition is mounted at /boot/efi
-#     and holds LordOS's GRUB (EFI/LordOS/grubx64.efi or the removable EFI/BOOT/BOOTX64.EFI being GRUB); the removable
+#     and holds CollinS's GRUB (EFI/CollinS/grubx64.efi or the removable EFI/BOOT/BOOTX64.EFI being GRUB); the removable
 #     path is kept up to date only when EFI/BOOT is GRUB and no other system has a folder there; NVRAM is never touched
 #   - Legacy BIOS (x86-64): grub-pc, only when /boot/grub/i386-pc/core.img exists, the disk holding /boot (or /) is one
 #     whole disk whose first sector is GRUB's boot code, and that disk has a /dev/disk/by-id name
@@ -34,14 +34,14 @@ if [ -d "$R/sys/firmware/efi" ]; then
     if [ -z "$R" ] && ! mountpoint -q /boot/efi 2>/dev/null; then say "no EFI partition at /boot/efi: nothing changed"; exit 0; fi
     E="$R/boot/efi/EFI"
     ours=0; rem=0; others=0
-    [ -f "$E/CollinS/$efiname" ] || [ -f "$E/LordOS/$efiname" ] || [ -f "$E/lordos/$efiname" ] && ours=1
+    [ -f "$E/CollinS/$efiname" ] && ours=1
     if [ -f "$E/BOOT/$removable" ] && grep -aq 'GRUB' "$E/BOOT/$removable" 2>/dev/null; then rem=1; fi
     for d in "$E"/*; do
         [ -d "$d" ] || continue
-        case ${d##*/} in BOOT|boot|Boot|LordOS|lordos) ;; *) others=1 ;; esac
+        case ${d##*/} in BOOT|boot|Boot|CollinS) ;; *) others=1 ;; esac
     done
-    if [ $ours = 0 ] && [ $rem = 0 ]; then say "no LordOS GRUB on the EFI partition: nothing changed"; exit 0; fi
-    # the removable path is LordOS's to refresh only when nothing else lives on that EFI partition
+    if [ $ours = 0 ] && [ $rem = 0 ]; then say "no CollinS GRUB on the EFI partition: nothing changed"; exit 0; fi
+    # the removable path is CollinS's to refresh only when nothing else lives on that EFI partition
     force=false
     [ $rem = 1 ] && [ $others = 0 ] && force=true
     seed="$pkg grub2/update_nvram boolean false
