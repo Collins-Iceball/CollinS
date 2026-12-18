@@ -1,0 +1,111 @@
+#!/bin/sh
+# collins-phone   mounts Android phones (and other MTP devices: tablets, cameras, e-readers) in USB "File transfer"
+# mode where Files lists them, and lets go of them when they are unplugged.
+#   collins-phone watch   what collins-phone-watch.service runs: mounts on plug-in, unmounts on unplug
+#   collins-phone mount   mount every phone that is plugged in now        (the `phone` command)
+#   collins-phone off     unmount all of them                             (`phone off`)
+# BACKEND in /etc/default/collins-phone: auto (default) | aft | jmtpfs
+#   aft     android-file-transfer: streams a file as it is copied, any size, no RAM; slower
+#   jmtpfs  libmtp: faster, but first loads a whole file into /tmp, which is RAM: a big file can fill it
+#   auto    aft when one phone is plugged in (and installed), jmtpfs otherwise
+[ -r /etc/default/collins-phone ] && . /etc/default/collins-phone
+BACKEND=${BACKEND:-auto}
+user=$(id -un)
+state="${XDG_RUNTIME_DIR:-/tmp}/collins-phone"
+mkdir -p "$state"
+job=
+
+# what went wrong goes to the terminal (`phone`) or the journal (the service), never nowhere
+say() { printf 'collins-phone: %s\n' "$*" >&2; }
+
+# a folder the user can always create things in: /media/<user>, or else one in the home that Files also lists
+pick_base() {
+    for b in "/media/$user" "${HOME:-/tmp}/.local/share/lordos/remote"; do
+        mkdir -p "$b" 2>/dev/null && [ -w "$b" ] && { printf '%s\n' "$b"; return 0; }
+    done
+    return 1
+}
+
+# the plugged-in devices, one "bus dev" per line
+list() { jmtpfs -l 2>/dev/null | sed -n 's/^\([0-9][0-9]*\), *\([0-9][0-9]*\),.*/\1 \2/p'; }
+
+# "Maker Model" from what the device says about itself, so it reads right for any phone
+name_of() {
+    p=$(udevadm info -q property -n "$(printf '/dev/bus/usb/%03d/%03d' "$1" "$2")" 2>/dev/null)
+    n=$(printf '%s %s' "$(printf '%s\n' "$p" | sed -n 's/^ID_VENDOR=//p')" "$(printf '%s\n' "$p" | sed -n 's/^ID_MODEL=//p')" \
+        | tr '_/' '  ' | sed 's/^ *//; s/ *$//; s/  */ /g')
+    [ -n "$n" ] && printf '%s\n' "$n" || printf 'Phone\n'
+}
+
+mounted_here() { [ -f "$state/$1-$2" ] && mountpoint -q "$(cat "$state/$1-$2")"; }
+
+# the devices plugged in that are not mounted yet
+pending() { list | while read -r b v; do mounted_here "$b" "$v" || echo "$b $v"; done; }
+
+backend() {
+    case "$BACKEND" in
+        aft|jmtpfs) printf '%s\n' "$BACKEND" ;;
+        *) if command -v aft-mtp-mount >/dev/null 2>&1 && [ "$(list | wc -l)" -eq 1 ]; then echo aft; else echo jmtpfs; fi ;;
+    esac
+}
+
+mount_one() {   # bus dev folder
+    case "$(backend)" in
+        aft) aft-mtp-mount "$3" ;;
+        *)   jmtpfs -device="$1,$2" -o attr_timeout=30,entry_timeout=30 "$3" ;;
+    esac
+}
+
+attach() {
+    base=$(pick_base) || { say "no folder to mount a phone in (/media/$user and ~/.local/share/lordos/remote are not writable)"; return; }
+    pending | while read -r b v; do
+        d="$base/$(name_of "$b" "$v")"
+        mountpoint -q "$d" && d="$d ($b-$v)"
+        mkdir -p "$d" 2>/dev/null || { say "cannot create $d"; continue; }
+        gio mount -s mtp >/dev/null 2>&1          # a gvfs mount would hold the device: only one program can
+        if mount_one "$b" "$v" "$d" >"$state/err" 2>&1; then
+            # a locked phone, or one not in File transfer mode, mounts as an empty folder: let go and try again later
+            if [ -n "$(ls -A "$d" 2>/dev/null)" ]; then
+                echo "$d" > "$state/$b-$v"
+            else
+                fusermount -u -z "$d" >/dev/null 2>&1; rmdir "$d" 2>/dev/null
+                say "the phone shows nothing yet: unlock it and choose File transfer on it"
+            fi
+        else
+            say "could not mount the phone on $d: $(tr '\n' ' ' < "$state/err")"
+            rmdir "$d" 2>/dev/null
+        fi
+    done
+}
+
+# unplugged: let go of its folder, so it leaves Files at once instead of staying as a dead one
+detach() {
+    for f in "$state"/*; do
+        [ -f "$f" ] || continue
+        k=${f##*/}; b=${k%-*}; v=${k#*-}
+        case "$k" in err) continue ;; esac
+        [ -e "$(printf '/dev/bus/usb/%03d/%03d' "$b" "$v")" ] && continue
+        d=$(cat "$f"); fusermount -u -z "$d" >/dev/null 2>&1; rmdir "$d" 2>/dev/null; rm -f "$f"
+    done
+}
+
+# five minutes of tries: the phone may still be locked or waiting for "Allow access to data"
+kick() {
+    [ -n "$job" ] && kill "$job" 2>/dev/null
+    ( i=0; while [ "$i" -lt 60 ]; do detach; attach; [ -z "$(pending)" ] && exit 0; i=$((i + 1)); sleep 5; done ) &
+    job=$!
+}
+
+case "${1:-mount}" in
+    mount) detach; attach; pending | read -r _ && { echo "No phone found. Unlock it and choose File transfer (MTP) on it." >&2; exit 1; }; exit 0 ;;
+    off) for f in "$state"/*; do [ -f "$f" ] || continue; case "$f" in */err) continue ;; esac; d=$(cat "$f"); fusermount -u "$d" 2>/dev/null || fusermount -u -z "$d"; rmdir "$d" 2>/dev/null; rm -f "$f"; done ;;
+    watch)
+        kick
+        stdbuf -oL udevadm monitor --udev --subsystem-match=usb 2>/dev/null | while read -r line; do
+            case "$line" in
+                *" bind "*"(usb)"*) kick ;;
+                *" remove "*"(usb)"*) sleep 1; detach ;;
+            esac
+        done ;;
+    *) echo "usage: collins-phone [mount|off|watch]" >&2; exit 2 ;;
+esac

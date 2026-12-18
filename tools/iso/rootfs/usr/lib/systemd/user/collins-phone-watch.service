@@ -1,0 +1,10 @@
+[Unit]
+Description=Mount an Android phone when it is plugged in
+
+[Service]
+ExecStart=/usr/libexec/collins-phone watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

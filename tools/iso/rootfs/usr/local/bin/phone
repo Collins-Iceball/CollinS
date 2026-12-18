@@ -1,8 +1,4 @@
 #!/bin/sh
-# phone      mount an Android phone (USB "File transfer" mode) where Files can see it
+# phone      mount an Android phone (USB "File transfer" mode) where Files can see it; it also happens by itself
 # phone off  unmount it
-d="/media/$(id -un)/Phone"
-if [ "$1" = off ]; then exec fusermount -u "$d"; fi
-gio mount -s mtp 2>/dev/null
-[ -d "$d" ] || sudo install -d -o "$(id -un)" -g "$(id -gn)" "$d"
-exec jmtpfs "$d"
+exec /usr/libexec/collins-phone "${1:-mount}"

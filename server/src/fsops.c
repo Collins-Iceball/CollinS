@@ -956,7 +956,10 @@ static void unescape_mount(char *s) {
     *o = 0;
 }
 
-int fsops_share_fs(const char *t) { return !strcmp(t, "fuse.rclone") || !strcmp(t, "cifs") || !strcmp(t, "smb3") || !strcmp(t, "nfs") || !strcmp(t, "nfs4"); }
+/* A phone (jmtpfs or aft-mtp-mount, mounted by collins-phone) answers like a slow server: a big folder takes seconds, and while it is busy even a
+ * free-space question waits for it. It is handled like a share: listed off the interface thread, never asked for its
+ * free space on the 4-second tick, and left alone once it stops answering. */
+int fsops_share_fs(const char *t) { return !strcmp(t, "fuse.jmtpfs") || !strcmp(t, "fuse.aft-mtp-mount") || !strcmp(t, "fuse.rclone") || !strcmp(t, "cifs") || !strcmp(t, "smb3") || !strcmp(t, "nfs") || !strcmp(t, "nfs4"); }
 
 /* ---- shares that stopped answering ----
  * lord.fs runs on the interface's thread, and a call on a network mount whose server went away

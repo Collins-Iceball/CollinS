@@ -1,0 +1,9 @@
+#!/bin/sh
+# collins-media-dirs   makes /media/<user>, owned by the user, for every normal user: the folder where phones are
+# mounted (collins-phone), so mounting one needs no password. Runs at every boot: a user added later gets theirs at the next one.
+getent passwd | while IFS=: read -r u _ uid gid _ _ shell; do
+    [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] || continue
+    case "$shell" in */nologin|*/false) continue ;; esac
+    install -d -m 755 -o "$uid" -g "$gid" "/media/$u"
+done
+exit 0

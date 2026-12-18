@@ -1,0 +1,10 @@
+[Unit]
+Description=Make the folders where a phone is mounted
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/collins-media-dirs
+
+[Install]
+WantedBy=multi-user.target

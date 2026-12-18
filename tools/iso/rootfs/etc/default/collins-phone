@@ -1,0 +1,5 @@
+# How a phone plugged in by USB (File transfer) is mounted; see /usr/libexec/collins-phone
+#   auto    aft-mtp-mount when one phone is plugged in, jmtpfs otherwise (default)
+#   aft     android-file-transfer: any file size, streams, no RAM, slower
+#   jmtpfs  faster, but loads a whole file into /tmp (RAM) first: big files can fill it
+BACKEND=auto

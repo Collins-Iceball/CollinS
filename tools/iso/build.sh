@@ -125,7 +125,7 @@ if [ "$ARCH" = "amd64" ]; then
 fi
 
 
-PKGS_COLLINS="$PKGS_COLLINS jmtpfs gparted gnome-disk-utility"
+PKGS_COLLINS="$PKGS_COLLINS jmtpfs android-file-transfer gparted gnome-disk-utility libglib2.0-bin"
 echo "== CollinS $VERSION: live ISO in $WORK"
 umount_all() {
     for m in var/cache/apt/archives dev/pts dev proc sys run; do mountpoint -q "$CH/$m" 2>/dev/null && umount -l "$CH/$m" || true; done
@@ -211,6 +211,12 @@ install -D -m 644 tools/iso/rootfs/etc/polkit-1/rules.d/49-collins-udisks-mount.
 install -D -m 644 tools/iso/rootfs/etc/xdg/mimeapps.list "$CH/etc/xdg/mimeapps.list"
 install -D -m 644 tools/iso/rootfs/etc/modules-load.d/collins-fuse.conf "$CH/etc/modules-load.d/collins-fuse.conf"
 install -D -m 755 tools/iso/rootfs/usr/local/bin/phone "$CH/usr/local/bin/phone"
+# a phone (USB "File transfer") is mounted by itself when plugged in: Files lists it under /media/<user>/Phone
+install -D -m 755 tools/iso/rootfs/usr/libexec/collins-phone "$CH/usr/libexec/collins-phone"
+install -D -m 644 tools/iso/rootfs/etc/default/collins-phone "$CH/etc/default/collins-phone"
+install -D -m 755 tools/iso/rootfs/usr/libexec/collins-media-dirs "$CH/usr/libexec/collins-media-dirs"
+install -D -m 644 tools/iso/rootfs/usr/lib/systemd/user/collins-phone-watch.service "$CH/usr/lib/systemd/user/collins-phone-watch.service"
+install -D -m 644 tools/iso/rootfs/usr/lib/systemd/system/collins-media-dirs.service "$CH/usr/lib/systemd/system/collins-media-dirs.service"
 install -D -m 644 tools/iso/rootfs/etc/pipewire/pipewire-pulse.conf.d/lordos-no-modules.conf "$CH/etc/pipewire/pipewire-pulse.conf.d/lordos-no-modules.conf"
 rm -f "$CH/tmp/lordos.deb" "$CH/tmp/lordos-hwdata.deb" "$CH/tmp/lordos-rclone.deb" "$CH/tmp/lordos-themes.deb"
 
@@ -292,6 +298,8 @@ in_ch systemctl enable lord-fand.service > /dev/null     # fans by temperature (
 # bluetoothd from boot, so a paired mouse or keyboard reconnects at the login screen (bluez's postinst does
 # it too; made sure, as on the Pi; docs/SETTINGS.md, "Bluetooth")
 in_ch systemctl enable bluetooth.service > /dev/null
+in_ch systemctl enable collins-media-dirs.service > /dev/null
+in_ch systemctl --global enable collins-phone-watch.service > /dev/null
 in_ch systemctl enable lordos-autoinstall.service > /dev/null   # runs only with lordos.auto=1 (docs/UNATTENDED.md)
 in_ch systemctl mask getty@tty1.service > /dev/null
 # the boot splash: the LordOS theme (the initramfs below is built with it); docs/ISO.md, "Boot splash"
