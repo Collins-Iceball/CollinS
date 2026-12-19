@@ -260,6 +260,7 @@ COLLINS_VERSION_FULL=1.1
 ID=collins
 ID_LIKE=debian
 DEBIAN_CODENAME=trixie
+HOME_URL="https://collins-os.netlify.app/"
 OSREL
 cat > "$CH/etc/locale.gen" <<'EOF'
 es_ES.UTF-8 UTF-8
