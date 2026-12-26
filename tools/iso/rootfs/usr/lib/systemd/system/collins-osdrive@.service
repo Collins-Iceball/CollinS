@@ -1,0 +1,10 @@
+[Unit]
+Description=Read/write view of OS drive %I
+BindsTo=dev-%i.device
+After=dev-%i.device local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/collins-osdrive mount %I
+ExecStop=/usr/libexec/collins-osdrive umount %I

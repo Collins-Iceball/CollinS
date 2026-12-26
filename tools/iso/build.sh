@@ -218,6 +218,12 @@ install -D -m 755 tools/iso/rootfs/usr/libexec/collins-media-dirs "$CH/usr/libex
 install -D -m 644 tools/iso/rootfs/usr/lib/systemd/user/collins-phone-watch.service "$CH/usr/lib/systemd/user/collins-phone-watch.service"
 install -D -m 644 tools/iso/rootfs/usr/lib/systemd/system/collins-media-dirs.service "$CH/usr/lib/systemd/system/collins-media-dirs.service"
 install -D -m 644 tools/iso/rootfs/etc/pipewire/pipewire-pulse.conf.d/lordos-no-modules.conf "$CH/etc/pipewire/pipewire-pulse.conf.d/lordos-no-modules.conf"
+# OS drives (another Linux on this computer) read/write in Files: collins-osdrive, its own package so updates reach it
+OSVER=1.0.0
+bash tools/build-osdrive-deb.sh "$OSVER" "$OUT"
+cp "$OUT/collins-osdrive_${OSVER}_all.deb" "$CH/tmp/collins-osdrive.deb"
+in_ch apt-get install -y -q --no-install-recommends /tmp/collins-osdrive.deb >> "$WORK/apt.log" 2>&1 || { tail -30 "$WORK/apt.log"; exit 1; }
+rm -f "$CH/tmp/collins-osdrive.deb"
 rm -f "$CH/tmp/lordos.deb" "$CH/tmp/lordos-hwdata.deb" "$CH/tmp/lordos-rclone.deb" "$CH/tmp/lordos-themes.deb"
 
 

@@ -1,0 +1,70 @@
+#!/bin/bash
+# collins-osdrive mount|umount sdXN
+# Shows an ext4 drive that has an OS on it in Files, read/write for the admin user, through bindfs.
+# Never changes owners or modes on the drive. Off in the live session.
+set -e
+act=$1 dev=$2
+raw=/run/collins-osdrive/$dev
+state=$raw.path
+
+if [ "$act" = umount ]; then
+    if [ -f "$state" ]; then
+        mp=$(cat "$state")
+        umount "$mp" 2>/dev/null || umount -l "$mp" 2>/dev/null || true
+        rmdir "$mp" 2>/dev/null || true
+        rm -f "$state"
+    fi
+    umount "$raw" 2>/dev/null || umount -l "$raw" 2>/dev/null || true
+    rmdir "$raw" 2>/dev/null || true
+    exit 0
+fi
+
+# live USB: never open the computer's installed systems by itself
+[ -d /run/live ] && exit 0
+
+# already mounted somewhere (CollinS itself, fstab, Files): leave it alone
+findmnt -rn -S "/dev/$dev" >/dev/null && exit 0
+
+# the admin with the lowest uid (member of sudo); nobody else gets this view
+user=
+for u in $(getent group sudo | cut -d: -f4 | tr ',' ' '); do
+    id=$(id -u "$u" 2>/dev/null) || continue
+    [ "$id" -ge 1000 ] || continue
+    if [ -z "$user" ] || [ "$id" -lt "$(id -u "$user")" ]; then user=$u; fi
+done
+[ -n "$user" ] || exit 0
+group=$(id -gn "$user")
+install -d -m 700 /run/collins-osdrive "$raw"
+mount -t ext4 -o nosuid,nodev "/dev/$dev" "$raw"
+
+# only drives with an OS on them
+rel=
+for f in "$raw/usr/lib/os-release" "$raw/etc/os-release"; do
+    if [ -f "$f" ]; then rel=$f; break; fi
+done
+if [ -z "$rel" ]; then umount "$raw"; rmdir "$raw"; exit 0; fi
+
+# read the name as text, never source a file from another drive as root
+name=$(sed -n 's/^NAME=//p' "$rel" | head -n1 | tr -cd 'A-Za-z0-9._-')
+name=${name:-OSDrive}
+
+# uid/gid of the first user on that OS, so new files belong to them there
+owner=1000:1000
+for h in "$raw"/home/*; do
+    [ -d "$h" ] && [ "${h##*/}" != lost+found ] && { owner=$(stat -c %u:%g "$h"); break; }
+done
+
+[ -d "/media/$user" ] || install -d -m 750 -g "$group" "/media/$user"
+mp=/media/$user/$name
+mountpoint -q "$mp" && mp=$mp-$dev
+# the user owns /media/<user>: never mount through a link they (or a program) put there
+if [ -L "$mp" ]; then umount "$raw"; rmdir "$raw"; exit 1; fi
+mkdir -p "$mp"
+
+if ! bindfs --force-user="$user" --force-group="$group" --perms=u+rwX \
+       --create-for-user="${owner%:*}" --create-for-group="${owner#*:}" \
+       --chown-ignore --chgrp-ignore --chmod-ignore --chmod-allow-x \
+       -o nosuid,nodev "$raw" "$mp"; then
+    rmdir "$mp"; umount "$raw"; rmdir "$raw"; exit 1
+fi
+echo "$mp" > "$state"
