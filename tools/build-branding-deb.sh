@@ -9,7 +9,7 @@
 #   bash tools/collins-apt.sh publish collins-branding_<version>_all.deb
 set -euo pipefail
 
-VERSION=${1:-1.2.0}
+VERSION=${1:-1.3.0}
 OUT=${2:-.}
 URL="https://collins-os.netlify.app/"
 PKG=collins-branding
@@ -24,6 +24,7 @@ Architecture: all
 Maintainer: CollinS <noreply@collins-os.netlify.app>
 Section: misc
 Priority: optional
+Depends: collins-osdrive (>= 1.0.0)
 Homepage: $URL
 Description: CollinS branding and app source settings
  Adds the CollinS website address to the system's os-release file and lets

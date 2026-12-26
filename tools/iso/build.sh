@@ -222,8 +222,12 @@ install -D -m 644 tools/iso/rootfs/etc/pipewire/pipewire-pulse.conf.d/lordos-no-
 OSVER=1.0.0
 bash tools/build-osdrive-deb.sh "$OSVER" "$OUT"
 cp "$OUT/collins-osdrive_${OSVER}_all.deb" "$CH/tmp/collins-osdrive.deb"
-in_ch apt-get install -y -q --no-install-recommends /tmp/collins-osdrive.deb >> "$WORK/apt.log" 2>&1 || { tail -30 "$WORK/apt.log"; exit 1; }
-rm -f "$CH/tmp/collins-osdrive.deb"
+# collins-branding depends on each CollinS fix, so installed systems get new ones as a normal upgrade
+BRVER=1.3.0
+bash tools/build-branding-deb.sh "$BRVER" "$OUT"
+cp "$OUT/collins-branding_${BRVER}_all.deb" "$CH/tmp/collins-branding.deb"
+in_ch apt-get install -y -q --no-install-recommends /tmp/collins-osdrive.deb /tmp/collins-branding.deb >> "$WORK/apt.log" 2>&1 || { tail -30 "$WORK/apt.log"; exit 1; }
+rm -f "$CH/tmp/collins-osdrive.deb" "$CH/tmp/collins-branding.deb"
 rm -f "$CH/tmp/lordos.deb" "$CH/tmp/lordos-hwdata.deb" "$CH/tmp/lordos-rclone.deb" "$CH/tmp/lordos-themes.deb"
 
 
