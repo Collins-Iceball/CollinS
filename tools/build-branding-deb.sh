@@ -1,6 +1,7 @@
 #!/bin/bash
 # build-branding-deb.sh - builds collins-branding_<version>_all.deb, the small CollinS settings update:
-#   - the CollinS website in /usr/lib/os-release (HOME_URL)
+#   - the CollinS website and name in /usr/lib/os-release (HOME_URL, PRETTY_NAME)
+#   - the CollinS logo and desktop names in fastfetch
 #   - /etc/apt/preferences.d/collins-web.pref: lets the Store install CollinS's web engine (lordos-web and
 #     its WebKit libraries) from lordos.org; every other LordOS OS package stays blocked
 # Safe to install twice.
@@ -9,7 +10,7 @@
 #   bash tools/collins-apt.sh publish collins-branding_<version>_all.deb
 set -euo pipefail
 
-VERSION=${1:-1.3.0}
+VERSION=${1:-1.4.0}
 OUT=${2:-.}
 URL="https://collins-os.netlify.app/"
 PKG=collins-branding
@@ -40,6 +41,11 @@ Pin-Priority: 500
 PREF
 chmod 0644 "$t/$PKG/etc/apt/preferences.d/collins-web.pref"
 
+# fastfetch: CollinS crown and names (display text only; a user's own ~/.config/fastfetch still wins)
+R=$(cd "$(dirname "$0")" && pwd)/iso/rootfs
+install -D -m 644 "$R/etc/fastfetch/config.jsonc" "$t/$PKG/etc/fastfetch/config.jsonc"
+install -D -m 644 "$R/usr/share/collins/fastfetch-logo.txt" "$t/$PKG/usr/share/collins/fastfetch-logo.txt"
+
 cat > "$t/$PKG/DEBIAN/postinst" <<POSTINST
 #!/bin/sh
 set -e
@@ -52,6 +58,11 @@ configure)
         else
             [ -z "\$(tail -c1 "\$f")" ] || echo >> "\$f"
             echo 'HOME_URL="$URL"' >> "\$f"
+        fi
+        # "CollinS 1.1 (Raven)" instead of the desktop's version number; only on CollinS itself
+        v=\$(sed -n 's/^VERSION="\\(.*\\)"\$/\\1/p' "\$f")
+        if grep -q '^ID=collins\$' "\$f" && [ -n "\$v" ]; then
+            sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\\"CollinS \$v\\"|" "\$f"
         fi
     fi
     ;;

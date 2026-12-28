@@ -1,0 +1,17 @@
+{
+  "logo": {
+    "type": "file",
+    "source": "/usr/share/collins/fastfetch-logo.txt",
+    "color": { "1": "38;2;212;175;55", "2": "1;38;2;212;175;55" },
+    "padding": { "right": 3 }
+  },
+  "display": { "color": { "keys": "38;2;212;175;55", "title": "1;38;2;212;175;55" } },
+  "modules": [
+    "title", "separator", "os", "host", "kernel", "uptime", "packages", "shell", "display",
+    { "type": "de", "format": "CollinS Desktop" },
+    { "type": "wm", "format": "CollinS Compositor (Wayland)" },
+    "cursor",
+    { "type": "terminal", "format": "CollinS Terminal" },
+    "cpu", "gpu", "memory", "swap", "disk", "localip", "battery", "locale", "break", "colors"
+  ]
+}

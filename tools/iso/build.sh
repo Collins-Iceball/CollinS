@@ -223,7 +223,7 @@ OSVER=1.0.0
 bash tools/build-osdrive-deb.sh "$OSVER" "$OUT"
 cp "$OUT/collins-osdrive_${OSVER}_all.deb" "$CH/tmp/collins-osdrive.deb"
 # collins-branding depends on each CollinS fix, so installed systems get new ones as a normal upgrade
-BRVER=1.3.0
+BRVER=1.4.0
 bash tools/build-branding-deb.sh "$BRVER" "$OUT"
 cp "$OUT/collins-branding_${BRVER}_all.deb" "$CH/tmp/collins-branding.deb"
 in_ch apt-get install -y -q --no-install-recommends /tmp/collins-osdrive.deb /tmp/collins-branding.deb >> "$WORK/apt.log" 2>&1 || { tail -30 "$WORK/apt.log"; exit 1; }
@@ -261,7 +261,7 @@ echo "== configuration"
 # the system's name; diverted so a Debian update does not bring the old one back
 in_ch dpkg-divert --local --no-rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
 cat > "$CH/usr/lib/os-release" <<OSREL
-PRETTY_NAME="CollinS $VERSION (Debian 13)"
+PRETTY_NAME="CollinS 1.1 (Raven)"
 NAME="CollinS"
 VERSION_ID="1.1"
 VERSION="1.1 (Raven)"
