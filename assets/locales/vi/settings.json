@@ -431,7 +431,7 @@
   "style.versionLabel": "Phiên bản",
   "style.requires": "Yêu cầu",
   "style.requiresValue": "CollinS {version} trở lên",
-  "style.needsCollinS": "Cần CollinS {version} trở lên",
+  "style.needsLordOS": "Cần CollinS {version} trở lên",
   "style.needsCollinSShort": "Cần CollinS {version}",
   "style.notStated": "Không ghi rõ",
   "style.options": "Tùy chọn",

@@ -437,7 +437,7 @@
   "style.versionLabel": "Versiya",
   "style.requires": "Tələb edir",
   "style.requiresValue": "CollinS {version} və ya daha yenisi",
-  "style.needsCollinS": "CollinS {version} və ya daha yenisi lazımdır",
+  "style.needsLordOS": "CollinS {version} və ya daha yenisi lazımdır",
   "style.needsCollinSShort": "CollinS {version} lazımdır",
   "style.notStated": "Göstərilməyib",
   "style.options": "Seçimlər",

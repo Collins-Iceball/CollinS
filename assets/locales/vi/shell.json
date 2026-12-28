@@ -931,7 +931,7 @@
   "themeSwitch.failedTitle": "Không thể áp dụng {name}",
   "themeSwitch.refusedBody": "Mã của nó không khớp với bản sao đã ký của CollinS nên không được tải. Kiểu màn hình nền của bạn vẫn giữ nguyên.",
   "themeSwitch.failedBody": "Nó không khởi động được. Kiểu màn hình nền của bạn vẫn giữ nguyên.",
-  "themeSwitch.needsCollinSBody": "Nó cần CollinS {version} trở lên. Kiểu màn hình nền của bạn vẫn giữ nguyên.",
+  "themeSwitch.needsLordOSBody": "Nó cần CollinS {version} trở lên. Kiểu màn hình nền của bạn vẫn giữ nguyên.",
   "themeSwitch.movedTitle": "Kiểu màn hình nền của bạn giờ là {name}",
   "themeSwitch.movedBody": "{name} giờ là một kiểu do cộng đồng tạo, của {author}. Bạn có thể cài đặt nó trong Cài đặt → Giao diện.",
   "celeste.media.none": "Không có gì đang phát",

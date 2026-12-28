@@ -55,7 +55,7 @@
   "off.refused.vm": "Mesin maya sedang berjalan. Matikannya dalam Mesin dahulu: menyahaktifkan tidak pernah menghentikan mesin yang sedang berjalan.",
   "remote.intro": "Apl akses jauh daripada pembuat di luar CollinS, seperti rangkaian peribadi yang menyatukan peranti anda di mana-mana sahaja. Ia bukan Desktop Jauh CollinS pada port 5673. Sesetengahnya memasang perkhidmatan sistem yang bermula bersama komputer dan tidak tertakluk kepada peraturan tembok api setiap apl. CollinS menyemak bahawa setiap satu datang daripada pembuatnya, tetapi tidak dapat menyemak atau membetulkan apa yang dilakukannya.",
   "remove.package": "Pakej: {name}",
-  "remove.wouldRemoveCollinS": "Mengalih keluar pakej ini juga akan mengalih keluar CollinS itu sendiri, jadi Kedai tidak akan melakukannya.",
+  "remove.wouldRemoveLordOS": "Mengalih keluar pakej ini juga akan mengalih keluar CollinS itu sendiri, jadi Kedai tidak akan melakukannya.",
   "suites.intro": "Apl dan suite sumber terbuka daripada projek lain yang kami rasa berbaloi untuk dimiliki. Setiap satu datang daripada pembuatnya: daripada repositori bertandatangan pembuat, dengan kunci yang dipin oleh CollinS, atau daripada pakej pembuat sendiri, yang disimpan oleh CollinS dengan hasil tambah semak yang dipin. Pelancar suite kemudiannya boleh memuat turun aplnya daripada pembuatnya. CollinS tidak menyemak atau membetulkan apa yang dilakukannya; ia mendapat tembok api dan kebenaran yang sama seperti apl Linux lain.",
   "debian.installedVersion": "Versi dipasang: {version}",
   "debian.lastUpdate": "Senarai pakej disemak pada {date}",

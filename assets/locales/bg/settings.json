@@ -437,7 +437,7 @@
   "style.versionLabel": "Версия",
   "style.requires": "Изисква",
   "style.requiresValue": "CollinS {version} или по-нова",
-  "style.needsCollinS": "Изисква CollinS {version} или по-нова",
+  "style.needsLordOS": "Изисква CollinS {version} или по-нова",
   "style.needsCollinSShort": "Изисква CollinS {version}",
   "style.notStated": "Не е посочено",
   "style.options": "Опции",

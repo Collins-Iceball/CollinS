@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} не можа да бъде приложен",
   "themeSwitch.refusedBody": "Кодът му не съвпада с подписаното копие на CollinS, затова не беше зареден. Стилът на работния плот остава какъвто беше.",
   "themeSwitch.failedBody": "Не стартира. Стилът на работния плот остава какъвто беше.",
-  "themeSwitch.needsCollinSBody": "Изисква CollinS {version} или по-нова. Стилът на работния плот остава какъвто беше.",
+  "themeSwitch.needsLordOSBody": "Изисква CollinS {version} или по-нова. Стилът на работния плот остава какъвто беше.",
   "themeSwitch.movedTitle": "Стилът на работния ви плот вече е {name}",
   "themeSwitch.movedBody": "{name} вече е стил от общността, създаден от {author}. Можете да го инсталирате от Настройки → Външен вид.",
   "celeste.media.none": "Нищо не звучи",

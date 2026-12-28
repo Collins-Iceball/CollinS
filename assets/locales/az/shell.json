@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} tətbiq edilə bilmədi",
   "themeSwitch.refusedBody": "Onun kodu CollinS-un imzalı nüsxəsi ilə uyğun gəlmir, ona görə yüklənmədi. İş masası üslubunuz olduğu kimi qalır.",
   "themeSwitch.failedBody": "Başlamadı. İş masası üslubunuz olduğu kimi qalır.",
-  "themeSwitch.needsCollinSBody": "Ona CollinS {version} və ya daha yenisi lazımdır. İş masası üslubunuz olduğu kimi qalır.",
+  "themeSwitch.needsLordOSBody": "Ona CollinS {version} və ya daha yenisi lazımdır. İş masası üslubunuz olduğu kimi qalır.",
   "themeSwitch.movedTitle": "Masaüstü üslubunuz indi {name}",
   "themeSwitch.movedBody": "{name} indi {author} tərəfindən hazırlanmış icma üslubudur. Onu Parametrlər → Görünüş bölməsindən quraşdıra bilərsiniz.",
   "celeste.media.none": "Heç nə oxunmur",

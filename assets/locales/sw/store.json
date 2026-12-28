@@ -55,7 +55,7 @@
   "off.refused.vm": "Mashine pepe inaendeshwa. Izime katika Mashine kwanza: kuzima programu hakusimamishi kamwe mashine inayoendeshwa.",
   "remote.intro": "Programu za ufikiaji wa mbali kutoka kwa watengenezaji walio nje ya CollinS, kama mtandao binafsi unaounganisha vifaa vyako popote vilipo. Si Eneo-kazi la Mbali la CollinS kwenye mlango 5673. Baadhi husakinisha huduma ya mfumo inayoanza pamoja na kompyuta na haifungwi na kanuni za ngome kwa kila programu. CollinS hukagua kwamba kila moja inatoka kwa mtengenezaji wake, lakini haiwezi kukagua wala kurekebisha zinachofanya.",
   "remove.package": "Kifurushi: {name}",
-  "remove.wouldRemoveCollinS": "Kuondoa kifurushi hiki kungeondoa pia CollinS yenyewe, kwa hiyo Duka halitafanya hivyo.",
+  "remove.wouldRemoveLordOS": "Kuondoa kifurushi hiki kungeondoa pia CollinS yenyewe, kwa hiyo Duka halitafanya hivyo.",
   "suites.intro": "Programu na vifurushi vya chanzo huria kutoka kwa miradi mingine ambavyo tunaona vinafaa kuwa navyo. Kila kimoja kinatoka kwa mtengenezaji wake: kutoka kwenye hazina iliyotiwa sahihi ya mtengenezaji, kwa ufunguo ambao CollinS inaubana, au kutoka kwenye kifurushi cha mtengenezaji mwenyewe, ambacho CollinS hukihifadhi kwa checksum iliyobanwa. Kizinduzi cha kifurushi kinaweza kisha kupakua programu zake kutoka kwa mtengenezaji wake. CollinS haikagui wala kurekebisha zinachofanya; zinapata ngome na ruhusa zilezile kama programu nyingine yoyote ya Linux.",
   "debian.installedVersion": "Toleo lililosakinishwa: {version}",
   "debian.lastUpdate": "Orodha ya vifurushi ilikaguliwa tarehe {date}",

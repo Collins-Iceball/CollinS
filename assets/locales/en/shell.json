@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} could not be applied",
   "themeSwitch.refusedBody": "Its code does not match the signed copy of CollinS, so it was not loaded. Your desktop style stays as it was.",
   "themeSwitch.failedBody": "It did not start. Your desktop style stays as it was.",
-  "themeSwitch.needsCollinSBody": "It needs CollinS {version} or later. Your desktop style stays as it was.",
+  "themeSwitch.needsLordOSBody": "It needs CollinS {version} or later. Your desktop style stays as it was.",
   "themeSwitch.movedTitle": "Your desktop style is now {name}",
   "themeSwitch.movedBody": "{name} is now a community style by {author}. You can install it from Settings → Appearance.",
   "celeste.media.none": "Nothing playing",

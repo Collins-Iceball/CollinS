@@ -437,7 +437,7 @@
   "style.versionLabel": "Bersyon",
   "style.requires": "Kailangan",
   "style.requiresValue": "CollinS {version} o mas bago",
-  "style.needsCollinS": "Kailangan ang CollinS {version} o mas bago",
+  "style.needsLordOS": "Kailangan ang CollinS {version} o mas bago",
   "style.needsCollinSShort": "Kailangan ang CollinS {version}",
   "style.notStated": "Hindi nakasaad",
   "style.options": "Mga opsyon",

@@ -55,7 +55,7 @@
   "off.refused.vm": "Veikia virtuali mašina. Pirmiausia išjunkite ją programoje Virtualios mašinos: išjungiant programą veikianti mašina niekada nestabdoma.",
   "remote.intro": "Nuotolinės prieigos programos iš ne CollinS kūrėjų, pavyzdžiui, privatusis tinklas, sujungiantis jūsų įrenginius, kad ir kur jie būtų. Tai nėra CollinS Nuotolinis darbalaukis per 5673 prievadą. Kai kurios įdiegia sistemos tarnybą, kuri paleidžiama kartu su kompiuteriu ir kuriai netaikomos užkardos taisyklės atskiroms programoms. CollinS patikrina, kad kiekviena gaunama iš savo kūrėjo, bet negali peržiūrėti ar pataisyti to, ką jos daro.",
   "remove.package": "Paketas: {name}",
-  "remove.wouldRemoveCollinS": "Pašalinus šį paketą būtų pašalinta ir pati CollinS, todėl Parduotuvė to nedaro.",
+  "remove.wouldRemoveLordOS": "Pašalinus šį paketą būtų pašalinta ir pati CollinS, todėl Parduotuvė to nedaro.",
   "suites.intro": "Atvirojo kodo programos ir rinkiniai iš kitų projektų, kuriuos, mūsų manymu, verta turėti. Kiekviena gaunama iš savo kūrėjo: iš kūrėjo pasirašytos saugyklos su raktu, kurį prisega CollinS, arba iš paties kūrėjo paketo, kurį CollinS laiko su prisegta kontroline suma. Rinkinio paleidyklė vėliau gali atsisiųsti savo programas iš kūrėjo. CollinS neperžiūri ir netaiso to, ką jos daro; joms taikoma ta pati užkarda ir leidimai kaip bet kuriai kitai Linux programai.",
   "debian.installedVersion": "Įdiegta versija: {version}",
   "debian.lastUpdate": "Paketų sąrašas tikrintas {date}",

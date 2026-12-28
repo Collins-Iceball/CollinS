@@ -461,7 +461,7 @@
   "style.versionLabel": "الإصدار",
   "style.requires": "يتطلب",
   "style.requiresValue": "CollinS {version} أو أحدث",
-  "style.needsCollinS": "يحتاج إلى CollinS {version} أو أحدث",
+  "style.needsLordOS": "يحتاج إلى CollinS {version} أو أحدث",
   "style.needsCollinSShort": "يحتاج إلى CollinS {version}",
   "style.notStated": "غير محدد",
   "style.options": "الخيارات",

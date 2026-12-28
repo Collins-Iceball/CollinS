@@ -931,7 +931,7 @@
   "themeSwitch.failedTitle": "無法套用 {name}",
   "themeSwitch.refusedBody": "它的程式碼與 CollinS 的簽署副本不一致，因此未載入。你的桌面風格維持不變。",
   "themeSwitch.failedBody": "它沒有啟動。你的桌面風格維持不變。",
-  "themeSwitch.needsCollinSBody": "它需要 CollinS {version} 或更新版本。你的桌面風格維持不變。",
+  "themeSwitch.needsLordOSBody": "它需要 CollinS {version} 或更新版本。你的桌面風格維持不變。",
   "themeSwitch.movedTitle": "你的桌面風格現在是 {name}",
   "themeSwitch.movedBody": "{name} 現在是由 {author} 製作的社群風格。你可以在「設定 → 外觀」中安裝它。",
   "celeste.media.none": "沒有正在播放的內容",

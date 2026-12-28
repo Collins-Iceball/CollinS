@@ -55,7 +55,7 @@
   "off.refused.vm": "Một máy ảo đang chạy. Hãy tắt nó trong Máy ảo trước: vô hiệu hóa không bao giờ dừng một máy đang chạy.",
   "remote.intro": "Các ứng dụng truy cập từ xa của nhà phát triển bên ngoài CollinS, như mạng riêng kết nối các thiết bị của bạn ở bất cứ đâu. Chúng không phải Màn hình từ xa của CollinS trên cổng 5673. Một số cài dịch vụ hệ thống khởi động cùng máy tính và không chịu quy tắc tường lửa theo từng ứng dụng. CollinS kiểm tra rằng mỗi ứng dụng đến từ đúng nhà phát triển, nhưng không thể xem xét hay sửa những gì chúng làm.",
   "remove.package": "Gói: {name}",
-  "remove.wouldRemoveCollinS": "Gỡ gói này cũng sẽ gỡ chính CollinS, nên Cửa hàng sẽ không làm vậy.",
+  "remove.wouldRemoveLordOS": "Gỡ gói này cũng sẽ gỡ chính CollinS, nên Cửa hàng sẽ không làm vậy.",
   "suites.intro": "Các ứng dụng và bộ ứng dụng mã nguồn mở từ các dự án khác mà chúng tôi thấy đáng dùng. Mỗi ứng dụng đến từ nhà phát triển của nó: từ kho đã ký của họ, với khóa CollinS ghim, hoặc từ gói riêng của họ, được CollinS giữ với mã kiểm tra được ghim. Trình khởi chạy của một bộ ứng dụng sau đó có thể tải các ứng dụng từ nhà phát triển. CollinS không xem xét hay sửa những gì chúng làm; chúng chịu cùng tường lửa và quyền như mọi ứng dụng Linux khác.",
   "debian.installedVersion": "Phiên bản đã cài: {version}",
   "debian.lastUpdate": "Danh sách gói được kiểm tra ngày {date}",

@@ -442,7 +442,7 @@
   "lpk.noName": "De app heeft geen naam",
   "lpk.notInstalled": "De app is niet geïnstalleerd",
   "lpk.notPackage": "Geen CollinS-pakket (manifest.json of app.js ontbreekt)",
-  "lpk.notCollinS": "Apps van andere makers kunnen nog niet worden geïnstalleerd. Dit is gepland voor CollinS 1.0.",
+  "lpk.notLordOS": "Apps van andere makers kunnen nog niet worden geïnstalleerd. Dit is gepland voor CollinS 1.0.",
   "lpk.readFailed": "Het bestand kan niet worden gelezen",
   "lpk.replaceFailed": "De geïnstalleerde versie kon niet worden vervangen",
   "lpk.reservedId": "De app-id is gereserveerd door CollinS",

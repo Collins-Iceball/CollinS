@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} uygulanamadı",
   "themeSwitch.refusedBody": "Kodu CollinS’un imzalı kopyasıyla eşleşmiyor, bu yüzden yüklenmedi. Masaüstü stiliniz olduğu gibi kalıyor.",
   "themeSwitch.failedBody": "Başlamadı. Masaüstü stiliniz olduğu gibi kalıyor.",
-  "themeSwitch.needsCollinSBody": "CollinS {version} veya üstü gerekiyor. Masaüstü stiliniz olduğu gibi kalıyor.",
+  "themeSwitch.needsLordOSBody": "CollinS {version} veya üstü gerekiyor. Masaüstü stiliniz olduğu gibi kalıyor.",
   "themeSwitch.movedTitle": "Masaüstü stiliniz artık {name}",
   "themeSwitch.movedBody": "{name} artık {author} tarafından yapılmış bir topluluk stili. Onu Ayarlar → Görünüm’den yükleyebilirsiniz.",
   "celeste.media.none": "Hiçbir şey çalmıyor",

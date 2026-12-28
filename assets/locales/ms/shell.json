@@ -931,7 +931,7 @@
   "themeSwitch.failedTitle": "{name} tidak dapat digunakan",
   "themeSwitch.refusedBody": "Kodnya tidak sepadan dengan salinan CollinS yang ditandatangani, jadi ia tidak dimuatkan. Gaya desktop anda kekal seperti sebelumnya.",
   "themeSwitch.failedBody": "Ia tidak bermula. Gaya desktop anda kekal seperti sebelumnya.",
-  "themeSwitch.needsCollinSBody": "Ia memerlukan CollinS {version} atau lebih baharu. Gaya desktop anda kekal seperti sebelumnya.",
+  "themeSwitch.needsLordOSBody": "Ia memerlukan CollinS {version} atau lebih baharu. Gaya desktop anda kekal seperti sebelumnya.",
   "themeSwitch.movedTitle": "Gaya desktop anda kini {name}",
   "themeSwitch.movedBody": "{name} kini gaya komuniti oleh {author}. Anda boleh memasangnya dari Tetapan → Rupa.",
   "celeste.media.none": "Tiada apa dimainkan",

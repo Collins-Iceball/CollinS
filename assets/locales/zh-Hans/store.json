@@ -55,7 +55,7 @@
   "off.refused.vm": "有虚拟机正在运行。请先在“虚拟机”中将其关闭：停用绝不会停止正在运行的虚拟机。",
   "remote.intro": "来自 CollinS 以外制作者的远程访问应用，例如无论设备身在何处都能将其连接起来的专用网络。它们不是 CollinS 使用端口 5673 的远程桌面。有些会安装随电脑启动的系统服务，不受防火墙按应用规则的约束。CollinS 会检查每个应用是否来自其制作者，但无法审查或修复它们的行为。",
   "remove.package": "软件包：{name}",
-  "remove.wouldRemoveCollinS": "移除此软件包也会移除 CollinS 本身，因此商店不会执行此操作。",
+  "remove.wouldRemoveLordOS": "移除此软件包也会移除 CollinS 本身，因此商店不会执行此操作。",
   "suites.intro": "我们认为值得拥有的、来自其他项目的开源应用和套件。每个都来自其制作者：来自制作者的签名软件源（使用 CollinS 固定的密钥），或来自制作者自己的软件包（CollinS 以固定的校验和保存）。套件的启动器之后可能会从其制作者处下载其应用。CollinS 不审查或修复它们的行为；它们获得与其他 Linux 应用相同的防火墙和权限。",
   "debian.installedVersion": "已安装版本：{version}",
   "debian.lastUpdate": "软件包列表检查于 {date}",

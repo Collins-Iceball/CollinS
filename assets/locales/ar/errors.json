@@ -442,7 +442,7 @@
   "lpk.noName": "ليس للتطبيق اسم",
   "lpk.notInstalled": "التطبيق غير مثبّت",
   "lpk.notPackage": "ليست حزمة CollinS (ملف manifest.json أو app.js مفقود)",
-  "lpk.notCollinS": "لا يمكن بعد تثبيت تطبيقات من مؤلفين آخرين. هذا مخطط له في CollinS 1.0.",
+  "lpk.notLordOS": "لا يمكن بعد تثبيت تطبيقات من مؤلفين آخرين. هذا مخطط له في CollinS 1.0.",
   "lpk.readFailed": "لا يمكن قراءة الملف",
   "lpk.replaceFailed": "تعذّر استبدال الإصدار المثبّت",
   "lpk.reservedId": "معرّف التطبيق محجوز لـ CollinS",

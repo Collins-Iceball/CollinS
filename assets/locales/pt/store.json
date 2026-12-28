@@ -55,7 +55,7 @@
   "off.refused.vm": "Há uma máquina virtual em execução. Desligue-a primeiro em Máquinas: desativar nunca para uma máquina em execução.",
   "remote.intro": "Apps de acesso remoto de criadores fora do CollinS, como uma rede privada que une seus dispositivos onde quer que estejam. Não são a Área de trabalho remota do CollinS na porta 5673. Alguns instalam um serviço do sistema que inicia com o computador e não segue as regras por app do firewall. O CollinS verifica se cada um vem do seu criador, mas não pode revisar nem corrigir o que fazem.",
   "remove.package": "Pacote: {name}",
-  "remove.wouldRemoveCollinS": "Remover este pacote também removeria o próprio CollinS, então a Loja não faz isso.",
+  "remove.wouldRemoveLordOS": "Remover este pacote também removeria o próprio CollinS, então a Loja não faz isso.",
   "suites.intro": "Apps e suítes de código aberto de outros projetos que achamos que valem a pena. Cada um vem do seu autor: do repositório assinado do autor, com a chave que o CollinS fixa, ou do pacote do próprio autor, que o CollinS guarda com um checksum fixo. O lançador de uma suíte pode depois baixar os apps dela do autor. O CollinS não revisa nem corrige o que eles fazem; eles recebem o mesmo firewall e as mesmas permissões que qualquer outro app Linux.",
   "debian.installedVersion": "Versão instalada: {version}",
   "debian.lastUpdate": "Lista de pacotes verificada em {date}",

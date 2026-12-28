@@ -177,7 +177,7 @@ function acquire(file, rate, key, display, onLost) {
     motionBusy.set(true);
     const opts = ambientOptions(settings.get(), battery.get());
     // ambient: lord-server pauses it where no display shows it, stops it after a while unseen and keeps its loop on the GPU
-    try { id = media.play('wallpaper', file, { loop: true, audio: 0, hwOnly: 1, rate, appName: 'LordOS', ambient: 1, ...opts }); } catch (e) { motionBusy.set(false); return null; }
+    try { id = media.play('wallpaper', file, { loop: true, audio: 0, hwOnly: 1, rate, appName: 'CollinS', ambient: 1, ...opts }); } catch (e) { motionBusy.set(false); return null; }
     if (!id) { motionBusy.set(false); return null; }
     p = { id, tag, views: new Map(), paused: false, playing: createStore(false), ...opts };
     media.on(id, (type, d) => {

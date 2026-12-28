@@ -431,7 +431,7 @@
   "style.versionLabel": "バージョン",
   "style.requires": "必要なバージョン",
   "style.requiresValue": "CollinS {version} 以降",
-  "style.needsCollinS": "CollinS {version} 以降が必要です",
+  "style.needsLordOS": "CollinS {version} 以降が必要です",
   "style.needsCollinSShort": "CollinS {version} が必要",
   "style.notStated": "記載なし",
   "style.options": "オプション",

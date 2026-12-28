@@ -104,7 +104,7 @@ export function themeIssueUrl({ theme, fallback, version = '' } = {}) {
     + (version ? q('version', String(version).slice(0, 40)) : '')
     + q('steps', `1. Settings → Appearance → Desktop style\n2. Choose "${id}" (${tag}${theme && theme.version ? `, version ${String(theme.version).slice(0, 30)}` : ''})`)
     + q('expected', `The desktop style "${id}" starts.`)
-    + q('actual', `It couldn't start and LordOS went back to "${back}".`);
+    + q('actual', `It couldn't start and CollinS went back to "${back}".`);
   const why = String((theme && theme.failedWhy) || '').replace(/\/home\/[^/\s:"]+/g, '/home/<user>');
   let log = `theme: ${id}\nback on: ${back}\nerror:\n${why || '(none recorded)'}`;
   let url = head + q('logs', log);

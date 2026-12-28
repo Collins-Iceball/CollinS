@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "Hindi mailapat ang {name}",
   "themeSwitch.refusedBody": "Hindi tugma ang code nito sa nilagdaang kopya ng CollinS, kaya hindi ito na-load. Mananatili ang istilo ng desktop mo gaya ng dati.",
   "themeSwitch.failedBody": "Hindi ito nagsimula. Mananatili ang istilo ng desktop mo gaya ng dati.",
-  "themeSwitch.needsCollinSBody": "Kailangan nito ang CollinS {version} o mas bago. Mananatili ang istilo ng desktop mo gaya ng dati.",
+  "themeSwitch.needsLordOSBody": "Kailangan nito ang CollinS {version} o mas bago. Mananatili ang istilo ng desktop mo gaya ng dati.",
   "themeSwitch.movedTitle": "Ang istilo ng iyong desktop ay {name} na ngayon",
   "themeSwitch.movedBody": "Ang {name} ay isa na ngayong istilo ng komunidad na gawa ni {author}. Maaari mo itong i-install mula sa Mga Setting → Hitsura.",
   "celeste.media.none": "Walang tumutugtog",

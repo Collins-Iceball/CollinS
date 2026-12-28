@@ -443,7 +443,7 @@
   "style.versionLabel": "Версия",
   "style.requires": "Требуется",
   "style.requiresValue": "CollinS {version} или новее",
-  "style.needsCollinS": "Нужна CollinS {version} или новее",
+  "style.needsLordOS": "Нужна CollinS {version} или новее",
   "style.needsCollinSShort": "Нужна CollinS {version}",
   "style.notStated": "Не указано",
   "style.options": "Параметры",

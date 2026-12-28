@@ -437,7 +437,7 @@
   "style.versionLabel": "সংস্করণ",
   "style.requires": "প্রয়োজন",
   "style.requiresValue": "CollinS {version} বা পরবর্তী",
-  "style.needsCollinS": "CollinS {version} বা পরবর্তী সংস্করণ প্রয়োজন",
+  "style.needsLordOS": "CollinS {version} বা পরবর্তী সংস্করণ প্রয়োজন",
   "style.needsCollinSShort": "CollinS {version} প্রয়োজন",
   "style.notStated": "উল্লেখ নেই",
   "style.options": "বিকল্প",

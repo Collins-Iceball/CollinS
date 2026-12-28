@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "Tyyliä {name} ei voitu ottaa käyttöön",
   "themeSwitch.refusedBody": "Sen koodi ei vastaa CollinSin allekirjoitettua kopiota, joten sitä ei ladattu. Työpöytäsi tyyli pysyy ennallaan.",
   "themeSwitch.failedBody": "Se ei käynnistynyt. Työpöytäsi tyyli pysyy ennallaan.",
-  "themeSwitch.needsCollinSBody": "Se vaatii CollinS {version} -version tai uudemman. Työpöytäsi tyyli pysyy ennallaan.",
+  "themeSwitch.needsLordOSBody": "Se vaatii CollinS {version} -version tai uudemman. Työpöytäsi tyyli pysyy ennallaan.",
   "themeSwitch.movedTitle": "Työpöytäsi tyyli on nyt {name}",
   "themeSwitch.movedBody": "{name} on nyt yhteisön tyyli, tekijä {author}. Voit asentaa sen kohdasta Asetukset → Ulkoasu.",
   "celeste.media.none": "Mikään ei soi",

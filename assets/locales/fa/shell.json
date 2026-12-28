@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} اعمال نشد",
   "themeSwitch.refusedBody": "کد آن با نسخهٔ امضاشدهٔ CollinS مطابقت ندارد، پس بارگذاری نشد. سبک میز کار شما همان‌طور که بود می‌ماند.",
   "themeSwitch.failedBody": "اجرا نشد. سبک میز کار شما همان‌طور که بود می‌ماند.",
-  "themeSwitch.needsCollinSBody": "به CollinS {version} یا جدیدتر نیاز دارد. سبک میز کار شما همان‌طور که بود می‌ماند.",
+  "themeSwitch.needsLordOSBody": "به CollinS {version} یا جدیدتر نیاز دارد. سبک میز کار شما همان‌طور که بود می‌ماند.",
   "themeSwitch.movedTitle": "سبک میزکار شما اکنون {name} است",
   "themeSwitch.movedBody": "{name} اکنون سبکی از جامعه است، ساختهٔ {author}. می‌توانید آن را از تنظیمات ← ظاهر نصب کنید.",
   "celeste.media.none": "چیزی در حال پخش نیست",

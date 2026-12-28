@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "Impossible d’appliquer {name}",
   "themeSwitch.refusedBody": "Son code ne correspond pas à la copie signée de CollinS, il n’a donc pas été chargé. Le style de votre bureau reste tel qu’il était.",
   "themeSwitch.failedBody": "Il n’a pas démarré. Le style de votre bureau reste tel qu’il était.",
-  "themeSwitch.needsCollinSBody": "Il nécessite CollinS {version} ou ultérieur. Le style de votre bureau reste tel qu’il était.",
+  "themeSwitch.needsLordOSBody": "Il nécessite CollinS {version} ou ultérieur. Le style de votre bureau reste tel qu’il était.",
   "themeSwitch.movedTitle": "Votre style de bureau est maintenant {name}",
   "themeSwitch.movedBody": "{name} est désormais un style de la communauté, par {author}. Vous pouvez l’installer depuis Réglages → Apparence.",
   "celeste.media.none": "Aucune lecture",

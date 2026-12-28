@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} kunde inte tillämpas",
   "themeSwitch.refusedBody": "Dess kod stämmer inte med den signerade kopian av CollinS, så den lästes inte in. Din skrivbordsstil förblir som den var.",
   "themeSwitch.failedBody": "Den startade inte. Din skrivbordsstil förblir som den var.",
-  "themeSwitch.needsCollinSBody": "Den kräver CollinS {version} eller senare. Din skrivbordsstil förblir som den var.",
+  "themeSwitch.needsLordOSBody": "Den kräver CollinS {version} eller senare. Din skrivbordsstil förblir som den var.",
   "themeSwitch.movedTitle": "Din skrivbordsstil är nu {name}",
   "themeSwitch.movedBody": "{name} är nu en gemenskapsstil av {author}. Du kan installera den från Inställningar → Utseende.",
   "celeste.media.none": "Inget spelas",

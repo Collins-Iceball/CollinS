@@ -55,7 +55,7 @@
   "off.refused.vm": "有虛擬機器正在執行。請先在「虛擬機器」中將它關機：停用絕不會停止正在執行的機器。",
   "remote.intro": "來自 CollinS 以外製造商的遠端存取 App，例如能將你的裝置不論身在何處都連在一起的私人網路。它們不是 CollinS 在連接埠 5673 上的遠端桌面。有些會安裝隨電腦啟動的系統服務，且不受防火牆的個別 App 規則約束。CollinS 會檢查每一個都來自其製造商，但無法審查或修正它們的行為。",
   "remove.package": "套件：{name}",
-  "remove.wouldRemoveCollinS": "移除這個套件也會移除 CollinS 本身，所以商店不會這麼做。",
+  "remove.wouldRemoveLordOS": "移除這個套件也會移除 CollinS 本身，所以商店不會這麼做。",
   "suites.intro": "來自其他專案、我們認為值得擁有的開放原始碼 App 和套件組。每一個都來自其製造商：來自製造商已簽署的套件庫並使用 CollinS 固定的金鑰，或來自製造商自己的套件並由 CollinS 以固定的總和檢查碼保存。套件組的啟動程式之後可能會從其製造商下載它的 App。CollinS 不會審查或修正它們的行為；它們與其他 Linux App 一樣受相同的防火牆和權限約束。",
   "debian.installedVersion": "已安裝的版本：{version}",
   "debian.lastUpdate": "套件列表檢查於 {date}",

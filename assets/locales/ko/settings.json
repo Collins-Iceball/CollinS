@@ -431,7 +431,7 @@
   "style.versionLabel": "버전",
   "style.requires": "요구 사항",
   "style.requiresValue": "CollinS {version} 이상",
-  "style.needsCollinS": "CollinS {version} 이상이 필요합니다",
+  "style.needsLordOS": "CollinS {version} 이상이 필요합니다",
   "style.needsCollinSShort": "CollinS {version} 필요",
   "style.notStated": "명시되지 않음",
   "style.options": "옵션",

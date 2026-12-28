@@ -442,7 +442,7 @@
   "lpk.noName": "Uygulamanın adı yok",
   "lpk.notInstalled": "Uygulama yüklü değil",
   "lpk.notPackage": "Bir CollinS paketi değil (manifest.json ya da app.js eksik)",
-  "lpk.notCollinS": "Diğer yazarların uygulamaları henüz yüklenemez. Bu, CollinS 1.0 için planlanıyor.",
+  "lpk.notLordOS": "Diğer yazarların uygulamaları henüz yüklenemez. Bu, CollinS 1.0 için planlanıyor.",
   "lpk.readFailed": "Dosya okunamıyor",
   "lpk.replaceFailed": "Yüklü sürüm değiştirilemedi",
   "lpk.reservedId": "Uygulama kimliği CollinS tarafından ayrılmış",

@@ -437,7 +437,7 @@
   "style.versionLabel": "Sürüm",
   "style.requires": "Gereksinim",
   "style.requiresValue": "CollinS {version} veya üstü",
-  "style.needsCollinS": "CollinS {version} veya üstü gerekir",
+  "style.needsLordOS": "CollinS {version} veya üstü gerekir",
   "style.needsCollinSShort": "CollinS {version} gerekir",
   "style.notStated": "Belirtilmemiş",
   "style.options": "Seçenekler",

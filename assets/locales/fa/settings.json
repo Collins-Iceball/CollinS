@@ -437,7 +437,7 @@
   "style.versionLabel": "نسخه",
   "style.requires": "نیازمند",
   "style.requiresValue": "CollinS {version} یا جدیدتر",
-  "style.needsCollinS": "به CollinS {version} یا جدیدتر نیاز دارد",
+  "style.needsLordOS": "به CollinS {version} یا جدیدتر نیاز دارد",
   "style.needsCollinSShort": "به CollinS {version} نیاز دارد",
   "style.notStated": "ذکر نشده",
   "style.options": "گزینه‌ها",

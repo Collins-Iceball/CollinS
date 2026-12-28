@@ -945,7 +945,7 @@
   "themeSwitch.failedTitle": "Nepavyko pritaikyti {name}",
   "themeSwitch.refusedBody": "Jo kodas nesutampa su pasirašyta CollinS kopija, todėl jis nebuvo įkeltas. Darbalaukio stilius lieka toks, koks buvo.",
   "themeSwitch.failedBody": "Jis nepasileido. Darbalaukio stilius lieka toks, koks buvo.",
-  "themeSwitch.needsCollinSBody": "Jam reikia CollinS {version} ar naujesnės. Darbalaukio stilius lieka toks, koks buvo.",
+  "themeSwitch.needsLordOSBody": "Jam reikia CollinS {version} ar naujesnės. Darbalaukio stilius lieka toks, koks buvo.",
   "themeSwitch.movedTitle": "Jūsų darbalaukio stilius dabar {name}",
   "themeSwitch.movedBody": "{name} dabar yra bendruomenės stilius, sukurtas {author}. Jį galite įdiegti skiltyje Nustatymai → Išvaizda.",
   "celeste.media.none": "Niekas negroja",

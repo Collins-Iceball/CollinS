@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} konnte nicht angewendet werden",
   "themeSwitch.refusedBody": "Sein Code stimmt nicht mit der signierten Kopie von CollinS überein, daher wurde er nicht geladen. Ihr Desktop-Stil bleibt, wie er war.",
   "themeSwitch.failedBody": "Er ist nicht gestartet. Ihr Desktop-Stil bleibt, wie er war.",
-  "themeSwitch.needsCollinSBody": "Er benötigt CollinS {version} oder neuer. Ihr Desktop-Stil bleibt, wie er war.",
+  "themeSwitch.needsLordOSBody": "Er benötigt CollinS {version} oder neuer. Ihr Desktop-Stil bleibt, wie er war.",
   "themeSwitch.movedTitle": "Dein Desktop-Stil ist jetzt {name}",
   "themeSwitch.movedBody": "{name} ist jetzt ein Community-Stil von {author}. Du kannst ihn unter Einstellungen → Erscheinungsbild installieren.",
   "celeste.media.none": "Keine Wiedergabe",

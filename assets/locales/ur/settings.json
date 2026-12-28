@@ -437,7 +437,7 @@
   "style.versionLabel": "ورژن",
   "style.requires": "درکار",
   "style.requiresValue": "CollinS {version} یا بعد کا",
-  "style.needsCollinS": "CollinS {version} یا اس کے بعد کا ورژن درکار ہے",
+  "style.needsLordOS": "CollinS {version} یا اس کے بعد کا ورژن درکار ہے",
   "style.needsCollinSShort": "CollinS {version} درکار ہے",
   "style.notStated": "بیان نہیں کیا گیا",
   "style.options": "اختیارات",

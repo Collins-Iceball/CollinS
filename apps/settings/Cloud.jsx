@@ -976,7 +976,7 @@ function KnownIssue({ a }) {
     try { info = systemInfo() || {}; } catch (e) { /* none */ }
     const mountName = String(a.mount || '').split('/').pop();
     clipboard.set(M.rcloneLogExcerpt(text.slice(-262144), { kind: a.kind, home: lord.fs.home(), own: [a.name, mountName],
-      header: [`LordOS ${lordosVersion(info).version || ''} ${info.arch || ''}`.trim(), `rclone ${(cloud.state().service || {}).version || ''}`.trim(), `backend: ${a.kind}`] }));
+      header: [`CollinS desktop ${lordosVersion(info).version || ''} ${info.arch || ''}`.trim(), `rclone ${(cloud.state().service || {}).version || ''}`.trim(), `backend: ${a.kind}`] }));
     toast.set(tr('cloud.known.copied'));
   };
   return (

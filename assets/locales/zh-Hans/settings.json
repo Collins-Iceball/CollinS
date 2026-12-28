@@ -431,7 +431,7 @@
   "style.versionLabel": "版本",
   "style.requires": "要求",
   "style.requiresValue": "CollinS {version} 或更高版本",
-  "style.needsCollinS": "需要 CollinS {version} 或更高版本",
+  "style.needsLordOS": "需要 CollinS {version} 或更高版本",
   "style.needsCollinSShort": "需要 CollinS {version}",
   "style.notStated": "未注明",
   "style.options": "选项",

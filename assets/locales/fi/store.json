@@ -55,7 +55,7 @@
   "off.refused.vm": "Virtuaalikone on käynnissä. Sammuta se ensin Koneissa: käytöstä poistaminen ei koskaan pysäytä käynnissä olevaa konetta.",
   "remote.intro": "Etäkäyttösovelluksia CollinS:n ulkopuolisilta valmistajilta, kuten yksityinen verkko, joka yhdistää laitteesi missä ne ovatkin. Ne eivät ole CollinS:n etätyöpöytä portissa 5673. Jotkin asentavat järjestelmäpalvelun, joka käynnistyy tietokoneen mukana eikä ole palomuurin sovelluskohtaisten sääntöjen alainen. CollinS tarkistaa, että jokainen tulee valmistajaltaan, mutta ei voi tarkastaa tai korjata sitä, mitä ne tekevät.",
   "remove.package": "Paketti: {name}",
-  "remove.wouldRemoveCollinS": "Tämän paketin poistaminen poistaisi myös CollinS:n itsensä, joten Kauppa ei tee sitä.",
+  "remove.wouldRemoveLordOS": "Tämän paketin poistaminen poistaisi myös CollinS:n itsensä, joten Kauppa ei tee sitä.",
   "suites.intro": "Muiden projektien avoimen lähdekoodin sovelluksia ja ohjelmistokokonaisuuksia, joita pidämme hyödyllisinä. Jokainen tulee valmistajaltaan: valmistajan allekirjoitetusta ohjelmistolähteestä CollinS:n kiinnittämällä avaimella tai valmistajan omana pakettina, jonka CollinS säilyttää kiinnitetyllä tarkistussummalla. Kokonaisuuden käynnistin voi sitten ladata sovelluksensa valmistajalta. CollinS ei tarkasta tai korjaa sitä, mitä ne tekevät; ne saavat saman palomuurin ja käyttöoikeudet kuin mikä tahansa muu Linux-sovellus.",
   "debian.installedVersion": "Asennettu versio: {version}",
   "debian.lastUpdate": "Pakettiluettelo tarkistettu {date}",

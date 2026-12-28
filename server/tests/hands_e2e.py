@@ -2578,7 +2578,7 @@ def alma_client():
         reqs, cards = alma_order(a, 'what is open', lambda m, n: J({'tool': 'done', 'answer': 'Notes is open.'}), card=lambda n: 'wait')
         check(len(reqs) == 1 and cards == 0, f'a look: the loop looks by itself, one question to the model, no card ({len(reqs)}, {cards})')
         m1 = reqs[0]['messages'] if reqs else []
-        check(len(m1) == 6 and m1[0]['role'] == 'system' and m1[0]['content'].startswith('You are Alma, the assistant of this LordOS computer.') and m1[1] == {'role': 'user', 'content': 'what is open'},
+        check(len(m1) == 6 and m1[0]['role'] == 'system' and m1[0]['content'].startswith('You are Alma, the assistant of this CollinS computer.') and m1[1] == {'role': 'user', 'content': 'what is open'},
               f"the model job: lord-server's fixed system text and the order the person typed ({m1[1:2] if m1 else m1})")
         sysm = m1[0]['content'] if m1 else ''
         check('Write "why" and "answer" in English.' in sysm and '\nnotes = Notes' in sysm and '\ncalculator = Calculator' in sysm, "with the desktop's language and the launcher's apps")

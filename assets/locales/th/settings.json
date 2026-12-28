@@ -431,7 +431,7 @@
   "style.versionLabel": "เวอร์ชัน",
   "style.requires": "ต้องการ",
   "style.requiresValue": "CollinS {version} ขึ้นไป",
-  "style.needsCollinS": "ต้องใช้ CollinS {version} ขึ้นไป",
+  "style.needsLordOS": "ต้องใช้ CollinS {version} ขึ้นไป",
   "style.needsCollinSShort": "ต้องใช้ CollinS {version}",
   "style.notStated": "ไม่ระบุ",
   "style.options": "ตัวเลือก",

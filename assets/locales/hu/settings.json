@@ -437,7 +437,7 @@
   "style.versionLabel": "Verzió",
   "style.requires": "Követelmény",
   "style.requiresValue": "CollinS {version} vagy újabb",
-  "style.needsCollinS": "CollinS {version} vagy újabb szükséges",
+  "style.needsLordOS": "CollinS {version} vagy újabb szükséges",
   "style.needsCollinSShort": "CollinS {version} szükséges",
   "style.notStated": "Nincs megadva",
   "style.options": "Beállítások",

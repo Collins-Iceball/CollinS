@@ -349,7 +349,7 @@ export const FIELD_NOTES = {
   role: 'the control\'s role', name: 'its accessible name, cut', ref: 'the ref the agent used', box: 'the control\'s box [x, y, w, h] in desktop points',
   x: 'the point given, desktop points', flags: 'terminal | final | person-only | admin | lent',
   approval: 'the person was asked: yes | no | timeout | stopped (qa: the private QA desktop approved it)',
-  result: 'ok, or why not', refusal: 'the refusal\'s word', refusal_kind: 'its kind for a program', refusal_text: 'what the agent was told (this LordOS version\'s sentence)',
+  result: 'ok, or why not', refusal: 'the refusal\'s word', refusal_kind: 'its kind for a program', refusal_text: 'what the agent was told (this CollinS version\'s sentence)',
   ms: 'how long the call took', ev: 'the desktop events it produced, first and last sequence number',
   why: 'the reason the AGENT stated for the call; not verified, used for nothing else',
   input: 'what was given: kind and length in bytes; text only if the person had "Record what agents type" on',

@@ -11,7 +11,7 @@ export function crashReport({ app = '', name = '', version = '', theme = '', err
   const msg = tidy(error?.message || (error == null ? '' : String(error))) || 'unknown error';
   const out = [
     `App: ${name ? `${name} (${app})` : app}`,
-    `LordOS: ${version || 'unknown'}`,
+    `CollinS desktop: ${version || 'unknown'}`,
   ];
   if (theme) out.push(`Theme: ${theme}`);
   out.push(`Error: ${msg}`);

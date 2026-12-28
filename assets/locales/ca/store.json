@@ -55,7 +55,7 @@
   "off.refused.vm": "S’està executant una màquina virtual. Apaga-la primer a Màquines: desactivar no atura mai una màquina en execució.",
   "remote.intro": "Aplicacions d’accés remot de fabricants externs a CollinS, com ara una xarxa privada que uneix els teus dispositius siguin on siguin. No són l’Escriptori remot de CollinS al port 5673. Algunes instal·len un servei del sistema que s’inicia amb l’ordinador i no està subjecte a les regles per aplicació del tallafoc. CollinS comprova que cadascuna provingui del seu fabricant, però no pot revisar ni corregir què fan.",
   "remove.package": "Paquet: {name}",
-  "remove.wouldRemoveCollinS": "Suprimir aquest paquet també suprimiria el mateix CollinS, així que la Botiga no ho farà.",
+  "remove.wouldRemoveLordOS": "Suprimir aquest paquet també suprimiria el mateix CollinS, així que la Botiga no ho farà.",
   "suites.intro": "Aplicacions i suites de codi obert d’altres projectes que creiem que val la pena tenir. Cadascuna prové del seu fabricant: del repositori signat del fabricant, amb la clau que fixa CollinS, o del paquet propi del fabricant, que CollinS guarda amb una suma de verificació fixada. El llançador d’una suite pot baixar després les seves aplicacions del fabricant. CollinS no revisa ni corregeix què fan; tenen el mateix tallafoc i els mateixos permisos que qualsevol altra aplicació de Linux.",
   "debian.installedVersion": "Versió instal·lada: {version}",
   "debian.lastUpdate": "Llista de paquets comprovada el {date}",

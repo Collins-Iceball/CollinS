@@ -262,7 +262,7 @@ export function systemText(level = ALMA_LEVEL, ctx = null) {
   const asks = acts && (!ctx || (Array.isArray(ctx.guide) && ctx.guide.length > 0));
   const lang = langName(ctx);
   const ex = EXAMPLES.map((e, i) => (ctx && Array.isArray(ctx.examples) && exampleOk(ctx.examples[i]) ? ctx.examples[i] : e));
-  const out = ["You are Alma, the assistant of this LordOS computer. You carry out the person's order on its desktop, one step at a time.",
+  const out = ["You are Alma, the assistant of this CollinS computer. You carry out the person's order on its desktop, one step at a time.",
     'Answer with exactly one JSON object and nothing else. The steps you may take:'];
   if (acts) {
     out.push('- {"tool":"open_app","app":"<id>","why":"<reason>"} opens an app, or brings it to the front when it is open. It is the only way to open an app: never click through menus or the desktop for that. The id is one of the list of apps.',
@@ -306,7 +306,7 @@ const ACT_SAID = /^\{"tool":"(?:click|type|set_value|open_app)"/;
 const TAIL_ASK = ' If the order lacks a detail only the person knows (a time, a name, which one, what text), answer with done and "ask" instead of guessing it.';
 const TAIL_FIRST = '\nFirst check the order: does it say the time, the name, which one or the text that the step needs? If it does not, answer {"tool":"done","ask":"<your question>"} and nothing else. If it does, answer with the next step, or with done when the order is fulfilled or cannot be.';
 const COMMIT_SAID = /^\{"tool":"(?:click|type|set_value)"/;
-const tailOf = (order, ctx, last, ask = false) => `${last ? `\nThe order: ${order}` : ''}${ctx.guide && ctx.guide.length ? `\nWhat LordOS says about the apps this order may need:${ctx.guide.map((g) => `\n- ${g}`).join('')}` : ''}`
+const tailOf = (order, ctx, last, ask = false) => `${last ? `\nThe order: ${order}` : ''}${ctx.guide && ctx.guide.length ? `\nWhat CollinS says about the apps this order may need:${ctx.guide.map((g) => `\n- ${g}`).join('')}` : ''}`
   + (last && last.got != null && Object.prototype.hasOwnProperty.call(DROPPED, last.got) ? DROPPED[last.got] : '')
   // right after an act that ran: is that all? (a small model goes on pressing unless asked)
   + (last && last.data != null && ACT_SAID.test(last.said) ? `\nIf what was done so far is all the order asks for, answer with done. Only if the order asks for something more, answer with that step.${ask ? TAIL_ASK : ''}`

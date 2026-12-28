@@ -443,7 +443,7 @@
   "style.versionLabel": "Versiune",
   "style.requires": "Necesită",
   "style.requiresValue": "CollinS {version} sau mai nou",
-  "style.needsCollinS": "Necesită CollinS {version} sau mai nou",
+  "style.needsLordOS": "Necesită CollinS {version} sau mai nou",
   "style.needsCollinSShort": "Necesită CollinS {version}",
   "style.notStated": "Nespecificat",
   "style.options": "Opțiuni",

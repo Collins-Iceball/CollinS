@@ -437,7 +437,7 @@
   "style.versionLabel": "Έκδοση",
   "style.requires": "Απαιτεί",
   "style.requiresValue": "CollinS {version} ή νεότερο",
-  "style.needsCollinS": "Χρειάζεται CollinS {version} ή νεότερο",
+  "style.needsLordOS": "Χρειάζεται CollinS {version} ή νεότερο",
   "style.needsCollinSShort": "Χρειάζεται CollinS {version}",
   "style.notStated": "Δεν αναφέρεται",
   "style.options": "Επιλογές",

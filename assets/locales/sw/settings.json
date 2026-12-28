@@ -437,7 +437,7 @@
   "style.versionLabel": "Toleo",
   "style.requires": "Inahitaji",
   "style.requiresValue": "CollinS {version} au jipya zaidi",
-  "style.needsCollinS": "Inahitaji CollinS {version} au jipya zaidi",
+  "style.needsLordOS": "Inahitaji CollinS {version} au jipya zaidi",
   "style.needsCollinSShort": "Inahitaji CollinS {version}",
   "style.notStated": "Haijatajwa",
   "style.options": "Chaguo",

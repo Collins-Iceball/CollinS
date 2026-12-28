@@ -966,7 +966,7 @@
   "themeSwitch.failedTitle": "تعذّر تطبيق {name}",
   "themeSwitch.refusedBody": "لا تطابق شيفرته النسخة الموقّعة من CollinS، لذا لم يُحمَّل. يبقى نمط سطح المكتب كما كان.",
   "themeSwitch.failedBody": "لم يبدأ. يبقى نمط سطح المكتب كما كان.",
-  "themeSwitch.needsCollinSBody": "يحتاج إلى CollinS {version} أو أحدث. يبقى نمط سطح المكتب كما كان.",
+  "themeSwitch.needsLordOSBody": "يحتاج إلى CollinS {version} أو أحدث. يبقى نمط سطح المكتب كما كان.",
   "themeSwitch.movedTitle": "نمط سطح المكتب لديك الآن {name}",
   "themeSwitch.movedBody": "أصبح {name} نمطًا من المجتمع من إعداد {author}. يمكنك تثبيته من الإعدادات ← المظهر.",
   "celeste.media.none": "لا شيء قيد التشغيل",

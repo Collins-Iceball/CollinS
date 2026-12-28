@@ -210,7 +210,7 @@ export function summaryRows(rep) {
 
 export function issueTitle(rep) {
   const name = machineLabel(rep) || 'unknown machine';
-  return oneLine(`Hardware report: ${name} (LordOS ${rep && rep.lordos ? rep.lordos : '?'}${rep && rep.live ? ', live' : ''})`, TITLE_MAX);
+  return oneLine(`Hardware report: ${name} (CollinS desktop ${rep && rep.lordos ? rep.lordos : '?'}${rep && rep.live ? ', live' : ''})`, TITLE_MAX);
 }
 
 export function summaryText(rep) {

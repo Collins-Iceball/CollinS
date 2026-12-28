@@ -55,7 +55,7 @@
   "off.refused.vm": "En virtuell maskin körs. Stäng av den i Maskiner först: avaktivering stoppar aldrig en maskin som körs.",
   "remote.intro": "Appar för fjärråtkomst från tillverkare utanför CollinS, till exempel ett privat nätverk som förenar dina enheter var de än är. De är inte CollinS Fjärrskrivbord på port 5673. Vissa installerar en systemtjänst som startar med datorn och inte omfattas av brandväggens regler per app. CollinS kontrollerar att var och en kommer från sin tillverkare, men kan inte granska eller rätta det de gör.",
   "remove.package": "Paket: {name}",
-  "remove.wouldRemoveCollinS": "Att ta bort det här paketet skulle också ta bort CollinS självt, så Butik gör det inte.",
+  "remove.wouldRemoveLordOS": "Att ta bort det här paketet skulle också ta bort CollinS självt, så Butik gör det inte.",
   "suites.intro": "Appar och sviter med öppen källkod från andra projekt som vi tycker är värda att ha. Var och en kommer från sin tillverkare: från tillverkarens signerade förråd, med nyckeln som CollinS fäster, eller från tillverkarens eget paket, som CollinS behåller med en fäst kontrollsumma. En svits startprogram kan sedan hämta sina appar från sin tillverkare. CollinS granskar eller rättar inte det de gör; de får samma brandvägg och behörigheter som alla andra Linux-appar.",
   "debian.installedVersion": "Installerad version: {version}",
   "debian.lastUpdate": "Paketlistan kontrollerades {date}",

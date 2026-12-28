@@ -442,7 +442,7 @@
   "lpk.noName": "Apl tiada nama",
   "lpk.notInstalled": "Apl tidak dipasang",
   "lpk.notPackage": "Bukan pakej CollinS (manifest.json atau app.js tiada)",
-  "lpk.notCollinS": "Apl daripada pengarang lain belum boleh dipasang. Ini dirancang untuk CollinS 1.0.",
+  "lpk.notLordOS": "Apl daripada pengarang lain belum boleh dipasang. Ini dirancang untuk CollinS 1.0.",
   "lpk.readFailed": "Tidak dapat membaca fail",
   "lpk.replaceFailed": "Tidak dapat menggantikan versi yang dipasang",
   "lpk.reservedId": "ID apl dikhaskan oleh CollinS",

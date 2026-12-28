@@ -254,9 +254,9 @@ export const windowsWillCheck = (ops, results) => ops.some((o, i) => o.fs === 'n
 export function report(entries, meta, fmt = (n) => `${n} B`) {
   const iso = (ms) => new Date(ms).toISOString().replace('T', ' ').replace(/\.\d+Z$/, ' UTC');
   const lines = [
-    'LordOS Disks: resize report',
+    'CollinS Disks: resize report',
     `Date: ${iso(meta.when || Date.now())}`,
-    meta.version ? `LordOS: ${meta.version}` : null,
+    meta.version ? `CollinS desktop: ${meta.version}` : null,
     `Mode: ${meta.dry ? 'dry run (nothing written)' : 'apply'}`,
     `Result: ${meta.status || 'unknown'}`,
     '',

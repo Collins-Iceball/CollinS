@@ -945,7 +945,7 @@
   "themeSwitch.failedTitle": "Nie udało się zastosować {name}",
   "themeSwitch.refusedBody": "Jego kod nie zgadza się z podpisaną kopią CollinS, więc nie został wczytany. Styl pulpitu pozostaje bez zmian.",
   "themeSwitch.failedBody": "Nie uruchomił się. Styl pulpitu pozostaje bez zmian.",
-  "themeSwitch.needsCollinSBody": "Wymaga CollinS {version} lub nowszego. Styl pulpitu pozostaje bez zmian.",
+  "themeSwitch.needsLordOSBody": "Wymaga CollinS {version} lub nowszego. Styl pulpitu pozostaje bez zmian.",
   "themeSwitch.movedTitle": "Twój styl pulpitu to teraz {name}",
   "themeSwitch.movedBody": "{name} jest teraz stylem społeczności, autorstwa {author}. Możesz go zainstalować w Ustawienia → Wygląd.",
   "celeste.media.none": "Nic nie jest odtwarzane",

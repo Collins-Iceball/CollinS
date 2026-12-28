@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "No s’ha pogut aplicar {name}",
   "themeSwitch.refusedBody": "El seu codi no coincideix amb la còpia signada de CollinS, així que no s’ha carregat. L’estil de l’escriptori es manté com estava.",
   "themeSwitch.failedBody": "No s’ha iniciat. L’estil de l’escriptori es manté com estava.",
-  "themeSwitch.needsCollinSBody": "Necessita CollinS {version} o posterior. L’estil de l’escriptori es manté com estava.",
+  "themeSwitch.needsLordOSBody": "Necessita CollinS {version} o posterior. L’estil de l’escriptori es manté com estava.",
   "themeSwitch.movedTitle": "El teu estil d’escriptori ara és {name}",
   "themeSwitch.movedBody": "{name} ara és un estil de la comunitat, de {author}. El pots instal·lar des de Configuració → Aspecte.",
   "celeste.media.none": "No s'està reproduint res",

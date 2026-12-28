@@ -55,7 +55,7 @@
   "off.refused.vm": "Działa maszyna wirtualna. Najpierw wyłącz ją w Maszynach: dezaktywacja nigdy nie zatrzymuje działającej maszyny.",
   "remote.intro": "Aplikacje zdalnego dostępu od producentów spoza CollinS, np. sieć prywatna łącząca Twoje urządzenia, gdziekolwiek są. To nie jest Pulpit zdalny CollinS na porcie 5673. Niektóre instalują usługę systemową, która startuje z komputerem i nie podlega regułom zapory dla poszczególnych aplikacji. CollinS sprawdza, czy każda pochodzi od swojego producenta, ale nie może przejrzeć ani poprawić tego, co robią.",
   "remove.package": "Pakiet: {name}",
-  "remove.wouldRemoveCollinS": "Usunięcie tego pakietu usunęłoby także sam CollinS, więc Sklep tego nie zrobi.",
+  "remove.wouldRemoveLordOS": "Usunięcie tego pakietu usunęłoby także sam CollinS, więc Sklep tego nie zrobi.",
   "suites.intro": "Aplikacje i pakiety open source z innych projektów, które naszym zdaniem warto mieć. Każda pochodzi od swojego producenta: z jego podpisanego repozytorium, z kluczem przypiętym przez CollinS, albo z jego własnego pakietu, który CollinS przechowuje z przypiętą sumą kontrolną. Launcher pakietu może potem pobierać jego aplikacje od producenta. CollinS nie przegląda ani nie poprawia tego, co robią; podlegają tej samej zaporze i uprawnieniom co każda inna aplikacja Linuksa.",
   "debian.installedVersion": "Zainstalowana wersja: {version}",
   "debian.lastUpdate": "Lista pakietów sprawdzona {date}",

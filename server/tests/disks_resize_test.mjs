@@ -190,7 +190,7 @@ yes('windows check after an NTFS op that worked', M.windowsWillCheck([op('sda3',
 // ---- report ----
 const rep = M.report([{ at: Date.UTC(2026, 11, 6, 1, 2, 3), op: 0, line: 'cmd /usr/sbin/ntfsresize -s 1 /proc/self/fd/3' }, { at: Date.UTC(2026, 11, 6, 1, 2, 4), op: 0, line: 'exit 0' }],
   { when: Date.UTC(2026, 11, 6, 1, 2, 0), version: '0.8.10', dry: false, status: 'ok', ops: [op('sda3', 200 * GIB, 120 * GIB)] }, (n) => `${n / GIB} G`);
-yes('report: header', rep.startsWith('LordOS Disks: resize report\nDate: 2026-12-06 01:02:00 UTC\nLordOS: 0.8.10\nMode: apply\nResult: ok'));
+yes('report: header', rep.startsWith('CollinS Disks: resize report\nDate: 2026-12-06 01:02:00 UTC\nCollinS desktop: 0.8.10\nMode: apply\nResult: ok'));
 yes('report: the operation with exact bytes', rep.includes(`1. sda3 (ntfs): 200 G -> 120 G [${200 * GIB} -> ${120 * GIB} bytes]`));
 yes('report: every line with its time', rep.includes('[2026-12-06 01:02:03 UTC] #1 cmd /usr/sbin/ntfsresize') && rep.includes('[2026-12-06 01:02:04 UTC] #1 exit 0'));
 yes('report: dry run says nothing was written', M.report([], { dry: true, ops: [] }).includes('dry run (nothing written)'));

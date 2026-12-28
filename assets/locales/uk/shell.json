@@ -945,7 +945,7 @@
   "themeSwitch.failedTitle": "Не вдалося застосувати {name}",
   "themeSwitch.refusedBody": "Його код не збігається з підписаною копією CollinS, тому його не завантажено. Стиль робочого столу залишається таким, як був.",
   "themeSwitch.failedBody": "Він не запустився. Стиль робочого столу залишається таким, як був.",
-  "themeSwitch.needsCollinSBody": "Йому потрібна CollinS {version} або новіша. Стиль робочого столу залишається таким, як був.",
+  "themeSwitch.needsLordOSBody": "Йому потрібна CollinS {version} або новіша. Стиль робочого столу залишається таким, як був.",
   "themeSwitch.movedTitle": "Стиль робочого столу тепер {name}",
   "themeSwitch.movedBody": "{name} тепер стиль від спільноти, автор — {author}. Його можна встановити в Налаштування → Вигляд.",
   "celeste.media.none": "Нічого не грає",

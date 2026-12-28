@@ -442,7 +442,7 @@
   "lpk.noName": "Programu haina jina",
   "lpk.notInstalled": "Programu haijasakinishwa",
   "lpk.notPackage": "Si kifurushi cha CollinS (manifest.json au app.js haipo)",
-  "lpk.notCollinS": "Programu za waandishi wengine bado haziwezi kusakinishwa. Hili limepangwa kwa CollinS 1.0.",
+  "lpk.notLordOS": "Programu za waandishi wengine bado haziwezi kusakinishwa. Hili limepangwa kwa CollinS 1.0.",
   "lpk.readFailed": "Haiwezi kusoma faili",
   "lpk.replaceFailed": "Haikuweza kubadilisha toleo lililosakinishwa",
   "lpk.reservedId": "Kitambulisho cha programu kimehifadhiwa na CollinS",

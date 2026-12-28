@@ -945,7 +945,7 @@
   "themeSwitch.failedTitle": "{name} nu a putut fi aplicat",
   "themeSwitch.refusedBody": "Codul său nu se potrivește cu copia semnată a CollinS, așa că nu a fost încărcat. Stilul desktopului rămâne cum era.",
   "themeSwitch.failedBody": "Nu a pornit. Stilul desktopului rămâne cum era.",
-  "themeSwitch.needsCollinSBody": "Necesită CollinS {version} sau mai nou. Stilul desktopului rămâne cum era.",
+  "themeSwitch.needsLordOSBody": "Necesită CollinS {version} sau mai nou. Stilul desktopului rămâne cum era.",
   "themeSwitch.movedTitle": "Stilul desktopului tău este acum {name}",
   "themeSwitch.movedBody": "{name} este acum un stil al comunității, creat de {author}. Îl puteți instala din Setări → Aspect.",
   "celeste.media.none": "Nu se redă nimic",

@@ -437,7 +437,7 @@
   "style.versionLabel": "Version",
   "style.requires": "Nécessite",
   "style.requiresValue": "CollinS {version} ou ultérieur",
-  "style.needsCollinS": "Nécessite CollinS {version} ou ultérieur",
+  "style.needsLordOS": "Nécessite CollinS {version} ou ultérieur",
   "style.needsCollinSShort": "Nécessite CollinS {version}",
   "style.notStated": "Non indiqué",
   "style.options": "Options",

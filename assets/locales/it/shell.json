@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "Impossibile applicare {name}",
   "themeSwitch.refusedBody": "Il suo codice non corrisponde alla copia firmata di CollinS, quindi non è stato caricato. Lo stile della scrivania resta com’era.",
   "themeSwitch.failedBody": "Non si è avviato. Lo stile della scrivania resta com’era.",
-  "themeSwitch.needsCollinSBody": "Richiede CollinS {version} o successivo. Lo stile della scrivania resta com’era.",
+  "themeSwitch.needsLordOSBody": "Richiede CollinS {version} o successivo. Lo stile della scrivania resta com’era.",
   "themeSwitch.movedTitle": "Il tuo stile della scrivania ora è {name}",
   "themeSwitch.movedBody": "{name} ora è uno stile della comunità, di {author}. Puoi installarlo da Impostazioni → Aspetto.",
   "celeste.media.none": "Nessuna riproduzione",

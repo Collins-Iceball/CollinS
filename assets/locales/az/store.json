@@ -55,7 +55,7 @@
   "off.refused.vm": "Virtual maşın işləyir. Əvvəlcə onu Maşınlar tətbiqində söndürün: deaktivetmə heç vaxt işləyən maşını dayandırmır.",
   "remote.intro": "CollinS-dan kənar istehsalçıların uzaq giriş tətbiqləri, məsələn, cihazlarınızı harada olmalarından asılı olmayaraq birləşdirən özəl şəbəkə. Onlar 5673 portundakı CollinS Uzaq masaüstü deyil. Bəziləri kompüterlə birlikdə başlayan və firewall-un tətbiq üzrə qaydalarına tabe olmayan sistem xidməti quraşdırır. CollinS hər birinin öz istehsalçısından gəldiyini yoxlayır, lakin onların nə etdiyini yoxlaya və ya düzəldə bilmir.",
   "remove.package": "Paket: {name}",
-  "remove.wouldRemoveCollinS": "Bu paketi silmək CollinS-un özünü də silərdi, ona görə Mağaza bunu etməyəcək.",
+  "remove.wouldRemoveLordOS": "Bu paketi silmək CollinS-un özünü də silərdi, ona görə Mağaza bunu etməyəcək.",
   "suites.intro": "Digər layihələrin dəyərli hesab etdiyimiz açıq mənbəli tətbiqləri və paketləri. Hər biri öz istehsalçısından gəlir: CollinS-un sabitlədiyi açarla istehsalçının imzalanmış repozitoriyasından, yaxud CollinS-un sabitlənmiş yoxlama cəmi ilə saxladığı istehsalçının öz paketindən. Paketin başladıcısı sonra tətbiqlərini istehsalçısından endirə bilər. CollinS onların nə etdiyini yoxlamır və düzəltmir; onlar istənilən digər Linux tətbiqi ilə eyni firewall və icazələri alır.",
   "debian.installedVersion": "Quraşdırılmış versiya: {version}",
   "debian.lastUpdate": "Paket siyahısı {date} tarixində yoxlanılıb",

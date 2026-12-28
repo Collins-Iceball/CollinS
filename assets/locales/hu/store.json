@@ -55,7 +55,7 @@
   "off.refused.vm": "Egy virtuális gép fut. Előbb állítsa le a Gépek alkalmazásban: a deaktiválás soha nem állít le futó gépet.",
   "remote.intro": "Távoli hozzáférést biztosító alkalmazások a CollinS-en kívüli készítőktől, például egy magánhálózat, amely bárhol összekapcsolja az eszközeit. Ezek nem a CollinS 5673-as porton futó Távoli asztala. Némelyik a számítógéppel együtt induló rendszerszolgáltatást telepít, amelyre nem vonatkoznak a tűzfal alkalmazásonkénti szabályai. A CollinS ellenőrzi, hogy mindegyik a készítőjétől származik, de nem tudja átvizsgálni vagy javítani, amit csinálnak.",
   "remove.package": "Csomag: {name}",
-  "remove.wouldRemoveCollinS": "A csomag eltávolítása magát a CollinS-t is eltávolítaná, ezért az Áruház nem teszi meg.",
+  "remove.wouldRemoveLordOS": "A csomag eltávolítása magát a CollinS-t is eltávolítaná, ezért az Áruház nem teszi meg.",
   "suites.intro": "Más projektek nyílt forráskódú alkalmazásai és csomagjai, amelyeket érdemesnek tartunk. Mindegyik a készítőjétől érkezik: a készítő aláírt tárolójából, a CollinS által rögzített kulccsal, vagy a készítő saját csomagjából, amelyet a CollinS rögzített ellenőrzőösszeggel tárol. Egy csomag indítója ezután a készítőtől töltheti le az alkalmazásait. A CollinS nem vizsgálja át és nem javítja, amit csinálnak; ugyanazt a tűzfalat és ugyanazokat az engedélyeket kapják, mint bármely más Linux-alkalmazás.",
   "debian.installedVersion": "Telepített verzió: {version}",
   "debian.lastUpdate": "Csomaglista ellenőrizve: {date}",

@@ -55,7 +55,7 @@
   "off.refused.vm": "May tumatakbong virtual machine. I-shut down muna ito sa Mga Makina: hindi kailanman pinapahinto ng pag-deactivate ang isang tumatakbong machine.",
   "remote.intro": "Mga app para sa remote access mula sa mga gumawa sa labas ng CollinS, gaya ng pribadong network na nagdudugtong sa iyong mga device nasaan man ang mga ito. Hindi ito ang Remote Desktop ng CollinS sa port 5673. Nag-i-install ang ilan ng system service na nagsisimula kasabay ng computer at hindi sakop ng mga per-app na rule ng firewall. Sinusuri ng CollinS na bawat isa ay galing sa gumawa nito, pero hindi nito masusuri o maaayos ang ginagawa ng mga ito.",
   "remove.package": "Package: {name}",
-  "remove.wouldRemoveCollinS": "Kapag inalis ang package na ito, maaalis din mismo ang CollinS, kaya hindi ito gagawin ng Store.",
+  "remove.wouldRemoveLordOS": "Kapag inalis ang package na ito, maaalis din mismo ang CollinS, kaya hindi ito gagawin ng Store.",
   "suites.intro": "Mga open source na app at suite mula sa ibang proyekto na sa tingin namin ay sulit. Bawat isa ay galing sa gumawa nito: mula sa naka-sign na repository ng gumawa, kasama ang key na naka-pin ng CollinS, o mula sa sariling package ng gumawa, na iniingatan ng CollinS na may naka-pin na checksum. Maaaring i-download pagkatapos ng launcher ng isang suite ang mga app nito mula sa gumawa nito. Hindi sinusuri o inaayos ng CollinS ang ginagawa ng mga ito; pareho ang firewall at mga pahintulot nila sa anumang ibang Linux app.",
   "debian.installedVersion": "Naka-install na bersyon: {version}",
   "debian.lastUpdate": "Sinuri ang listahan ng package noong {date}",

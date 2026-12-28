@@ -931,7 +931,7 @@
   "themeSwitch.failedTitle": "{name} を適用できませんでした",
   "themeSwitch.refusedBody": "コードが CollinS の署名済みのコピーと一致しないため、読み込まれませんでした。デスクトップのスタイルは元のままです。",
   "themeSwitch.failedBody": "起動しませんでした。デスクトップのスタイルは元のままです。",
-  "themeSwitch.needsCollinSBody": "CollinS {version} 以降が必要です。デスクトップのスタイルは元のままです。",
+  "themeSwitch.needsLordOSBody": "CollinS {version} 以降が必要です。デスクトップのスタイルは元のままです。",
   "themeSwitch.movedTitle": "デスクトップのスタイルが {name} になりました",
   "themeSwitch.movedBody": "{name} は {author} によるコミュニティのスタイルになりました。「設定」→「外観」からインストールできます。",
   "celeste.media.none": "再生中の項目なし",

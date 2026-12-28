@@ -55,7 +55,7 @@
   "off.refused.vm": "Bir sanal makine çalışıyor. Önce Makineler’den kapatın: devre dışı bırakmak çalışan bir makineyi asla durdurmaz.",
   "remote.intro": "CollinS dışındaki üreticilerden uzaktan erişim uygulamaları; örneğin cihazlarınızı nerede olurlarsa olsunlar birleştiren özel bir ağ. Bunlar CollinS’un 5673 numaralı bağlantı noktasındaki Uzak Masaüstü değildir. Bazıları bilgisayarla başlayan ve güvenlik duvarının uygulama başına kurallarına tabi olmayan bir sistem hizmeti kurar. CollinS her birinin üreticisinden geldiğini denetler, ancak ne yaptıklarını inceleyemez veya düzeltemez.",
   "remove.package": "Paket: {name}",
-  "remove.wouldRemoveCollinS": "Bu paketi kaldırmak CollinS’un kendisini de kaldırır, bu yüzden Mağaza bunu yapmaz.",
+  "remove.wouldRemoveLordOS": "Bu paketi kaldırmak CollinS’un kendisini de kaldırır, bu yüzden Mağaza bunu yapmaz.",
   "suites.intro": "Diğer projelerden, edinmeye değer bulduğumuz açık kaynaklı uygulamalar ve paketler. Her biri üreticisinden gelir: CollinS’un sabitlediği anahtarla üreticinin imzalı deposundan ya da CollinS’un sabitlenmiş bir sağlama toplamıyla tuttuğu üreticinin kendi paketinden. Bir paketin başlatıcısı daha sonra uygulamalarını üreticisinden indirebilir. CollinS ne yaptıklarını incelemez veya düzeltmez; diğer Linux uygulamalarıyla aynı güvenlik duvarına ve izinlere tabidirler.",
   "debian.installedVersion": "Yüklü sürüm: {version}",
   "debian.lastUpdate": "Paket listesi {date} tarihinde denetlendi",

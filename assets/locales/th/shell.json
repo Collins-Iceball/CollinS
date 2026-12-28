@@ -931,7 +931,7 @@
   "themeSwitch.failedTitle": "ใช้ {name} ไม่ได้",
   "themeSwitch.refusedBody": "โค้ดของธีมนี้ไม่ตรงกับสำเนาที่ลงนามของ CollinS จึงไม่ได้โหลด สไตล์เดสก์ท็อปของคุณยังคงเหมือนเดิม",
   "themeSwitch.failedBody": "ธีมนี้ไม่เริ่มทำงาน สไตล์เดสก์ท็อปของคุณยังคงเหมือนเดิม",
-  "themeSwitch.needsCollinSBody": "ธีมนี้ต้องใช้ CollinS {version} ขึ้นไป สไตล์เดสก์ท็อปของคุณยังคงเหมือนเดิม",
+  "themeSwitch.needsLordOSBody": "ธีมนี้ต้องใช้ CollinS {version} ขึ้นไป สไตล์เดสก์ท็อปของคุณยังคงเหมือนเดิม",
   "themeSwitch.movedTitle": "สไตล์เดสก์ท็อปของคุณตอนนี้คือ {name}",
   "themeSwitch.movedBody": "ตอนนี้ {name} เป็นสไตล์จากชุมชนโดย {author} คุณติดตั้งได้จาก การตั้งค่า → ลักษณะที่ปรากฏ",
   "celeste.media.none": "ไม่มีสิ่งที่กำลังเล่น",

@@ -437,7 +437,7 @@
   "style.versionLabel": "Versie",
   "style.requires": "Vereist",
   "style.requiresValue": "CollinS {version} of nieuwer",
-  "style.needsCollinS": "Vereist CollinS {version} of nieuwer",
+  "style.needsLordOS": "Vereist CollinS {version} of nieuwer",
   "style.needsCollinSShort": "Vereist CollinS {version}",
   "style.notStated": "Niet vermeld",
   "style.options": "Opties",

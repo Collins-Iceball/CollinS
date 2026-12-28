@@ -437,7 +437,7 @@
   "style.versionLabel": "Version",
   "style.requires": "Kräver",
   "style.requiresValue": "CollinS {version} eller senare",
-  "style.needsCollinS": "Kräver CollinS {version} eller senare",
+  "style.needsLordOS": "Kräver CollinS {version} eller senare",
   "style.needsCollinSShort": "Kräver CollinS {version}",
   "style.notStated": "Inte angiven",
   "style.options": "Alternativ",

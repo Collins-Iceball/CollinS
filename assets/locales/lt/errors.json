@@ -442,7 +442,7 @@
   "lpk.noName": "Programa neturi pavadinimo",
   "lpk.notInstalled": "Programa neįdiegta",
   "lpk.notPackage": "Tai ne CollinS paketas (trūksta manifest.json arba app.js)",
-  "lpk.notCollinS": "Kitų autorių programėlių dar negalima įdiegti. Tai planuojama CollinS 1.0 versijai.",
+  "lpk.notLordOS": "Kitų autorių programėlių dar negalima įdiegti. Tai planuojama CollinS 1.0 versijai.",
   "lpk.readFailed": "Nepavyksta perskaityti failo",
   "lpk.replaceFailed": "Nepavyko pakeisti įdiegtos versijos",
   "lpk.reservedId": "Šį programos ID rezervavo CollinS",

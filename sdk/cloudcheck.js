@@ -230,11 +230,11 @@ export function buildReport(facts) {
   const n = (r) => steps.filter((s) => s.result === r).length;
   const word = (w) => (/^[a-z][A-Za-z.]*$/.test(String(w || '')) ? String(w) : '');
   return [
-    'LordOS Cloud provider check',
-    `LordOS: ${word(f.version) || String(f.version || '').replace(/[^\w. ·()+-]/g, '').slice(0, 40)} (${String(f.arch || '').replace(/[^\w-]/g, '').slice(0, 16)})`,
+    'CollinS Cloud provider check',
+    `CollinS desktop: ${word(f.version) || String(f.version || '').replace(/[^\w. ·()+-]/g, '').slice(0, 40)} (${String(f.arch || '').replace(/[^\w-]/g, '').slice(0, 16)})`,
     `rclone: ${String(f.rclone || '').replace(/[^\w.-]/g, '').slice(0, 24)}`,
     `Provider: ${String(f.label || '').replace(/[\r\n]/g, ' ').slice(0, 60)} (${String(f.kind || '').replace(/[^\w-]/g, '').slice(0, 24)})`,
-    `Verified on LordOS: ${yn(f.verified)}`,
+    `Verified on CollinS: ${yn(f.verified)}`,
     `Own app: ${yn(f.ownApp)}`,
     `Space info: ${(f.aboutFields || []).filter((k) => ABOUT_FIELDS.includes(k)).join(', ') || 'none'}`,
     `Links supported: ${yn(f.linksSupported)}`,

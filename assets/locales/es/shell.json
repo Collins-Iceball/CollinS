@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "No se pudo aplicar {name}",
   "themeSwitch.refusedBody": "Su código no coincide con la copia firmada de CollinS, así que no se cargó. Tu estilo de escritorio sigue como estaba.",
   "themeSwitch.failedBody": "No arrancó. Tu estilo de escritorio sigue como estaba.",
-  "themeSwitch.needsCollinSBody": "Necesita CollinS {version} o posterior. Tu estilo de escritorio sigue como estaba.",
+  "themeSwitch.needsLordOSBody": "Necesita CollinS {version} o posterior. Tu estilo de escritorio sigue como estaba.",
   "themeSwitch.movedTitle": "Tu estilo de escritorio ahora es {name}",
   "themeSwitch.movedBody": "{name} ahora es un estilo de la comunidad, de {author}. Podés instalarlo desde Ajustes → Apariencia.",
   "celeste.media.none": "No se está reproduciendo nada",

@@ -931,7 +931,7 @@
   "themeSwitch.failedTitle": "{name}을(를) 적용할 수 없습니다",
   "themeSwitch.refusedBody": "코드가 CollinS의 서명된 사본과 일치하지 않아 불러오지 않았습니다. 데스크톱 스타일은 그대로 유지됩니다.",
   "themeSwitch.failedBody": "시작되지 않았습니다. 데스크톱 스타일은 그대로 유지됩니다.",
-  "themeSwitch.needsCollinSBody": "CollinS {version} 이상이 필요합니다. 데스크톱 스타일은 그대로 유지됩니다.",
+  "themeSwitch.needsLordOSBody": "CollinS {version} 이상이 필요합니다. 데스크톱 스타일은 그대로 유지됩니다.",
   "themeSwitch.movedTitle": "데스크톱 스타일이 이제 {name}입니다",
   "themeSwitch.movedBody": "{name}은(는) 이제 {author}의 커뮤니티 스타일입니다. 설정 → 모양에서 설치할 수 있어요.",
   "celeste.media.none": "재생 중인 항목 없음",

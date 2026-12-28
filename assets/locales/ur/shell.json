@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} لاگو نہیں ہو سکا",
   "themeSwitch.refusedBody": "اس کا کوڈ CollinS کی دستخط شدہ نقل سے میل نہیں کھاتا، اس لیے اسے لوڈ نہیں کیا گیا۔ آپ کے ڈیسک ٹاپ کا انداز پہلے جیسا ہی رہے گا۔",
   "themeSwitch.failedBody": "یہ شروع نہیں ہوا۔ آپ کے ڈیسک ٹاپ کا انداز پہلے جیسا ہی رہے گا۔",
-  "themeSwitch.needsCollinSBody": "اسے CollinS {version} یا اس کے بعد کا ورژن درکار ہے۔ آپ کے ڈیسک ٹاپ کا انداز پہلے جیسا ہی رہے گا۔",
+  "themeSwitch.needsLordOSBody": "اسے CollinS {version} یا اس کے بعد کا ورژن درکار ہے۔ آپ کے ڈیسک ٹاپ کا انداز پہلے جیسا ہی رہے گا۔",
   "themeSwitch.movedTitle": "آپ کا ڈیسک ٹاپ اسٹائل اب {name} ہے",
   "themeSwitch.movedBody": "{name} اب {author} کا بنایا ہوا کمیونٹی اسٹائل ہے۔ آپ اسے ترتیبات → ظاہری شکل سے انسٹال کر سکتے ہیں۔",
   "celeste.media.none": "کچھ نہیں چل رہا",

@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} लागू नहीं हो सका",
   "themeSwitch.refusedBody": "इसका कोड CollinS की हस्ताक्षरित प्रति से मेल नहीं खाता, इसलिए इसे लोड नहीं किया गया। आपके डेस्कटॉप की शैली पहले जैसी ही रहेगी।",
   "themeSwitch.failedBody": "यह शुरू नहीं हुआ। आपके डेस्कटॉप की शैली पहले जैसी ही रहेगी।",
-  "themeSwitch.needsCollinSBody": "इसे CollinS {version} या बाद का संस्करण चाहिए। आपके डेस्कटॉप की शैली पहले जैसी ही रहेगी।",
+  "themeSwitch.needsLordOSBody": "इसे CollinS {version} या बाद का संस्करण चाहिए। आपके डेस्कटॉप की शैली पहले जैसी ही रहेगी।",
   "themeSwitch.movedTitle": "आपकी डेस्कटॉप शैली अब {name} है",
   "themeSwitch.movedBody": "{name} अब {author} की बनाई एक समुदाय शैली है। आप इसे सेटिंग्स → रूप से इंस्टॉल कर सकते हैं।",
   "celeste.media.none": "कुछ नहीं चल रहा",

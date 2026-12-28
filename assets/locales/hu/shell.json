@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "A(z) {name} nem alkalmazható",
   "themeSwitch.refusedBody": "A kódja nem egyezik a CollinS aláírt példányával, ezért nem töltődött be. Az asztal stílusa marad a régi.",
   "themeSwitch.failedBody": "Nem indult el. Az asztal stílusa marad a régi.",
-  "themeSwitch.needsCollinSBody": "CollinS {version} vagy újabb kell hozzá. Az asztal stílusa marad a régi.",
+  "themeSwitch.needsLordOSBody": "CollinS {version} vagy újabb kell hozzá. Az asztal stílusa marad a régi.",
   "themeSwitch.movedTitle": "Az asztal stílusa mostantól {name}",
   "themeSwitch.movedBody": "A(z) {name} mostantól közösségi stílus, készítője {author}. Telepítheti a Beállítások → Megjelenés részben.",
   "celeste.media.none": "Nincs lejátszás",

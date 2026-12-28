@@ -55,7 +55,7 @@
   "off.refused.vm": "Eine virtuelle Maschine läuft. Fahre sie zuerst unter „Maschinen“ herunter: Das Deaktivieren stoppt nie eine laufende Maschine.",
   "remote.intro": "Apps für den Fernzugriff von Herstellern außerhalb von CollinS, etwa ein privates Netzwerk, das deine Geräte verbindet, wo immer sie sind. Sie sind nicht der entfernte Schreibtisch von CollinS auf Port 5673. Manche installieren einen Systemdienst, der mit dem Computer startet und nicht an die App-Regeln der Firewall gebunden ist. CollinS prüft, dass jede von ihrem Hersteller stammt, kann aber nicht prüfen oder korrigieren, was sie tun.",
   "remove.package": "Paket: {name}",
-  "remove.wouldRemoveCollinS": "Das Entfernen dieses Pakets würde auch CollinS selbst entfernen, daher tut der Store es nicht.",
+  "remove.wouldRemoveLordOS": "Das Entfernen dieses Pakets würde auch CollinS selbst entfernen, daher tut der Store es nicht.",
   "suites.intro": "Open-Source-Apps und -Suiten aus anderen Projekten, die sich unserer Meinung nach lohnen. Jede kommt von ihrem Hersteller: aus seinem signierten Repository mit dem von CollinS festgelegten Schlüssel oder aus seinem eigenen Paket, das CollinS mit einer festgelegten Prüfsumme aufbewahrt. Der Launcher einer Suite lädt ihre Apps danach eventuell vom Hersteller herunter. CollinS prüft oder korrigiert nicht, was sie tun; sie erhalten dieselbe Firewall und dieselben Berechtigungen wie jede andere Linux-App.",
   "debian.installedVersion": "Installierte Version: {version}",
   "debian.lastUpdate": "Paketliste geprüft am {date}",

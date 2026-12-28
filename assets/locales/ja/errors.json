@@ -442,7 +442,7 @@
   "lpk.noName": "アプリに名前がありません",
   "lpk.notInstalled": "アプリはインストールされていません",
   "lpk.notPackage": "CollinS のパッケージではありません（manifest.json または app.js がありません）",
-  "lpk.notCollinS": "ほかの作者のアプリはまだインストールできません。CollinS 1.0 で対応予定です。",
+  "lpk.notLordOS": "ほかの作者のアプリはまだインストールできません。CollinS 1.0 で対応予定です。",
   "lpk.readFailed": "ファイルを読み取れません",
   "lpk.replaceFailed": "インストール済みのバージョンを置き換えられませんでした",
   "lpk.reservedId": "そのアプリ ID は CollinS が予約しています",

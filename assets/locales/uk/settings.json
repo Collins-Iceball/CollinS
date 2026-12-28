@@ -443,7 +443,7 @@
   "style.versionLabel": "Версія",
   "style.requires": "Потребує",
   "style.requiresValue": "CollinS {version} або новіша",
-  "style.needsCollinS": "Потрібна CollinS {version} або новіша",
+  "style.needsLordOS": "Потрібна CollinS {version} або новіша",
   "style.needsCollinSShort": "Потрібна CollinS {version}",
   "style.notStated": "Не вказано",
   "style.options": "Параметри",

@@ -55,7 +55,7 @@
   "off.refused.vm": "Er draait een virtuele machine. Zet die eerst uit in Machines: deactiveren stopt nooit een draaiende machine.",
   "remote.intro": "Apps voor toegang op afstand van makers buiten CollinS, zoals een privénetwerk dat je apparaten verbindt waar ze ook zijn. Ze zijn niet het Externe bureaublad van CollinS op poort 5673. Sommige installeren een systeemdienst die met de computer start en niet gebonden is aan de regels per app van de firewall. CollinS controleert dat elke app van de maker komt, maar kan niet nakijken of verhelpen wat ze doen.",
   "remove.package": "Pakket: {name}",
-  "remove.wouldRemoveCollinS": "Dit pakket verwijderen zou ook CollinS zelf verwijderen, dus de Store doet het niet.",
+  "remove.wouldRemoveLordOS": "Dit pakket verwijderen zou ook CollinS zelf verwijderen, dus de Store doet het niet.",
   "suites.intro": "Opensource-apps en -suites van andere projecten die we de moeite waard vinden. Elke app komt van de maker: uit de ondertekende repository van de maker, met de sleutel die CollinS vastlegt, of uit het eigen pakket van de maker, dat CollinS bewaart met een vastgelegde controlesom. Het startprogramma van een suite kan daarna de apps bij de maker downloaden. CollinS kijkt niet na of verhelpt niet wat ze doen; ze krijgen dezelfde firewall en toestemmingen als elke andere Linux-app.",
   "debian.installedVersion": "Geïnstalleerde versie: {version}",
   "debian.lastUpdate": "Pakketlijst gecontroleerd op {date}",

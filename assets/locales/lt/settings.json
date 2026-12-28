@@ -443,7 +443,7 @@
   "style.versionLabel": "Versija",
   "style.requires": "Reikalauja",
   "style.requiresValue": "CollinS {version} ar naujesnė",
-  "style.needsCollinS": "Reikia CollinS {version} ar naujesnės",
+  "style.needsLordOS": "Reikia CollinS {version} ar naujesnės",
   "style.needsCollinSShort": "Reikia CollinS {version}",
   "style.notStated": "Nenurodyta",
   "style.options": "Parinktys",

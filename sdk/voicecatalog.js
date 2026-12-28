@@ -23,19 +23,19 @@
 // that language (Lola, Rafael, Estelle, Juergen, Giovanni, Daan); English's is Alba.
 export const VOICE_LANGS = [
   { id: 'es', hd: 'spanish_24l', standard: 'spanish', own: 'lola', mb: { standard: 128, hd: 672, voice: 7, voiceHd: 32 },
-    sample: 'Hola, soy una de las voces de LordOS. Puedo leerte en voz alta cualquier texto que selecciones.' },
+    sample: 'Hola, soy una de las voces de CollinS. Puedo leerte en voz alta cualquier texto que selecciones.' },
   { id: 'en', hd: 'english_2026-09_24l', standard: 'english', own: 'alba', mb: { standard: 128, hd: 1304, voice: 7, voiceHd: 32 },
-    sample: 'Hello, I am one of the LordOS voices. I can read aloud any text you select.' },
+    sample: 'Hello, I am one of the CollinS voices. I can read aloud any text you select.' },
   { id: 'pt', hd: 'portuguese_24l', standard: 'portuguese', own: 'rafael', mb: { standard: 128, hd: 672, voice: 7, voiceHd: 32 },
-    sample: 'Olá, eu sou uma das vozes do LordOS. Posso ler em voz alta qualquer texto que você selecionar.' },
+    sample: 'Olá, eu sou uma das vozes do CollinS. Posso ler em voz alta qualquer texto que você selecionar.' },
   { id: 'fr', hd: 'french_24l', standard: 'french', own: 'estelle', mb: { standard: 129, hd: 672, voice: 7, voiceHd: 32 },
-    sample: 'Bonjour, je suis l\'une des voix de LordOS. Je peux lire à voix haute tout texte que vous sélectionnez.' },
+    sample: 'Bonjour, je suis l\'une des voix de CollinS. Je peux lire à voix haute tout texte que vous sélectionnez.' },
   { id: 'de', hd: 'german_24l', standard: 'german', own: 'juergen', mb: { standard: 128, hd: 672, voice: 7, voiceHd: 32 },
-    sample: 'Hallo, ich bin eine der Stimmen von LordOS. Ich kann jeden Text, den du auswählst, laut vorlesen.' },
+    sample: 'Hallo, ich bin eine der Stimmen von CollinS. Ich kann jeden Text, den du auswählst, laut vorlesen.' },
   { id: 'it', hd: 'italian_24l', standard: 'italian', own: 'giovanni', mb: { standard: 128, hd: 672, voice: 7, voiceHd: 32 },
-    sample: 'Ciao, sono una delle voci di LordOS. Posso leggere ad alta voce qualsiasi testo che selezioni.' },
+    sample: 'Ciao, sono una delle voci di CollinS. Posso leggere ad alta voce qualsiasi testo che selezioni.' },
   { id: 'nl', hd: 'dutch_24l', standard: 'dutch', standardDir: true, own: 'daan', mb: { standard: 220, hd: 672, voice: 7, voiceHd: 32 },
-    sample: 'Hallo, ik ben een van de stemmen van LordOS. Ik kan elke tekst die je selecteert hardop voorlezen.' },
+    sample: 'Hallo, ik ben een van de stemmen van CollinS. Ik kan elke tekst die je selecteert hardop voorlezen.' },
 ];
 
 // gender as Kyutai's demo lists it; source: where the recording comes from (its license above)

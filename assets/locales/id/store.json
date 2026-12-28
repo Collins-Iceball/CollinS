@@ -55,7 +55,7 @@
   "off.refused.vm": "Sebuah mesin virtual sedang berjalan. Matikan dulu di Mesin Virtual: menonaktifkan tidak pernah menghentikan mesin yang sedang berjalan.",
   "remote.intro": "Aplikasi akses jarak jauh dari pembuat di luar CollinS, seperti jaringan pribadi yang menghubungkan perangkat Anda di mana pun berada. Ini bukan Desktop Jarak Jauh CollinS di port 5673. Beberapa menginstal layanan sistem yang berjalan saat komputer menyala dan tidak tunduk pada aturan firewall per aplikasi. CollinS memeriksa bahwa masing-masing berasal dari pembuatnya, tetapi tidak dapat meninjau atau memperbaiki apa yang dilakukannya.",
   "remove.package": "Paket: {name}",
-  "remove.wouldRemoveCollinS": "Menghapus paket ini juga akan menghapus CollinS itu sendiri, jadi Toko tidak akan melakukannya.",
+  "remove.wouldRemoveLordOS": "Menghapus paket ini juga akan menghapus CollinS itu sendiri, jadi Toko tidak akan melakukannya.",
   "suites.intro": "Aplikasi dan rangkaian sumber terbuka dari proyek lain yang menurut kami layak dimiliki. Masing-masing berasal dari pembuatnya: dari repositori bertanda tangan milik pembuatnya, dengan kunci yang disematkan CollinS, atau dari paket milik pembuatnya sendiri, yang disimpan CollinS dengan checksum tersemat. Peluncur sebuah rangkaian kemudian dapat mengunduh aplikasinya dari pembuatnya. CollinS tidak meninjau atau memperbaiki apa yang dilakukannya; aplikasi ini mendapat firewall dan izin yang sama seperti aplikasi Linux lainnya.",
   "debian.installedVersion": "Versi terinstal: {version}",
   "debian.lastUpdate": "Daftar paket diperiksa pada {date}",

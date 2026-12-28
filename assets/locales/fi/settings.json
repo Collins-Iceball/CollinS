@@ -437,7 +437,7 @@
   "style.versionLabel": "Versio",
   "style.requires": "Vaatii",
   "style.requiresValue": "CollinS {version} tai uudempi",
-  "style.needsCollinS": "Vaatii CollinS {version} -version tai uudemman",
+  "style.needsLordOS": "Vaatii CollinS {version} -version tai uudemman",
   "style.needsCollinSShort": "Vaatii CollinS {version}",
   "style.notStated": "Ei ilmoitettu",
   "style.options": "Asetukset",

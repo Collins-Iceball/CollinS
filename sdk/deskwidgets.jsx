@@ -1706,7 +1706,7 @@ function UpdatesBody({ w, L }) {
   const open = () => wm.open('store', { args: { page: 'updates' } });
   return (
     <View style={{ flex: 1, gap: 6 }}>
-      <Head L={L} title={t('shell.widgets.updates.name')} right={st.os?.installed ? `LordOS ${String(st.os.installed).split('~')[0]}` : ''} />
+      <Head L={L} title={t('shell.widgets.updates.name')} right={st.os?.installed ? `CollinS desktop ${String(st.os.installed).split('~')[0]}` : ''} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <View style={{ width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: ok ? L.ok : L.warn }}>
           <Text style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>{ok ? '✓' : '↑'}</Text>

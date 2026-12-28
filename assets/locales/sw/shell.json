@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "{name} haikuweza kutumika",
   "themeSwitch.refusedBody": "Msimbo wake haulingani na nakala iliyotiwa sahihi ya CollinS, kwa hivyo haukupakiwa. Mtindo wa eneo-kazi lako unabaki kama ulivyokuwa.",
   "themeSwitch.failedBody": "Haikuanza. Mtindo wa eneo-kazi lako unabaki kama ulivyokuwa.",
-  "themeSwitch.needsCollinSBody": "Inahitaji CollinS {version} au jipya zaidi. Mtindo wa eneo-kazi lako unabaki kama ulivyokuwa.",
+  "themeSwitch.needsLordOSBody": "Inahitaji CollinS {version} au jipya zaidi. Mtindo wa eneo-kazi lako unabaki kama ulivyokuwa.",
   "themeSwitch.movedTitle": "Mtindo wa eneo-kazi lako sasa ni {name}",
   "themeSwitch.movedBody": "{name} sasa ni mtindo wa jumuiya uliotengenezwa na {author}. Unaweza kuusakinisha kutoka Mipangilio → Mwonekano.",
   "celeste.media.none": "Hakuna kinachocheza",

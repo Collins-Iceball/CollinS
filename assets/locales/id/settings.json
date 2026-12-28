@@ -431,7 +431,7 @@
   "style.versionLabel": "Versi",
   "style.requires": "Memerlukan",
   "style.requiresValue": "CollinS {version} atau yang lebih baru",
-  "style.needsCollinS": "Memerlukan CollinS {version} atau yang lebih baru",
+  "style.needsLordOS": "Memerlukan CollinS {version} atau yang lebih baru",
   "style.needsCollinSShort": "Memerlukan CollinS {version}",
   "style.notStated": "Tidak disebutkan",
   "style.options": "Opsi",

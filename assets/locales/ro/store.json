@@ -55,7 +55,7 @@
   "off.refused.vm": "Rulează o mașină virtuală. Opriți-o mai întâi în Mașini: dezactivarea nu oprește niciodată o mașină care rulează.",
   "remote.intro": "Aplicații de acces la distanță de la producători din afara CollinS, cum ar fi o rețea privată care vă unește dispozitivele oriunde s-ar afla. Nu sunt Desktopul la distanță al CollinS de pe portul 5673. Unele instalează un serviciu de sistem care pornește odată cu computerul și nu respectă regulile firewallului pentru fiecare aplicație. CollinS verifică faptul că fiecare provine de la producătorul său, dar nu poate examina sau corecta ce fac.",
   "remove.package": "Pachet: {name}",
-  "remove.wouldRemoveCollinS": "Eliminarea acestui pachet ar elimina și CollinS, așa că Magazinul nu o va face.",
+  "remove.wouldRemoveLordOS": "Eliminarea acestui pachet ar elimina și CollinS, așa că Magazinul nu o va face.",
   "suites.intro": "Aplicații și suite open source din alte proiecte pe care le considerăm utile. Fiecare provine de la producătorul său: din depozitul semnat al producătorului, cu cheia fixată de CollinS, sau din pachetul propriu al producătorului, pe care CollinS îl păstrează cu o sumă de control fixată. Lansatorul unei suite își poate descărca apoi aplicațiile de la producător. CollinS nu examinează și nu corectează ce fac; primesc același firewall și aceleași permisiuni ca orice altă aplicație Linux.",
   "debian.installedVersion": "Versiunea instalată: {version}",
   "debian.lastUpdate": "Lista de pachete verificată pe {date}",

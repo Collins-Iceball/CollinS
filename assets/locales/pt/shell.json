@@ -938,7 +938,7 @@
   "themeSwitch.failedTitle": "Não foi possível aplicar {name}",
   "themeSwitch.refusedBody": "O código dele não corresponde à cópia assinada do CollinS, então não foi carregado. Seu estilo de área de trabalho continua como estava.",
   "themeSwitch.failedBody": "Não iniciou. Seu estilo de área de trabalho continua como estava.",
-  "themeSwitch.needsCollinSBody": "Ele precisa do CollinS {version} ou posterior. Seu estilo de área de trabalho continua como estava.",
+  "themeSwitch.needsLordOSBody": "Ele precisa do CollinS {version} ou posterior. Seu estilo de área de trabalho continua como estava.",
   "themeSwitch.movedTitle": "Seu estilo de desktop agora é {name}",
   "themeSwitch.movedBody": "{name} agora é um estilo da comunidade, de {author}. Você pode instalá-lo em Ajustes → Aparência.",
   "celeste.media.none": "Nada tocando",
