@@ -223,7 +223,7 @@ OSVER=1.0.0
 bash tools/build-osdrive-deb.sh "$OSVER" "$OUT"
 cp "$OUT/collins-osdrive_${OSVER}_all.deb" "$CH/tmp/collins-osdrive.deb"
 # collins-branding depends on each CollinS fix, so installed systems get new ones as a normal upgrade
-BRVER=1.4.0
+BRVER=1.5.0
 bash tools/build-branding-deb.sh "$BRVER" "$OUT"
 cp "$OUT/collins-branding_${BRVER}_all.deb" "$CH/tmp/collins-branding.deb"
 in_ch apt-get install -y -q --no-install-recommends /tmp/collins-osdrive.deb /tmp/collins-branding.deb >> "$WORK/apt.log" 2>&1 || { tail -30 "$WORK/apt.log"; exit 1; }

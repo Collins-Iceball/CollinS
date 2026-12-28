@@ -2,10 +2,10 @@
   "logo": {
     "type": "file",
     "source": "/usr/share/collins/fastfetch-logo.txt",
-    "color": { "1": "38;2;212;175;55", "2": "1;38;2;212;175;55" },
+    "color": { "1": "38;2;242;185;15", "2": "38;2;168;100;10", "3": "38;2;225;225;225" },
     "padding": { "right": 3 }
   },
-  "display": { "color": { "keys": "38;2;212;175;55", "title": "1;38;2;212;175;55" } },
+  "display": { "color": { "keys": "38;2;242;185;15", "title": "1;38;2;242;185;15" } },
   "modules": [
     "title", "separator", "os", "host", "kernel", "uptime", "packages", "shell", "display",
     { "type": "de", "format": "CollinS Desktop" },

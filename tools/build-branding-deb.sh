@@ -10,7 +10,7 @@
 #   bash tools/collins-apt.sh publish collins-branding_<version>_all.deb
 set -euo pipefail
 
-VERSION=${1:-1.4.0}
+VERSION=${1:-1.5.0}
 OUT=${2:-.}
 URL="https://collins-os.netlify.app/"
 PKG=collins-branding
@@ -25,7 +25,7 @@ Architecture: all
 Maintainer: CollinS <noreply@collins-os.netlify.app>
 Section: misc
 Priority: optional
-Depends: collins-osdrive (>= 1.0.0)
+Depends: collins-osdrive (>= 1.0.0), fastfetch
 Homepage: $URL
 Description: CollinS branding and app source settings
  Adds the CollinS website address to the system's os-release file and lets
@@ -45,6 +45,7 @@ chmod 0644 "$t/$PKG/etc/apt/preferences.d/collins-web.pref"
 R=$(cd "$(dirname "$0")" && pwd)/iso/rootfs
 install -D -m 644 "$R/etc/fastfetch/config.jsonc" "$t/$PKG/etc/fastfetch/config.jsonc"
 install -D -m 644 "$R/usr/share/collins/fastfetch-logo.txt" "$t/$PKG/usr/share/collins/fastfetch-logo.txt"
+mkdir -p "$t/$PKG/usr/bin"; ln -s fastfetch "$t/$PKG/usr/bin/neofetch"
 
 cat > "$t/$PKG/DEBIAN/postinst" <<POSTINST
 #!/bin/sh
