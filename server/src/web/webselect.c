@@ -184,7 +184,7 @@ static const char SELECT_JS[] =
     "    else if (what === 'loop') m.loop = !m.loop;\n"
     "    else if (what === 'controls') m.controls = !m.controls;\n"
     "  };\n"
-    "  // the person's selection, once it settles, as the session's primary selection (what LordOS's Speech reads and a\n"
+    "  // the person's selection, once it settles, as the session's primary selection (what CollinS's Speech reads and a\n"
     "  // middle click pastes); never a password field's\n"
     "  const selected = () => {\n"
     "    const e = document.activeElement, f = e && fieldOf(e);\n"

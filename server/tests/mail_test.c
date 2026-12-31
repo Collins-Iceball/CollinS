@@ -2706,7 +2706,7 @@ static void test_outbox(void) {
     /* the copy sent again: four headers replaced, every other header and the body kept */
     const char orig[] = "Date: Mon, 1 Dec 2026 08:00:00 -0300\r\nFrom: Ana <ana@example.org>\r\nTo: bo@example.net\r\nSubject: Budget\r\n"
                         "Message-ID: <m1@example.org>\r\nIn-Reply-To: <older@x>\r\nReferences: <r1@x>\r\n <r2@x>\r\n\t<r3@x>\r\nMIME-Version: 1.0\r\n"
-                        "X-Mailer: LordOS Mail\r\nmessage-id : <dup@x>\r\nDate-Extra: keep\r\n\r\nDate: not a header\r\nbody line\r\n";
+                        "X-Mailer: CollinS Mail\r\nmessage-id : <dup@x>\r\nDate-Extra: keep\r\n\r\nDate: not a header\r\nbody line\r\n";
     size_t ol;
     char *rw = followup_rewrite(orig, sizeof orig - 1, "<new1@example.org>", "Thu, 4 Dec 2026 08:00:00 -0300", "<m1@example.org>", &ol);
     CHECK(rw != NULL);

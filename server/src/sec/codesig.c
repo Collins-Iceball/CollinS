@@ -502,7 +502,7 @@ static void pkg_login(int i) {
     if (!m) { p->refused = 1; refuse(rel, p->why); return; }
     __atomic_store_n(&p->m, m, __ATOMIC_RELEASE);
     p->why[0] = 0;
-    fprintf(stderr, "code: package %s %s (%s, built with LordOS %s), %d files listed\n", pkgs[i].name, m->version,
+    fprintf(stderr, "code: package %s %s (%s, built with CollinS %s), %d files listed\n", pkgs[i].name, m->version,
             m->signed_ok ? "signed" : "unsigned", m->lordos, m->nfiles);
     if (m->signed_ok && !trusted)
         fprintf(stderr, "code: %s's manifest is not owned by root or others can write it: an update under this session needs a new log in\n", pkgs[i].name);
@@ -515,7 +515,7 @@ CodeState codesig_init_root(const char *root, const uint8_t pub[32], int release
     memcpy(cs.pub, pub, 32);
     int trusted = 0;
     if (!root || !realpath(root, cs.root) || (cs.rootfd = open(cs.root, O_RDONLY | O_DIRECTORY | O_CLOEXEC)) < 0) {
-        snprintf(cs.reason, sizeof cs.reason, "no LordOS folder");
+        snprintf(cs.reason, sizeof cs.reason, "no CollinS folder");
         cs.root[0] = 0;
         cs.state = release ? CODE_INVALID : CODE_DEVELOPMENT;
         goto done;
@@ -614,7 +614,7 @@ const char *codesig_state_name(CodeState s) {
 }
 
 static void refuse(const char *rel, const char *why) {
-    fprintf(stderr, "code: REFUSED %s: %s — this LordOS component was modified and was not loaded\n", rel, why);
+    fprintf(stderr, "code: REFUSED %s: %s — this CollinS component was modified and was not loaded\n", rel, why);
     pthread_mutex_lock(&cs_mu);
     int known = 0;
     for (int i = 0; i < cs.nrefused; i++) if (!strcmp(cs.refused[i].path, rel)) known = 1;
@@ -798,7 +798,7 @@ static int check_rel(int pk, const char *rel, const void *buf, size_t n, char *w
         return -1;
     }
     if (strcmp(pm->lordos, core->version)) {
-        snprintf(why, whylen, "%s %.31s was built for LordOS %.31s, not %.31s", pkgs[pk].name, pm->version, pm->lordos, core->version);
+        snprintf(why, whylen, "%s %.31s was built for CollinS %.31s, not %.31s", pkgs[pk].name, pm->version, pm->lordos, core->version);
         return -1;
     }
     return codesig_check_buf(pm, rel, buf, n, why, whylen);
@@ -823,11 +823,11 @@ char *codesig_load(const char *path, size_t max, size_t *len, char *why, size_t 
     }
     if (!rel || !valid_rel(rel)) {
         /* outside LordOS's folder: only a development build without a signed manifest runs it */
-        if (cs.state != CODE_DEVELOPMENT) { snprintf(why, whylen, "not part of LordOS's system code"); refuse(path, why); return NULL; }
+        if (cs.state != CODE_DEVELOPMENT) { snprintf(why, whylen, "not part of CollinS's system code"); refuse(path, why); return NULL; }
         int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOCTTY);
         if (fd >= 0) { buf = read_fd(fd, max, &n); close(fd); }
         if (!buf) { snprintf(why, whylen, "cannot read it"); return NULL; }
-        fprintf(stderr, "code: %s loaded unchecked (outside %s, development build)\n", path, cs.root[0] ? cs.root : "the LordOS folder");
+        fprintf(stderr, "code: %s loaded unchecked (outside %s, development build)\n", path, cs.root[0] ? cs.root : "the CollinS folder");
         *len = n;
         return buf;
     }

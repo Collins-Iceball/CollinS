@@ -862,7 +862,7 @@ static void handle(const char *line, size_t n) {
         s_add(&s, "{\"protocolVersion\":");
         s_q(&s, pv && strlen(pv) < 32 ? pv : MCP_PROTOCOL);
         s_add(&s, ",\"capabilities\":{\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"lordos-mcp\",\"version\":\"1.0\"},"
-                  "\"instructions\":\"LordOS desktop tools (Hands). Start with windows_context, then read_window for refs, act with computer or set_value, check with read_window or a screenshot. The person can stop you at any time; respect refusals. When a step needs the person (a sign-in on a web page, a password, a page, app or dialog LordOS refuses to you, a final button), don't give up or stop: do everything you can, then call handoff with short numbered steps saying what to do and point_ref on the control they must press, and go on by yourself when it returns done or detected. To prepare a person-only window (Backups, Settings > Network and others) call handoff with grant: true; if the person lends it to you, prepare it and hand off again for the final button, which stays theirs. Never ask the person for a password or a secret.\"}");
+                  "\"instructions\":\"CollinS desktop tools (Hands). Start with windows_context, then read_window for refs, act with computer or set_value, check with read_window or a screenshot. The person can stop you at any time; respect refusals. When a step needs the person (a sign-in on a web page, a password, a page, app or dialog CollinS refuses to you, a final button), don't give up or stop: do everything you can, then call handoff with short numbered steps saying what to do and point_ref on the control they must press, and go on by yourself when it returns done or detected. To prepare a person-only window (Backups, Settings > Network and others) call handoff with grant: true; if the person lends it to you, prepare it and hand off again for the final button, which stays theirs. Never ask the person for a password or a secret.\"}");
         reply(id, s.p);
         free(s.p);
     } else if (!strcmp(method, "ping")) reply(id, "{}");
@@ -1079,7 +1079,7 @@ static void on_stop(int s) { (void)s; stop_now = 1; }
 
 static void usage(FILE *f) {
     fprintf(f, "usage: lordos-mcp [--headless APP] [--mode human|machine] [--level LEVEL]\n"
-               "  An MCP server (stdio) for AI agents to use the LordOS desktop (docs/HANDS.md).\n"
+               "  An MCP server (stdio) for AI agents to use the CollinS desktop (docs/HANDS.md).\n"
                "  claude mcp add -s user lordos-mcp -- lordos-mcp\n"
                "  --headless APP   a private desktop for QA with APP open (notes, files, …); nothing of yours is touched\n"
                "  --mode MODE      how the agent's cursor moves this session: human (glides, hovers, types at a person's pace;\n"
@@ -1101,7 +1101,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--mode") && i + 1 < argc && hands_mode_of(argv[i + 1]) > 0) session_mode = hands_mode_of(argv[++i]);
         else if (!strcmp(argv[i], "--level") && i + 1 < argc && hands_level_of(argv[i + 1])) ask_level = hands_level_of(argv[++i]);
         else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) { usage(stdout); return 0; }
-        else if (!strcmp(argv[i], "--version")) { puts("lordos-mcp (LordOS)"); return 0; }
+        else if (!strcmp(argv[i], "--version")) { puts("lordos-mcp (CollinS)"); return 0; }
         else { usage(stderr); return 2; }
     }
     if (headless) {

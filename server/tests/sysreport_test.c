@@ -647,7 +647,7 @@ static void test_fetch_helpers(void) {
     char term[64];
     const char *anc[] = { "bash", "sudo", "foot", "systemd" };
     fetch_terminal_pick("LordTerminal", "0.8.9.4", 0, "/dev/pts/1", anc, 4, term, sizeof term);
-    CHECK(!strcmp(term, "LordOS Terminal"), "terminal: LordOS Terminal");
+    CHECK(!strcmp(term, "CollinS Terminal"), "terminal: LordOS Terminal");
     fetch_terminal_pick("WezTerm", "20240203", 0, NULL, anc, 4, term, sizeof term);
     CHECK(!strcmp(term, "WezTerm 20240203"), "terminal: TERM_PROGRAM");
     fetch_terminal_pick(NULL, NULL, 1, "/dev/pts/1", anc, 4, term, sizeof term);

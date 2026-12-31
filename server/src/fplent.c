@@ -1159,7 +1159,7 @@ static void apply(Job *j) {
         break;
     case J_SCAN:
         if (j->result == 0) { free_slot(l); break; }         /* nothing to put back: the worker removed it */
-        fprintf(stderr, "fplent: %s: a lent copy wasn't put back before LordOS stopped: offered for recovery\n", l->id);
+        fprintf(stderr, "fplent: %s: a lent copy wasn't put back before CollinS stopped: offered for recovery\n", l->id);
         tell("pending", l, NULL);
         break;
     case J_DISCARD:

@@ -371,7 +371,7 @@ static int begin(DMsg *m) {
      * the action, and the app or at least the program; otherwise nobody could tell who asks */
     unsigned long long sstart = subject ? start_of(subject) : 0;
     if (pk_reg_find(reg, nreg, subject, sstart) < 0 || !r.action[0]) {
-        dbus_error(sysbus_conn(), m, E_CANCELLED, "not a process LordOS answers for");
+        dbus_error(sysbus_conn(), m, E_CANCELLED, "not a process CollinS answers for");
         return 1;
     }
     r.subject = subject;

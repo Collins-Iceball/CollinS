@@ -83,7 +83,7 @@ static void fetch_build_facts(FetchLive *l) {
         if (!m) state = "unknown";
         else if (codesig_parse(m, ml, s ? sig : NULL, sl, codesig_key(), &cm, err, sizeof err)) state = "system code modified (bad manifest)";
         else {
-            if (cm.signed_ok) { state = "signed by LordOS"; snprintf(extra, sizeof extra, " · %d components", cm.nfiles); }
+            if (cm.signed_ok) { state = "signed by CollinS"; snprintf(extra, sizeof extra, " · %d components", cm.nfiles); }
             codesig_free(&cm);
         }
         free(m);
@@ -108,7 +108,7 @@ static int bench_print(const char *json) {
     if (json_parse(json, strlen(json), &d, err, sizeof err)) { puts(json); return 0; }
     const JVal *r = json_get(d.root, "result");
     const char *status = json_str(r, "status"), *stop = json_str(r, "stopReason");
-    printf("LordBench %d, %s test: %s in %.0f s (LordOS %s, %s, %.0f threads)\n", (int)json_num(r, "lordbench", 0),
+    printf("LordBench %d, %s test: %s in %.0f s (CollinS %s, %s, %.0f threads)\n", (int)json_num(r, "lordbench", 0),
            json_str(r, "mode") ? json_str(r, "mode") : "?", status ? status : "?", json_num(r, "seconds", 0),
            json_str(r, "lordos") ? json_str(r, "lordos") : "?", json_str(r, "arch") ? json_str(r, "arch") : "?", json_num(r, "threads", 0));
     if (stop && stop[0]) printf("stopped: %s\n", stop);

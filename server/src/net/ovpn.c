@@ -237,7 +237,7 @@ void ovpn_run(const char *name) {
     snprintf(conf, sizeof conf, OVPN_RUN "/%s.conf", name);
     unlink(sock);
     Buf c = {0};
-    buf_printf(&c, "%s\n# --- LordOS ---\ndev %s\ndev-type tun\nverb 3\nscript-security 1\nmanagement %s unix\n"
+    buf_printf(&c, "%s\n# --- CollinS ---\ndev %s\ndev-type tun\nverb 3\nscript-security 1\nmanagement %s unix\n"
                "management-query-passwords\nauth-retry interact\n", stored, ifn, sock);
     int local_full = strstr(stored, "\nredirect-gateway") != NULL || !strncmp(stored, "redirect-gateway", 16);
     memset(stored, 0, strlen(stored));

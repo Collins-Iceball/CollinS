@@ -6497,8 +6497,8 @@ static void xdrag_pointer(float x, float y, Node *hit) {
 static void xdrag_release(void) {
     if (getenv("LORD_WL_DEBUG"))
         fprintf(stderr, "wayland: X drag released: %s%s%s%s\n", drag.on && drag.xsrc ? "running" : "not running",
-                drag.focus ? ", over a Linux window" : "", drag.over_lord ? ", over LordOS with something for it" : "",
-                drag.contained ? ", files kept from LordOS" : "");
+                drag.focus ? ", over a Linux window" : "", drag.over_lord ? ", over CollinS with something for it" : "",
+                drag.contained ? ", files kept from CollinS" : "");
     xwm_xdrag_out(0);
     if (!drag.on || !drag.xsrc || drag.focus || !drag.over_lord) return;
     in_drop_cancel();
@@ -8369,7 +8369,7 @@ void wl_set_covered(int id, int covered) {
 void wl_output_resized(void) {
     if (!dpy) return;
     int w = (int)ui.width, h = (int)ui.height;
-    WlOutput o = { 0, 0, w, h, w, h, 60000, 100, w * 254 / 960, h * 254 / 960, "LORD-1", "LordOS display", 0, { 0 } };
+    WlOutput o = { 0, 0, w, h, w, h, 60000, 100, w * 254 / 960, h * 254 / 960, "LORD-1", "CollinS display", 0, { 0 } };
     wl_set_outputs(&o, 1, 0);
 }
 

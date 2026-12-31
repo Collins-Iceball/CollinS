@@ -555,7 +555,7 @@ static void do_spawn(DMsg *m, uint32_t caller) {
     char app[FW_APP_MAX], id[FPAK_ID_MAX + 1];
     views_setup();
     if (!caller || appid_of_pid(caller, app, sizeof app) != 0 || strncmp(app, "flatpak:", 8) || !fpak_id_ok(app + 8)) {
-        reply_error(m, "org.freedesktop.DBus.Error.AccessDenied", "only a Flatpak app LordOS started may spawn");
+        reply_error(m, "org.freedesktop.DBus.Error.AccessDenied", "only a Flatpak app CollinS started may spawn");
         return;
     }
     memcpy(id, app + 8, strlen(app + 8) + 1);             /* fpak_id_ok: at most FPAK_ID_MAX bytes */

@@ -896,7 +896,7 @@ static void publish_displays(Server *s) {
         memset(w, 0, sizeof *w);
         *w = (WlOutput){ o->v.x, o->v.y, o->v.w, o->v.h, o->v.pw, o->v.ph, s->headless ? 60000 : mode_refresh_mhz(&o->kms.mode),
                          out_scale(o), o->d.mm_w, o->d.mm_h, "", "", i, { 0 } };
-        if (s->headless) { snprintf(w->name, sizeof w->name, "LORD-1"); snprintf(w->desc, sizeof w->desc, "LordOS display"); }
+        if (s->headless) { snprintf(w->name, sizeof w->name, "LORD-1"); snprintf(w->desc, sizeof w->desc, "CollinS display"); }
         else { snprintf(w->name, sizeof w->name, "%s", o->d.connector); snprintf(w->desc, sizeof w->desc, "%s", o->d.name); }
         if (!s->headless) memcpy(w->chroma, o->d.chroma, sizeof w->chroma);
         if (len < (int)sizeof json - 300) {
@@ -2150,9 +2150,9 @@ static int test_displays(int n) {
     for (int i = 0; i < n; i++) {
         int x0 = o->v.x + o->v.w * i / n, x1 = o->v.x + o->v.w * (i + 1) / n;
         int px0 = o->v.pw * i / n, px1 = o->v.pw * (i + 1) / n;
-        wo[i] = (WlOutput){ x0, o->v.y, x1 - x0, o->v.h, px1 - px0, o->v.ph, 60000, out_scale(o), o->d.mm_w / n, o->d.mm_h, "", "LordOS display", 0, { 0 } };
+        wo[i] = (WlOutput){ x0, o->v.y, x1 - x0, o->v.h, px1 - px0, o->v.ph, 60000, out_scale(o), o->d.mm_w / n, o->d.mm_h, "", "CollinS display", 0, { 0 } };
         snprintf(wo[i].name, sizeof wo[i].name, "LORD-%d", i + 1);
-        len += snprintf(json + len, sizeof json - (size_t)len, "%s{\"id\":%d,\"name\":\"LordOS %d\",\"connector\":\"%s\",\"x\":%d,\"y\":%d,\"w\":%d,"
+        len += snprintf(json + len, sizeof json - (size_t)len, "%s{\"id\":%d,\"name\":\"CollinS %d\",\"connector\":\"%s\",\"x\":%d,\"y\":%d,\"w\":%d,"
                         "\"h\":%d,\"pw\":%d,\"ph\":%d,\"scale\":%d,\"main\":%s}", i ? "," : "", i + 1, i + 1, wo[i].name, x0, o->v.y,
                         x1 - x0, o->v.h, px1 - px0, o->v.ph, out_scale(o), i ? "false" : "true");
     }
@@ -3724,7 +3724,7 @@ static int check_code(int argc, char **argv) {
             if (refused || only) bad = 1;
             continue;
         }
-        printf("package  %s %s (%s, built with LordOS %s): %d file(s)\n", pm->package, pm->version,
+        printf("package  %s %s (%s, built with CollinS %s): %d file(s)\n", pm->package, pm->version,
                pm->signed_ok ? "signed" : "unsigned", pm->lordos, pm->nfiles);
         if (need_signed && !pm->signed_ok) { printf("FAILED   %s: unsigned\n", pm->package); bad = 1; }
         for (int i = 0; i < pm->nfiles; i++) {
@@ -4950,7 +4950,7 @@ int main(int argc, char **argv) {
      * desktop for seconds */
     wdog_stop();                          /* closing the apps below may take seconds by design */
     /* every way out of the loop says which it was (0.8.9.6.3): a session never ends without a line */
-    fprintf(stderr, "lord-server: the session ends: %s\n", end_why ? end_why : ui.quit_requested ? "a log out was asked (the theme or LordOS)"
+    fprintf(stderr, "lord-server: the session ends: %s\n", end_why ? end_why : ui.quit_requested ? "a log out was asked (the theme or CollinS)"
                     : s.quit ? "Ctrl+Alt+Backspace" : "the loop ended");
     if (ui.quit_requested) fprintf(stderr, "lord-server: the theme asked to log out\n");
     {   /* the session ended as the person asked, from outside a community theme's reach: lord-sessiond's SIGTERM (log

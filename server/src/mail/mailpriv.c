@@ -430,7 +430,7 @@ static int job_smime(int job, int64_t now, const char *key, size_t kl, const cha
         char pw[MAILPRIV_PASS_MAX + 1];
         memcpy(pw, pass, pl);
         pw[pl] = 0;
-        PKCS12 *p12 = pl ? PKCS12_create(pw, "LordOS Mail", pk, cert, chain, NID_aes_256_cbc, NID_aes_256_cbc, 600000, -1, 0) : NULL;
+        PKCS12 *p12 = pl ? PKCS12_create(pw, "CollinS Mail", pk, cert, chain, NID_aes_256_cbc, NID_aes_256_cbc, 600000, -1, 0) : NULL;
         if (p12 && !PKCS12_set_mac(p12, pw, (int)pl, NULL, 0, 600000, EVP_sha256())) { PKCS12_free(p12); p12 = NULL; }
         OPENSSL_cleanse(pw, sizeof pw);
         if (!pl) r = fail("need-pass");

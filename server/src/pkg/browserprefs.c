@@ -259,8 +259,8 @@ int browser_prefs_apply_all(const char *root) {
     int n = 0, bad = 0;
     for (size_t i = 0; i < NBROWSERS; i++) {
         int r = browser_prefs_apply_dir(root, BROWSERS[i].dir);
-        if (r > 0) { n++; printf("LordOS: initial preferences for %s written in %s\n", BROWSERS[i].pkg, BROWSERS[i].dir); }
-        else if (r < 0) { bad = 1; printf("LordOS: initial preferences for %s in %s left as they are\n", BROWSERS[i].pkg, BROWSERS[i].dir); }
+        if (r > 0) { n++; printf("CollinS: initial preferences for %s written in %s\n", BROWSERS[i].pkg, BROWSERS[i].dir); }
+        else if (r < 0) { bad = 1; printf("CollinS: initial preferences for %s in %s left as they are\n", BROWSERS[i].pkg, BROWSERS[i].dir); }
     }
     return bad ? -1 : n;
 }

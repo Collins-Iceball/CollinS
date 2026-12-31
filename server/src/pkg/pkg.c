@@ -1029,7 +1029,7 @@ static int file_sha_ok(const char *path, const uint8_t *sha, uint64_t size) {
  * and never fails the installation. */
 static void browser_defaults(const char *name) {
     int r = browser_prefs_apply_pkg("", name);
-    if (r > 0) fprintf(stderr, "pkg: %s: LordOS's initial preferences written in %s\n", name, browser_prefs_dir(name));
+    if (r > 0) fprintf(stderr, "pkg: %s: CollinS's initial preferences written in %s\n", name, browser_prefs_dir(name));
     else if (r < 0) fprintf(stderr, "pkg: %s: initial preferences in %s left as they are\n", name, browser_prefs_dir(name));
 }
 

@@ -751,7 +751,7 @@ const char *hands_error_text(const char *error, const char *word, char *buf, siz
     const char *e = error ? error : "";
     const char *w = word && hands_id_ok(word) ? word : "";
     if (!strcmp(e, HANDS_ERR_OFF)) snprintf(buf, n, "Hands is off. Ask the person to turn on Settings > AI > Hands for this session, then try again.");
-    else if (!strcmp(e, HANDS_ERR_ASKING)) snprintf(buf, n, "Waiting for the person to answer LordOS's prompt (This session / Deny) on their screen. Try again in a moment.");
+    else if (!strcmp(e, HANDS_ERR_ASKING)) snprintf(buf, n, "Waiting for the person to answer CollinS's prompt (This session / Deny) on their screen. Try again in a moment.");
     else if (!strcmp(e, HANDS_ERR_DENIED)) snprintf(buf, n, "The person denied access to this computer. Do not retry; ask them.");
     else if (!strcmp(e, HANDS_ERR_STOPPED)) snprintf(buf, n, "The person stopped the agent (Stop or Ctrl+Alt+Esc): Hands is paused. Do not retry; ask them what to do. Only they resume it: Resume on the notice at the top of their screen, or Settings > AI > Hands.");
     else if (!strcmp(e, HANDS_ERR_ACTIVE)) snprintf(buf, n, "user is active: the person is using the computer right now. Wait a few seconds and try again.");
@@ -768,11 +768,11 @@ const char *hands_error_text(const char *error, const char *word, char *buf, siz
     else if (!strcmp(e, HANDS_ERR_REFUSED) && !strcmp(w, "policy"))
         snprintf(buf, n, "Refused (policy): the level the person gave you doesn't allow this. Do not retry and do not look for another way to do it; tell the person what you needed (they set each agent's level in Settings > AI > Hands). One exception you may act on: at the level that asks the person, a terminal, a Linux app (except a web browser) or a virtual machine takes only typed text or keys that fit the prompt whole (one line of at most 160 bytes) - never a paste (keys, middle click, menu or a drag dropped there), a click on a terminal's menus, tabs or settings, or set_value there; type the text in short lines instead.");
     else if (!strcmp(e, HANDS_ERR_REFUSED) && !strcmp(w, "approval"))
-        snprintf(buf, n, "Refused (approval): LordOS asked the person to approve this action and the answer was not yes (they said no, or didn't answer in time). Nothing was done. Do not repeat it unless the person asks you to.");
+        snprintf(buf, n, "Refused (approval): CollinS asked the person to approve this action and the answer was not yes (they said no, or didn't answer in time). Nothing was done. Do not repeat it unless the person asks you to.");
     else if (!strcmp(e, HANDS_ERR_REFUSED) && !strcmp(w, "person-only"))
         snprintf(buf, n, "Refused (person-only): this place is the person's own at every level (Passwords, Settings > AI > Hands, a permission or password prompt; in the Store, installing, updating and removing an app, Android apps included, is only the person's to press). Nothing was done. Call handoff and tell the person which app and which button (Install, Update or Remove) are theirs to press, or what to do there.");
     else if (!strcmp(e, HANDS_ERR_REFUSED) && !strcmp(w, "android-off"))
-        snprintf(buf, n, "Refused (android-off): Android is stopped or paused, and starting or waking it is the person's (LordOS never runs that for an agent). Nothing was opened. Call handoff and ask the person to open this app once from the launcher or the Dock; when its window is there, go on.");
+        snprintf(buf, n, "Refused (android-off): Android is stopped or paused, and starting or waking it is the person's (CollinS never runs that for an agent). Nothing was opened. Call handoff and ask the person to open this app once from the launcher or the Dock; when its window is there, go on.");
     else if (!strcmp(e, HANDS_ERR_REFUSED) && !strcmp(w, "stale-ref"))
         snprintf(buf, n, "Refused (stale-ref): that control is gone or changed since you read the window. Nothing was pressed. Read the window again for fresh refs.");
     else if (!strcmp(e, HANDS_ERR_REFUSED) && !strcmp(w, "obscured"))
@@ -783,16 +783,16 @@ const char *hands_error_text(const char *error, const char *word, char *buf, siz
         snprintf(buf, n, "Refused (not-editable): this control has no value an agent can set this way (it isn't a field, a switch, a list or a slider, the value doesn't fit it, or it is busy). Nothing was changed. Click it instead, or read the window again.");
     else if (!strcmp(e, HANDS_ERR_REFUSED) && !strcmp(w, "hidden-from-agent"))
         snprintf(buf, n, "Refused (hidden-from-agent): a person-only surface. Call handoff (with grant: true if you need to prepare that window; for a person-only app or Settings page you can't open, with app: and grant: true, so the person's press opens it and lends it to you) instead of giving up.");
-    else if (!strcmp(e, HANDS_ERR_REFUSED)) snprintf(buf, n, "Refused (%s): LordOS never lets an agent reach that place or field.", w[0] ? w : "refused");
+    else if (!strcmp(e, HANDS_ERR_REFUSED)) snprintf(buf, n, "Refused (%s): CollinS never lets an agent reach that place or field.", w[0] ? w : "refused");
     else if (!strcmp(e, HANDS_ERR_RATE)) snprintf(buf, n, "Too many actions: slow down and try again in a second.");
     else if (!strcmp(e, HANDS_ERR_NOTFOUND)) snprintf(buf, n, "Not found: the window or ref is gone. Read the window again for fresh refs.");
-    else if (!strcmp(e, HANDS_ERR_ACCESS)) snprintf(buf, n, "Access denied: LordOS serves only programs of the person's own account.");
+    else if (!strcmp(e, HANDS_ERR_ACCESS)) snprintf(buf, n, "Access denied: CollinS serves only programs of the person's own account.");
     else if (!strcmp(e, HANDS_ERR_ARGS)) snprintf(buf, n, "Invalid arguments.");
     else if (!strcmp(e, HANDS_ERR_TURN)) snprintf(buf, n, "It is the person's turn (handoff): wait until it ends; nothing can be read or done meanwhile.");
     else if (!strcmp(e, HANDS_ERR_BUSY)) snprintf(buf, n, "Busy: another agent's action is in progress, or too many agents are connected. Try again in a moment.");
     else if (!strcmp(e, "org.freedesktop.DBus.Error.ServiceUnknown") || !strcmp(e, "org.freedesktop.DBus.Error.NameHasNoOwner") ||
              !strcmp(e, "org.freedesktop.DBus.Error.UnknownObject") || !strcmp(e, "org.freedesktop.DBus.Error.UnknownMethod"))
-        snprintf(buf, n, "No LordOS session answers on this bus (is this LordOS, and is the desktop running?).");
+        snprintf(buf, n, "No CollinS session answers on this bus (is this CollinS, and is the desktop running?).");
     else snprintf(buf, n, "The action failed.");
     return buf;
 }

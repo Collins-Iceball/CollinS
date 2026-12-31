@@ -467,8 +467,8 @@ const full = (o) => A.runAlmaHands({ nonce: '9', apps: APPS, lang: 'es', ...o })
   // (2026-12-04) while the question for a missing detail is offered, the tail asks first whether the order has it
   const FIRST = def('TAIL_FIRST'), TASK = def('TAIL_ASK');
   ok(FIRST.startsWith('\nFirst check the order:') && FIRST.includes('{"tool":"done","ask":"<your question>"}') && TASK.includes('"ask"'), 'the tail\'s words about asking are agent.c\'s');
-  for (const piece of ['\nThe order: ', '\nWhat LordOS says about the apps this order may need:', '\n- ', NEXT, ALL, ' Write "why" and "answer" in ']) ok(plain.includes(piece), `the tail's words are agent.c's: ${piece.trim().slice(0, 30)}`);
-  const NOTES = '\nWhat LordOS says about the apps this order may need:\n- notes: x';
+  for (const piece of ['\nThe order: ', '\nWhat CollinS says about the apps this order may need:', '\n- ', NEXT, ALL, ' Write "why" and "answer" in ']) ok(plain.includes(piece), `the tail's words are agent.c's: ${piece.trim().slice(0, 30)}`);
+  const NOTES = '\nWhat CollinS says about the apps this order may need:\n- notes: x';
   eq(tailOf([{ said: '{"tool":"windows"}', data: 'd' }]), `\nThe order: o${NOTES}${FIRST} Write "why" and "answer" in Spanish.`, 'the tail after a look: the order again, the notes, the question (first: does the order say everything), the language');
   eq(tailOf([{ said: '{"tool":"open_app","app":"notes"}', data: 'd' }]), `\nThe order: o${NOTES}${ALL}${TASK} Write "why" and "answer" in Spanish.`, 'the tail after an app was opened: is that all, and the question may still be asked');
   { const m = A.messagesFor('o', [{ said: '{"tool":"windows"}', data: 'd' }], '1', 'readonly', { lang: 'es', guide: [] }), q = A.messagesFor('o', [{ said: '{"tool":"windows"}', data: 'd' }], '1', 'approve', { lang: 'es', guide: [], look: true });

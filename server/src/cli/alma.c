@@ -313,7 +313,7 @@ int main(int argc, char **argv) {
     int verb = alma_verb(argv[1]);
     int rc;
     if (verb == ALMA_HELP) rc = cmd_help(stdout);
-    else if (verb == ALMA_VERSION) { puts("alma (LordOS)"); rc = EX_OK; }
+    else if (verb == ALMA_VERSION) { puts("alma (CollinS)"); rc = EX_OK; }
     else if (verb == ALMA_STATUS) rc = argc > 2 ? (ERR("err.usage", "word", argv[2], NULL), EX_USAGE) : cmd_status();
     else if (verb == ALMA_TRANSLATE) {
         char code[16];

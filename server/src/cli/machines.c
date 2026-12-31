@@ -2447,11 +2447,11 @@ static void mcp_text(const char *id, const char *t, int is_error) { mcp_result(i
 
 static const char MCP_TOOLS[] =
     "{\"tools\":["
-    "{\"name\":\"list_machines\",\"description\":\"The person's machines in LordOS Machines: name, system, state, and whether automation is on (only those can be acted on).\","
+    "{\"name\":\"list_machines\",\"description\":\"The person's machines in CollinS Machines: name, system, state, and whether automation is on (only those can be acted on).\","
     "\"inputSchema\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},"
     "{\"name\":\"machine_status\",\"description\":\"One machine's state, resources and network.\","
     "\"inputSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"}},\"required\":[\"name\"],\"additionalProperties\":false}},"
-    "{\"name\":\"start_machine\",\"description\":\"Starts a machine without a window (through the person's LordOS session when it runs).\","
+    "{\"name\":\"start_machine\",\"description\":\"Starts a machine without a window (through the person's CollinS session when it runs).\","
     "\"inputSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"}},\"required\":[\"name\"],\"additionalProperties\":false}},"
     "{\"name\":\"stop_machine\",\"description\":\"Shuts a machine down (the guest is asked first, as Shut Down does).\","
     "\"inputSchema\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"}},\"required\":[\"name\"],\"additionalProperties\":false}},"

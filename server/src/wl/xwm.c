@@ -656,7 +656,7 @@ static void clip_sync(void) {
                 set_owner_at(X.wmwin, sel_atom(k), s->changed);
                 s->owned = 1;
                 s->owned_gen = g;
-                if (X.debug) fprintf(stderr, "xwm: %s offered to X (LordOS's selection)\n", k ? "PRIMARY" : "CLIPBOARD");
+                if (X.debug) fprintf(stderr, "xwm: %s offered to X (CollinS's selection)\n", k ? "PRIMARY" : "CLIPBOARD");
             }
         } else if (s->owned && (!X.focus || !lord_has(k))) {
             set_owner_at(0, sel_atom(k), s->changed);
@@ -1311,7 +1311,7 @@ static void xi_trust_reply(const uint8_t *r, size_t n, uint32_t gen, uint32_t b)
     xi_owner_of(&XI.enter, XI.enter.win, r, n);
     XI.known = r != NULL;
     if (!XI.started) return;
-    if (X.debug) fprintf(stderr, "xwm: X drag from 0x%x: its files %s\n", XI.src, XI.enter.trusted ? "may reach LordOS" : "don't reach LordOS");
+    if (X.debug) fprintf(stderr, "xwm: X drag from 0x%x: its files %s\n", XI.src, XI.enter.trusted ? "may reach CollinS" : "don't reach CollinS");
     wlx_xdrag_trust(XI.enter.trusted);
 }
 

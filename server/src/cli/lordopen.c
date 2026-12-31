@@ -131,7 +131,7 @@ static int open_one(const char *path, int i) {
     if (r != 1) { close(fd); fprintf(stderr, "lord-open: the session bus refused to listen\n"); return 2; }
     /* the portal's own connection: the request goes to it, and only its Response counts */
     char owner[256];
-    if (portal_owner(owner, sizeof owner)) { close(fd); fprintf(stderr, "lord-open: no desktop portal on the session bus (is a LordOS session running?)\n"); return 2; }
+    if (portal_owner(owner, sizeof owner)) { close(fd); fprintf(stderr, "lord-open: no desktop portal on the session bus (is a CollinS session running?)\n"); return 2; }
 
     dw_init(&b);
     dw_str(&b, "");                         /* no parent window: the question, if any, is the system's */
@@ -175,7 +175,7 @@ static int open_one(const char *path, int i) {
         }
         if (k < 0) break;
     }
-    fprintf(stderr, "lord-open: %s: no answer from the desktop%s\n", path, replied ? "" : " (is a LordOS session running?)");
+    fprintf(stderr, "lord-open: %s: no answer from the desktop%s\n", path, replied ? "" : " (is a CollinS session running?)");
     return 2;
 }
 
@@ -183,7 +183,7 @@ int main(int argc, char **argv) {
     if (argc < 2 || !strcmp(argv[1], "--help") || !strcmp(argv[1], "-h")) {
         fprintf(argc < 2 ? stderr : stdout,
                 "usage: lord-open FILE-OR-FILE-URI...\n"
-                "Opens local files and folders the way LordOS opens them (the session's portal, OpenURI).\n");
+                "Opens local files and folders the way CollinS opens them (the session's portal, OpenURI).\n");
         return argc < 2 ? 2 : 0;
     }
     if (argc - 1 > MAX_ITEMS) { fprintf(stderr, "lord-open: at most %d items at a time\n", MAX_ITEMS); return 2; }

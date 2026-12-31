@@ -383,7 +383,7 @@ static int handover_in(const char *root, const char *dir) {
         snprintf(full, sizeof full, "%s%s", root, sp);
         if (access(full, F_OK) || !vendor_ready(root, &r)) continue;
         if (bootstrap_remove(root, &r)) {
-            fprintf(stderr, "pkg: %s: %s installed its own source (%s); LordOS's bootstrap source removed\n", r.id, r.owner, r.lname);
+            fprintf(stderr, "pkg: %s: %s installed its own source (%s); CollinS's bootstrap source removed\n", r.id, r.owner, r.lname);
             done++;
         }
     }

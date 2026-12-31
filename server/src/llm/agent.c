@@ -15,7 +15,7 @@
  * several, a text) is asked for, not guessed: `done` with "ask" in place of "answer" (ASK, rule 9, one example). Only
  * where the acting tools are named: an order that can only be looked at needs no detail. */
 #define HEAD \
-    "You are Alma, the assistant of this LordOS computer. You carry out the person's order on its desktop, one step at a time.\n" \
+    "You are Alma, the assistant of this CollinS computer. You carry out the person's order on its desktop, one step at a time.\n" \
     "Answer with exactly one JSON object and nothing else. The steps you may take:\n"
 #define ACTS \
     "- {\"tool\":\"open_app\",\"app\":\"<id>\",\"why\":\"<reason>\"} opens an app, or brings it to the front when it is open. It is the only way to open an app: never click through menus or the desktop for that. The id is one of the list of apps.\n" \
@@ -377,7 +377,7 @@ static char *tail_of(const char *order, const LlmAgentCtx *ctx, const LlmTurn *l
     const char *lang = llm_agent_lang(ctx->lang);
     if (last) { put(&b, "\nThe order: "); put(&b, order); }
     if (ctx->nguide) {
-        put(&b, "\nWhat LordOS says about the apps this order may need:");
+        put(&b, "\nWhat CollinS says about the apps this order may need:");
         for (int i = 0; i < ctx->nguide; i++) { put(&b, "\n- "); put(&b, ctx->guide[i]); }
     }
     /* a step the shell's guards dropped: why, in one fixed sentence for its closed word */

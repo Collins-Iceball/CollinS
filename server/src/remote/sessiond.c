@@ -844,7 +844,7 @@ static void first_frame(void) {
     clock_gettime(CLOCK_BOOTTIME, &bt);
     double secs = bt.tv_sec + bt.tv_nsec / 1e9;
     const char *what = !has_monitor ? "none" : shown == 'u' ? "session" : "login";   /* autologin, login screen, no monitor */
-    sd_log("first frame on the monitor %.3f s after the kernel started (LordOS %s%s%s, build %s, %s): the boot splash can go",
+    sd_log("first frame on the monitor %.3f s after the kernel started (CollinS %s%s%s, build %s, %s): the boot splash can go",
            secs, LORD_VERSION, LORD_CHANNEL[0] ? "-" : "", LORD_CHANNEL, LORD_BUILD, what);
     /* LordBench's boot time test: this boot's number, and another restart if any are left */
     BootTest b, after;
@@ -902,7 +902,7 @@ static void tell_no_display(void) {
     ioctl(t, KDSETMODE, KD_TEXT);
     static const char msg[] =
         "\033[2J\033[H\r\n"
-        "  LordOS could not show its desktop: no display device with kernel\r\n"
+        "  CollinS could not show its desktop: no display device with kernel\r\n"
         "  modesetting (KMS) was found.\r\n\r\n"
         "  In a virtual machine, choose another display device: VirtIO GPU,\r\n"
         "  standard VGA or SVGA. On a PC, check that the graphics card has a\r\n"

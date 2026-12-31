@@ -272,7 +272,7 @@ char *compose_build(const char *full_name, const char *email, const JVal *m, con
     /* threading headers: ids only (no line breaks smuggled in) */
     if (irt && *irt && !strpbrk(irt, "\r\n")) jb_printf(&b, "In-Reply-To: %.*s\r\n", 998, irt);
     if (refs && *refs && !strpbrk(refs, "\r\n")) jb_printf(&b, "References: %.*s\r\n", 3000, refs);
-    jb_raw(&b, "MIME-Version: 1.0\r\nX-Mailer: LordOS Mail\r\n");
+    jb_raw(&b, "MIME-Version: 1.0\r\nX-Mailer: CollinS Mail\r\n");
     if (!json_bool(m, "autoReply", 0)) options_hdrs(&b, email, m);
     /* (stage 6) an automatic reply says so (RFC 3834), so the other side's software doesn't answer it */
     if (json_bool(m, "autoReply", 0)) jb_raw(&b, "Auto-Submitted: auto-replied\r\nX-Auto-Response-Suppress: All\r\n");

@@ -22,7 +22,7 @@ typedef struct {
     char shell[32];                     /* the login shell's name */
     char session[24];                   /* "Wayland", "X11", "" */
     char desktop[64];                   /* the LordOS desktop in use (settings.json "theme" → its theme.json "name") */
-    char terminal[64];                  /* "LordOS Terminal", $TERM_PROGRAM, "SSH", "Linux console" or the parent's name */
+    char terminal[64];                  /* "CollinS Terminal", $TERM_PROGRAM, "SSH", "Linux console" or the parent's name */
     char xwayland[32];                  /* Xwayland's version when it runs for this user ("" not running) */
     char ip[192];                       /* the default route's interface and its addresses; empty with --share */
     char locale[96];                    /* LANG and the LordOS interface language */

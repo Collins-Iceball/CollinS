@@ -503,7 +503,7 @@ static int last_main(void) {
     char path[PATH_MAX];
     size_t len = 0;
     char *j = tk_cache_path(path, sizeof path, environ) ? NULL : tk_read_saved(path, &len);
-    if (!j) { puts("no saved result (run lordos-testbench --toolkits in the LordOS Terminal)"); return 0; }
+    if (!j) { puts("no saved result (run lordos-testbench --toolkits in the CollinS Terminal)"); return 0; }
     struct timespec ts;
     clock_gettime(CLOCK_REALTIME, &ts);
     tk_last_summary(stdout, j, len, (long long)ts.tv_sec * 1000 + ts.tv_nsec / 1000000);   /* "unreadable" is an answer too */

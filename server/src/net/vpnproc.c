@@ -634,12 +634,12 @@ static int forti_saml_wait(Run *r, const char *url, char *id, size_t idn) {
     admin_event("net vpn %s sso %s", r->name, url);
     double end = mono() + FORTI_SSO_WAIT;
     static const char ok_page[] =
-        "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>LordOS</title></head>"
+        "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>CollinS</title></head>"
         "<body style=\"font-family:sans-serif;margin:3em\"><h2>Signed in</h2>"
-        "<p>LordOS is connecting the VPN. You can close this page.</p></body></html>";
+        "<p>CollinS is connecting the VPN. You can close this page.</p></body></html>";
     static const char bad_page[] =
-        "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>LordOS</title></head>"
-        "<body style=\"font-family:sans-serif;margin:3em\"><p>LordOS could not read this sign-in reply.</p></body></html>";
+        "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>CollinS</title></head>"
+        "<body style=\"font-family:sans-serif;margin:3em\"><p>CollinS could not read this sign-in reply.</p></body></html>";
     while (!vpn_stop) {
         if (mono() > end) { lerr_set(r->last, sizeof r->last, "vpn.fortiSsoTimeout", "min", lerr_int(FORTI_SSO_WAIT / 60), NULL); break; }
         struct pollfd pf = { fd, POLLIN, 0 };

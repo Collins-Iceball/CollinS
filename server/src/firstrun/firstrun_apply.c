@@ -651,7 +651,7 @@ int main(int argc, char **argv) {
         fr_free(&fr);
         return 1;
     }
-    say("applying %s (written by the LordOS Imager)", file);
+    say("applying %s (written by the CollinS Imager)", file);
     apply_hostname(&fr);
     apply_locale(&fr);
     apply_wifi_country(&fr);

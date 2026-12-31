@@ -154,7 +154,7 @@ finish
 # ---- 6. built for another lordos ----
 S=$D/six; setup "$S" 1; pkg_manifest "$S" 0.8.9.6.2 ""
 case_run "$S" "$S/themes/default/theme.bundle.js"
-check "6: $P refused: built for another LordOS" has "REFUSED themes/$P/theme.bundle.js: lordos-themes 0.8.9.6.2 was built for LordOS 0.8.9.6.2, not 0.8.9.6.3"
+check "6: $P refused: built for another LordOS" has "REFUSED themes/$P/theme.bundle.js: lordos-themes 0.8.9.6.2 was built for CollinS 0.8.9.6.2, not 0.8.9.6.3"
 check "6: use($P) answers false" has "THEME flow asks for $P: false"
 finish
 

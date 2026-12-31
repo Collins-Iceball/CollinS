@@ -277,7 +277,7 @@ unsigned long long fetch_status_rss(const char *status) {
 void fetch_terminal_pick(const char *term_program, const char *term_version, int ssh, const char *tty,
                          const char *const *ancestors, int nanc, char *out, size_t n) {
     out[0] = 0;
-    if (term_program && !strcmp(term_program, "LordTerminal")) snprintf(out, n, "LordOS Terminal");
+    if (term_program && !strcmp(term_program, "LordTerminal")) snprintf(out, n, "CollinS Terminal");
     else if (term_program && *term_program)
         snprintf(out, n, "%.40s%s%.16s", term_program, term_version && *term_version ? " " : "", term_version ? term_version : "");
     else if (ssh) snprintf(out, n, "SSH");
@@ -538,7 +538,7 @@ char *fetch_render(const SysReport *r, const FetchLive *l, FetchColor c) {
     int n = 0;
     char v[256], a[96], b2[96];
 
-    snprintf(v, sizeof v, "LordOS %s%s%s%s", r->sw.lordos, r->sw.os[0] ? " (" : "", r->sw.os, r->sw.os[0] ? ")" : "");
+    snprintf(v, sizeof v, "CollinS %s%s%s%s", r->sw.lordos, r->sw.os[0] ? " (" : "", r->sw.os, r->sw.os[0] ? ")" : "");
     n = add(ls, n, "OS", v);
     const SrMachine *m = &r->machine;
     snprintf(v, sizeof v, "%s%s%s", m->vendor, m->vendor[0] && m->product[0] ? " " : "", m->product);

@@ -46,7 +46,7 @@ typedef struct {
     char version[32];
     char sha256[65];                    /* of theme.js */
     unsigned caps;
-    int trusted;                        /* the person confirmed "This theme isn't from LordOS…" */
+    int trusted;                        /* the person confirmed "This theme isn't from CollinS…" */
     int crashes;                        /* sessions that ended while it ran, in a row (reset after a healthy minute) */
     char failed[256];                   /* why the watchdog took it off (empty: not failed) */
     long long installed;                /* unix time */
