@@ -129,9 +129,9 @@ export const dock = {
 // right-to-left language.
 export const DOCK_DEFAULTS = {
   dockPosition: 'bottom',     // 'bottom' | 'left' | 'right' (Flow theme)
-  dockSize: 54,               // px of each icon (20–80: DOCK_SIZE_MIN/MAX in dockmodel.js)
+  dockSize: 46,               // px of each icon (20–80: DOCK_SIZE_MIN/MAX in dockmodel.js)
   dockMagnify: true,          // magnification
-  dockMagnifySize: 86,        // px of the largest icon when magnified (more than dockSize)
+  dockMagnifySize: 74,        // px of the largest icon when magnified (more than dockSize)
   dockAutohide: false,        // hides and comes back when the edge is touched
   dockIntellihide: false,     // with dockAutohide: hides only while a window covers it (dockmodel.js, #46)
   dockRecents: false,        // shows the most recently used apps that aren't pinned
@@ -206,13 +206,13 @@ export function useDockEntries(defaults = [], opts = {}) {
   const apps = useLauncherApps();
   // the browser links open in (sysopen.js) joins the defaults; looked up again only when the installed apps change.
   // A Dock the person arranged keeps its own list (fromSettings: settings.dockPinned)
-  const fresh = s.dockPinned == null;
+  const fresh = s.dockPinned == null && !opts.exact;   // exact: the theme's list and nothing added
   const browser = useMemo(() => {
     if (!fresh) return null;
     try { return defaultOpenerId('x-scheme-handler/https'); } catch (e) { return null; }
   }, [apps, fresh]);
-  let typedDefaults = [FIRST, ...defaults.map((d) => dockIdOf(d)).filter(Boolean)].filter((x, i, a) => a.indexOf(x) === i);
-  if (!typedDefaults.includes(LAUNCHER)) typedDefaults.splice(1, 0, LAUNCHER);
+  let typedDefaults = [...(opts.exact ? [] : [FIRST]), ...defaults.map((d) => dockIdOf(d)).filter(Boolean)].filter((x, i, a) => a.indexOf(x) === i);
+  if (!opts.exact && !typedDefaults.includes(LAUNCHER)) typedDefaults.splice(1, 0, LAUNCHER);
   typedDefaults = withDefaultBrowser(typedDefaults, browser);
   themeDefaults = typedDefaults;
   const byId = new Map(apps.map((a) => [a.id, a]));

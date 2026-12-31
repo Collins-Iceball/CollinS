@@ -73,6 +73,7 @@ rsync -a --no-owner --no-group --delete --exclude=/.git --exclude=/server/build 
 cat > "$B/root/inner.sh" <<'INNER'
 #!/bin/bash
 set -euo pipefail
+umask 022    # Ubuntu's 002 leaves built programs group-writable
 export DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 HOME=/root PATH=/usr/sbin:/usr/bin:/sbin:/bin
 
 cat > /etc/apt/sources.list <<EOF

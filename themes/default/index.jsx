@@ -29,7 +29,8 @@ import { Menu, menuHasKeys } from './components/Menu.jsx';
 
 const MENU_H = 28;
 // The defaults: Files first and the app launcher after it; the Trash is always last (sdk/dockmodel.js).
-const DOCK_ORDER = ['files', DOCK_LAUNCHER, 'terminal', 'calculator', 'settings', 'about'];
+// CollinS Dock: the Apps button, then only these, in this order (the Trash is drawn after them).
+const DOCK_ORDER = [DOCK_LAUNCHER, 'desktop:firefox-esr', 'desktop:net.lutris.Lutris', 'desktop:vlc', 'files', 'about', 'store', 'monitor', 'settings'];
 
 // Area for windows: below the menu bar and without the Dock's side (unless it hides, always or only under windows),
 // so maximized and new windows don't end up under the Dock.
@@ -94,7 +95,7 @@ function SnapPreview({ t }) {
 }
 
 // Pinned by default (the user changes the Dock by dragging and with «Keep in Dock»: settings.dockPinned).
-const DOCK_DEFAULT = [...DOCK_ORDER, ...apps.filter((a) => a.dock && !DOCK_ORDER.includes(a.id)).map((a) => a.id)];
+const DOCK_DEFAULT = DOCK_ORDER;
 
 // Minimize effect: a window that was just minimized stays drawn for MIN_MS, shrinking towards the
 // Dock (transform: scale, painted from a cached raster by lord-server; layout doesn't change). With Reduce motion
@@ -217,7 +218,7 @@ function App() {
   // is a Dock item too (it moves, but can't be removed).
   // inside a Machines guest in apps mode (sdk/guestwin.js) only the windows are drawn: the host shows them one by one
   const ga = useStore(guestAppsMode);
-  const entries = useDockEntries(DOCK_DEFAULT, { recents: dp.dockRecents ? 3 : 0, launcher: { Icon: LaunchpadIcon, onOpen: () => setLaunchpad(true) } });
+  const entries = useDockEntries(DOCK_DEFAULT, { recents: dp.dockRecents ? 3 : 0, exact: true, launcher: { Icon: LaunchpadIcon, onOpen: () => setLaunchpad(true) } });
   const byId = new Map(entries.map((e) => [e.id, e]));
   // (GitHub #314) minimized windows in their own section of the Dock, when Settings → Desktop & Dock asks for it
   const minimized = minimizedSection(entries, dp.dockMinimized).map((m) => {
