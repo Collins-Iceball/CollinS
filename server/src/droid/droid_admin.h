@@ -18,7 +18,7 @@
  *                                     child as nobody, checked the same way, renamed into place only when it matches
  *                                                                                                         admin, fork
  *   android-start [gpu=renderD<n>] [mic=on]  X3, X28  loads X1's modules if needed, then
- *                                     /usr/lib/lordos/bin/lord-droid start --multiwin [--gpu renderD<n>] [--mic] <the
+ *                                     /usr/lib/collins/bin/lord-droid start --multiwin [--gpu renderD<n>] [--mic] <the
  *                                     session's uid>; the microphone is off unless the person's saved choice says on;
  *                                     a running but frozen Android is thawed instead                      anyone, fork
  *   android-mic on|off           X28  lord-droid mic-on|mic-off <uid>: the person's microphone switch for Android
@@ -60,7 +60,7 @@ extern uint64_t droida_test_avail;                          /* the free space im
 #define DROIDA_RUN       "/run/lordos-android"               /* lord-droid's DROID_RUNDIR: <uid>/state */
 #endif
 #ifndef DROIDA_PROG
-#define DROIDA_PROG      "/usr/lib/lordos/bin/lord-droid"
+#define DROIDA_PROG      "/usr/lib/collins/bin/lord-droid"
 #endif
 #ifndef DROIDA_MODPROBE
 #define DROIDA_MODPROBE  "/usr/sbin/modprobe"

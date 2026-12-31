@@ -6,7 +6,7 @@
  * apps in assets/sysapps — is listed with its size and SHA-256 in <root>/code-manifest.json, and
  * that file is signed with the LordOS release key (Ed25519) in <root>/code-manifest.sig (base64 of
  * the 64-byte signature over the exact bytes of the manifest). <root> is the folder that holds
- * assets/ and themes/ (/usr/lib/lordos when installed).
+ * assets/ and themes/ (/usr/lib/collins when installed).
  *
  * lord-server checks the signature at the start of each process, with the public key compiled in, and the hash
  * of every file before it runs it: codesig_load() reads the file from one descriptor (opened under

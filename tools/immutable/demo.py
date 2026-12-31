@@ -141,8 +141,8 @@ def main():
     try:
         note("1. first boot of the factory image")
         g.login()
-        for c in ["cat /usr/lib/lordos/immutable/VERSION",
-                  "/usr/lib/lordos/immutable/update --status",
+        for c in ["cat /usr/lib/collins/immutable/VERSION",
+                  "/usr/lib/collins/immutable/update --status",
                   "ls /efi > /dev/null; findmnt -lno TARGET,SOURCE,FSTYPE,OPTIONS | grep -E '^(/|/usr|/efi) ' | cut -c1-110",
                   "veritysetup status usr | sed -n '1,4p;/root hash/p'",
                   "touch /usr/bin/evil; echo exit=$?",
@@ -151,21 +151,21 @@ def main():
             g.run(c)
 
         note("2. signed update to version 2 (into slot B)")
-        g.run(f"/usr/lib/lordos/immutable/update {url}")
-        g.run("/usr/lib/lordos/immutable/update --status")
+        g.run(f"/usr/lib/collins/immutable/update {url}")
+        g.run("/usr/lib/collins/immutable/update --status")
         g.reboot()
         g.login()
         note("booted after the update")
-        for c in ["cat /usr/lib/lordos/immutable/VERSION",
+        for c in ["cat /usr/lib/collins/immutable/VERSION",
                   "cat /etc/lordos-demo.conf /home/demo/notes.txt",
                   "systemctl is-active lordos-health systemd-bless-boot; journalctl -b -u systemd-bless-boot -o cat | tail -3",
-                  "/usr/lib/lordos/immutable/update --status"]:
+                  "/usr/lib/collins/immutable/update --status"]:
             g.run(c)
 
         note("3. a broken release: version 3 (fails its health check) into slot A")
         publish(1, 2, 3)
-        g.run(f"/usr/lib/lordos/immutable/update {url}")
-        g.run("/usr/lib/lordos/immutable/update --status")
+        g.run(f"/usr/lib/collins/immutable/update {url}")
+        g.run("/usr/lib/collins/immutable/update --status")
         g.reboot()
         for attempt in (1, 2, 3):
             g.expect(rb"lordos: this version failed its health check", 240)
@@ -173,19 +173,19 @@ def main():
             g.expect(rb"Command line: usrhash=", 120)
         g.login(300)
         note("booted on its own after the failed attempts")
-        for c in ["cat /usr/lib/lordos/immutable/VERSION",
-                  "/usr/lib/lordos/immutable/update --status",
+        for c in ["cat /usr/lib/collins/immutable/VERSION",
+                  "/usr/lib/collins/immutable/update --status",
                   "cat /etc/lordos-demo.conf /home/demo/notes.txt",
                   "journalctl -b -1 -u lordos-health -o cat --no-pager | grep health-check",
                   "journalctl --list-boots --no-pager | tail -5",
-                  f"/usr/lib/lordos/immutable/update {url}"]:
+                  f"/usr/lib/collins/immutable/update {url}"]:
             g.run(c)
 
         note("3b. a hostile mirror: SHA256SUMS changed on the server (a version 9 added) without the key")
         sums = os.path.join(OUT, "updates", "SHA256SUMS")
         subprocess.run(["sudo", "sh", "-c", f"echo '{'0' * 64}  lordos_9.efi' >> {sums}"], check=True)
-        g.run(f"/usr/lib/lordos/immutable/update {url}; echo exit=$?")
-        g.run("/usr/lib/lordos/immutable/update --status")
+        g.run(f"/usr/lib/collins/immutable/update {url}; echo exit=$?")
+        g.run("/usr/lib/collins/immutable/update --status")
         publish(1, 2, 3)
 
         note("4. tampering: corrupt 8 MiB of the running /usr slot's blocks underneath dm-verity")

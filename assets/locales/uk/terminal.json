@@ -282,7 +282,7 @@
   "prefs.file.profiles": "Профілі",
   "prefs.file.import": "Імпортувати профілі…",
   "prefs.file.export": "Експортувати профілі…",
-  "prefs.file.backupsNote": "Імпорт приймає експорт JSON із LordTerminal і профілі чи налаштування іншого емулятора термінала (.plist, .itermcolors); імпортоване записується у файл конфігурації.",
+  "prefs.file.backupsNote": "Імпорт приймає експорт JSON із CollinSTerminal і профілі чи налаштування іншого емулятора термінала (.plist, .itermcolors); імпортоване записується у файл конфігурації.",
   "prefs.file.chooseTitle": "Де зберігати конфігурацію Термінала",
   "prefs.file.exportTitle": "Експорт профілів Термінала",
   "prefs.file.askMove": "Перемістити поточну конфігурацію в цей файл? Відтепер кожна зміна зберігатиметься тут.",

@@ -8,7 +8,7 @@
 #
 # Prints only the path of the package on standard output. Contents, the file tools/iso/mkdeb.sh installed for Databases
 # until 0.8.9.6.2, nothing else:
-#   /usr/lib/lordos/bin/lord-sql      one connection per process, in its sandbox (docs/DATABASES.md; it links OpenSSL)
+#   /usr/lib/collins/bin/lord-sql      one connection per process, in its sandbox (docs/DATABASES.md; it links OpenSSL)
 #   /usr/share/doc/lordos-databases/  copyright, changelog
 #
 # The Databases app (apps/databases) is in every desktop's bundle, verified with lordos's code-manifest.json: this
@@ -37,7 +37,7 @@ STAMP=$(TZ=UTC date -u -d "@$EPOCH" +%Y%m%d%H%M.%S 2>/dev/null || TZ=UTC date -u
 
 PKG=$(mktemp -d)
 trap 'rm -rf "$PKG"' EXIT
-L="$PKG/usr/lib/lordos"
+L="$PKG/usr/lib/collins"
 D="$PKG/usr/share/doc/lordos-databases"
 install -d "$L/bin" "$D" "$PKG/DEBIAN"
 install -m 755 server/build/lord-sql "$L/bin/lord-sql"

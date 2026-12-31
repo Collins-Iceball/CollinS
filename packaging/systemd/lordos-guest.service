@@ -9,7 +9,7 @@ Description=LordOS Machines guest agent (clipboard, apps mode)
 ConditionPathExists=/dev/virtio-ports/org.lordos.agent
 
 [Service]
-ExecStart=/usr/lib/lordos/guest/lordos-guest
+ExecStart=/usr/lib/collins/guest/lordos-guest
 Restart=on-failure
 RestartSec=3
 

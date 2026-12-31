@@ -9,9 +9,9 @@ Conflicts=shutdown.target
 
 [Service]
 Type=simple
-ExecStart=/usr/lib/lordos/bin/lord-fand
+ExecStart=/usr/lib/collins/bin/lord-fand
 # after a stop or a crash the fans go back to the kernel (trip points) or the firmware
-ExecStopPost=/usr/lib/lordos/bin/lord-fand --restore
+ExecStopPost=/usr/lib/collins/bin/lord-fand --restore
 Restart=always
 RestartSec=1
 StandardOutput=journal

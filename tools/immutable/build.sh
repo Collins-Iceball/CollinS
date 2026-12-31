@@ -8,7 +8,7 @@
 #   usr slot B + its dm-verity hash partition     (empty until the first update)
 #   root (ext4): /etc, /var, /home — the only writable part, kept across updates
 # and the update artifacts (usr image, verity hash, UKI, signed SHA256SUMS) that
-# /usr/lib/lordos/immutable/update installs into the other slot.
+# /usr/lib/collins/immutable/update installs into the other slot.
 #
 # The payload is a minimal Debian 13 with systemd, NOT the LordOS desktop yet (see docs/IMMUTABLE.md,
 # "The prototype"). Updates are signed with a throwaway test key made in the work folder, never with
@@ -109,8 +109,8 @@ EOF
     printf 'PARTLABEL=lordos-esp /efi vfat umask=0077,x-systemd.automount 0 2\n' > "$BASE/etc/fstab"
 
     # LordOS's pieces: updater, health check (boot assessment), the update key
-    install -D -m 0755 "$HERE/files/update" "$BASE/usr/lib/lordos/immutable/update"
-    install -D -m 0755 "$HERE/files/health-check" "$BASE/usr/lib/lordos/immutable/health-check"
+    install -D -m 0755 "$HERE/files/update" "$BASE/usr/lib/collins/immutable/update"
+    install -D -m 0755 "$HERE/files/health-check" "$BASE/usr/lib/collins/immutable/health-check"
     install -D -m 0644 "$HERE/files/lordos-health.service" "$BASE/usr/lib/systemd/system/lordos-health.service"
     install -D -m 0644 "$HERE/files/lordos-health-failed.service" "$BASE/usr/lib/systemd/system/lordos-health-failed.service"
     install -D -m 0644 "$KEYS/update-keyring.gpg" "$BASE/usr/share/lordos/immutable/update-keyring.gpg"
@@ -148,8 +148,8 @@ cmd_release() {
     sed -i '/^IMAGE_ID=/d;/^IMAGE_VERSION=/d' "$T/usr/lib/os-release"
     printf 'IMAGE_ID=lordos-immutable\nIMAGE_VERSION=%s\n' "$V" >> "$T/usr/lib/os-release"
     printf 'LordOS immutable prototype, image version %s, built %s\n' "$V" "$(date -u +%FT%TZ)" \
-        > "$T/usr/lib/lordos/immutable/VERSION"
-    if [ "$BAD" = bad ]; then : > "$T/usr/lib/lordos/immutable/simulate-broken-release"; fi
+        > "$T/usr/lib/collins/immutable/VERSION"
+    if [ "$BAD" = bad ]; then : > "$T/usr/lib/collins/immutable/simulate-broken-release"; fi
 
     # read-only EROFS (lz4hc: fast to decompress on low-end CPUs), fixed timestamps and UUID so the
     # same tree gives the same bytes

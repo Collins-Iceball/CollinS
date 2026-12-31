@@ -282,7 +282,7 @@
   "prefs.file.profiles": "Profile",
   "prefs.file.import": "Importuj profile…",
   "prefs.file.export": "Eksportuj profile…",
-  "prefs.file.backupsNote": "Import przyjmuje eksport JSON z LordTerminal oraz profile lub preferencje innego emulatora terminala (.plist, .itermcolors); zaimportowane dane są zapisywane w pliku konfiguracji.",
+  "prefs.file.backupsNote": "Import przyjmuje eksport JSON z CollinSTerminal oraz profile lub preferencje innego emulatora terminala (.plist, .itermcolors); zaimportowane dane są zapisywane w pliku konfiguracji.",
   "prefs.file.chooseTitle": "Gdzie przechowywać konfigurację Terminala",
   "prefs.file.exportTitle": "Eksportuj profile Terminala",
   "prefs.file.askMove": "Przenieść obecną konfigurację do tego pliku? Od teraz każda zmiana będzie zapisywana tutaj.",

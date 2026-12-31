@@ -42,7 +42,7 @@ int vmgpu_memlock_arg(const char *arg, size_t len, long *mb);
 int vmgpu_pid_arg(const char *arg, size_t len, int *pid);
 
 /* our GVT-g GOP option ROM (firmware/gvt-gop), from the signed package */
-#define VMGPU_ROM "/usr/lib/lordos/firmware/lordos-gvt-gop.rom"
+#define VMGPU_ROM "/usr/lib/collins/firmware/lordos-gvt-gop.rom"
 
 typedef struct {
     char name[VMGPU_TYPE_MAX + 1];      /* "i915-GVTg_V5_4" (the folder's name) */

@@ -1,6 +1,6 @@
 /* lordosmcp.c — lordos-mcp: an MCP server (stdio) that lets an AI agent (Claude Code, later Alma's own agent) use the
  * LordOS desktop, as Claude in Chrome lets it use a browser (docs/HANDS.md). Approved by the maintainer on 2026-11-26.
- * Installed as /usr/lib/lordos/bin/lordos-mcp, /usr/bin/lordos-mcp a link to it.
+ * Installed as /usr/lib/collins/bin/lordos-mcp, /usr/bin/lordos-mcp a link to it.
  *
  *   lordos-mcp                  the person's running session, over its session bus (org.lordos.Hands1): off until they
  *                               turn on Settings → AI → Hands, and LordOS asks them before the first action
@@ -947,7 +947,7 @@ static int write_file(const char *dir, const char *name, const char *text) {
     return fclose(f);
 }
 
-/* the first of a few places a file is, relative to the folder above lord-server's (installed: /usr/lib/lordos; built:
+/* the first of a few places a file is, relative to the folder above lord-server's (installed: /usr/lib/collins; built:
  * server/, whose ../ is the repository) */
 static int find_in(const char *root, const char *rel, char *out, size_t n) {
     const char *tries[] = { "%s/%s", "%s/../%s" };

@@ -325,7 +325,7 @@ void disk_act_mount(const AdminReq *r, const char *arg, size_t len) {
         int e = errno;
         rmdir(dir);
         /* Files offers the driver's package; APFS has none on an architecture without the item's marker */
-        if (e == ENODEV) { admin_err(!strcmp(fs, "apfs") && access("/usr/lib/lordos/disk-formats.apfs", F_OK) ? "disk.noDriverHere" : "disk.noDriver", "fs", fs, NULL); return; }
+        if (e == ENODEV) { admin_err(!strcmp(fs, "apfs") && access("/usr/lib/collins/disk-formats.apfs", F_OK) ? "disk.noDriverHere" : "disk.noDriver", "fs", fs, NULL); return; }
         admin_err("disk.mountFailed", "name", t.name, "errno", lerr_errno(e), NULL);
         return;
     }

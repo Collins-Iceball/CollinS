@@ -282,7 +282,7 @@
   "prefs.file.profiles": "Profiliai",
   "prefs.file.import": "Importuoti profilius…",
   "prefs.file.export": "Eksportuoti profilius…",
-  "prefs.file.backupsNote": "Importuoti galima LordTerminal JSON eksportą ir kito terminalo emuliatoriaus profilius ar nustatymus (.plist, .itermcolors); tai, ką importuojate, įrašoma į konfigūracijos failą.",
+  "prefs.file.backupsNote": "Importuoti galima CollinSTerminal JSON eksportą ir kito terminalo emuliatoriaus profilius ar nustatymus (.plist, .itermcolors); tai, ką importuojate, įrašoma į konfigūracijos failą.",
   "prefs.file.chooseTitle": "Kur laikyti Terminalo konfigūraciją",
   "prefs.file.exportTitle": "Eksportuoti Terminalo profilius",
   "prefs.file.askMove": "Perkelti dabartinę konfigūraciją į šį failą? Nuo šiol kiekvienas pakeitimas bus įrašomas čia.",

@@ -5,7 +5,7 @@
 #
 #   sh tools/vm/bare-metal-gates.sh [--lord-vm DIR] [--image FILE] [--work DIR] [--cycles N] [--out FILE]
 #
-#   --lord-vm DIR  folder with lord-vm (default: the installed one, /usr/lib/lordos/bin)
+#   --lord-vm DIR  folder with lord-vm (default: the installed one, /usr/lib/collins/bin)
 #   --image FILE   a Debian 13 "nocloud" amd64 qcow2 (default: downloaded from cloud.debian.org into the work
 #                  folder and checked against Debian's SHA512SUMS)
 #   --work DIR     where the machines are made; needs about 15 GB free on a real disk. On the live USB /var/tmp is
@@ -20,7 +20,7 @@
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 tests=$(cd "$here/../../server/tests" 2>/dev/null && pwd) || { echo "run it from the LordOS source tree (server/tests is missing)"; exit 2; }
-BIN=/usr/lib/lordos/bin IMG= WORK=/var/tmp N=100 OUT=
+BIN=/usr/lib/collins/bin IMG= WORK=/var/tmp N=100 OUT=
 while [ $# -gt 0 ]; do
     case $1 in
         --lord-vm) BIN=$2; shift 2 ;;

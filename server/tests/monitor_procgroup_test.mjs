@@ -28,9 +28,9 @@ const list = [
   P(2, 0, 'kthreadd', { uid: 0, user: 'root', prot: 'kernel', exe: '' }),
   P(3, 2, 'kworker/0:1', { uid: 0, user: 'root', prot: 'kernel', exe: '' }),
   P(400, 1, 'lord-sessiond', { uid: 0, user: 'root', prot: 'system' }),
-  P(500, 400, 'lord-server', { app: 'lordos', self: true, prot: 'session', exe: '/usr/lib/lordos/lord-server', rss: 300 * MB, cpu: 0.05 }),
-  P(510, 500, 'lord-media', { exe: '/usr/lib/lordos/lord-media', prot: 'system' }),
-  P(520, 500, 'lord-fetch', { exe: '/usr/lib/lordos/lord-fetch' }),
+  P(500, 400, 'lord-server', { app: 'lordos', self: true, prot: 'session', exe: '/usr/lib/collins/lord-server', rss: 300 * MB, cpu: 0.05 }),
+  P(510, 500, 'lord-media', { exe: '/usr/lib/collins/lord-media', prot: 'system' }),
+  P(520, 500, 'lord-fetch', { exe: '/usr/lib/collins/lord-fetch' }),
   // Chrome from the launcher: its scope; the main process, zygotes, renderers, the GPU process, the crash reporter (double-forked to PID 1)
   P(600, 400, 'chrome', { ...CHROME, rss: 400 * MB, pss: 300 * MB, cpu: 0.10, threads: 40 }),
   P(601, 600, 'chrome', { ...CHROME, cmd: 'chrome --type=zygote', rss: 50 * MB, threads: 2 }),
@@ -195,8 +195,8 @@ tp2.set(901, { ...tp.get(901), st: tp.get(901).st + 1 });       // the PID now b
 eq('a link whose PID was reused: the chain is made again', chainFor(tp.get(903), tp2) === c1, false);
 
 // ---- origin badges ----
-const own = { '/usr/lib/lordos/lord-server': 'lordos', '/usr/lib/lordos/bin/lord-server': 'lordos', '/usr/local/bin/lord-server': '',
-  '/home/alex/.cache/lord-server': '', '/usr/lib/lordos-apps/org.example.notes/bin/companion': '', '/usr/lib/lordos/lord-web': 'lordos-web', '/opt/google/chrome/chrome': 'google-chrome-stable',
+const own = { '/usr/lib/collins/lord-server': 'lordos', '/usr/lib/collins/bin/lord-server': 'lordos', '/usr/local/bin/lord-server': '',
+  '/home/alex/.cache/lord-server': '', '/usr/lib/collins-apps/org.example.notes/bin/companion': '', '/usr/lib/collins/lord-web': 'lordos-web', '/opt/google/chrome/chrome': 'google-chrome-stable',
   '/usr/bin/bash': 'bash', '/home/alex/bin/tool': '' };
 const facts = {
   owner: (exe) => own[exe], origin: (pkg) => ({ 'google-chrome-stable': 'Google LLC', bash: 'Debian' })[pkg] || null,
@@ -204,17 +204,17 @@ const facts = {
   webapp: (id) => (id === 'calendar' ? 'calendar.example.org' : null),
 };
 const O = (o) => (o ? [o.kind, o.pkg || o.id || o.exe || null, o.origin || o.site || o.name || o.signer?.signer || null, o.updated] : null);
-eq('LordOS itself: its executable belongs to the lordos package', O(originOf(P(1, 0, 'lord-server', { self: true, app: 'lordos', exe: '/usr/lib/lordos/lord-server' }), facts)),
+eq('LordOS itself: its executable belongs to the lordos package', O(originOf(P(1, 0, 'lord-server', { self: true, app: 'lordos', exe: '/usr/lib/collins/lord-server' }), facts)),
   ['system', 'lordos', null, false]);
-eq('one of LordOS\'s own lordos-* packages', O(originOf(P(1, 0, 'lord-web', { exe: '/usr/lib/lordos/lord-web' }), facts)), ['system', 'lordos-web', null, false]);
+eq('one of LordOS\'s own lordos-* packages', O(originOf(P(1, 0, 'lord-web', { exe: '/usr/lib/collins/lord-web' }), facts)), ['system', 'lordos-web', null, false]);
 eq('never by name: a lord-* program no package owns is unpackaged', O(originOf(P(1, 0, 'lord-server', { exe: '/home/alex/bin/tool' }), facts)),
   ['unpackaged', '/home/alex/bin/tool', null, false]);
 eq('a LordOS app (.lpk): its scope and the lordos package\'s lord-server, with its signer',
-  O(originOf(P(1, 0, 'lord-server', { app: 'lpk:org.example.notes', exe: '/usr/lib/lordos/bin/lord-server' }), facts)), ['lordos', 'org.example.notes', 'Example', false]);
+  O(originOf(P(1, 0, 'lord-server', { app: 'lpk:org.example.notes', exe: '/usr/lib/collins/bin/lord-server' }), facts)), ['lordos', 'org.example.notes', 'Example', false]);
 eq('a LordOS app updated on disk: still the app, with a restart notice',
-  O(originOf(P(1, 0, 'lord-server', { app: 'lpk:org.example.notes', exe: '/usr/lib/lordos/bin/lord-server (deleted)' }), facts)), ['lordos', 'org.example.notes', 'Example', true]);
+  O(originOf(P(1, 0, 'lord-server', { app: 'lpk:org.example.notes', exe: '/usr/lib/collins/bin/lord-server (deleted)' }), facts)), ['lordos', 'org.example.notes', 'Example', true]);
 eq('a LordOS app\'s companion: its scope and a file of its own package folder',
-  O(originOf(P(1, 0, 'companion', { app: 'lpk:org.example.notes', exe: '/usr/lib/lordos-apps/org.example.notes/bin/companion' }), facts)), ['lordos', 'org.example.notes', 'Example', false]);
+  O(originOf(P(1, 0, 'companion', { app: 'lpk:org.example.notes', exe: '/usr/lib/collins-apps/org.example.notes/bin/companion' }), facts)), ['lordos', 'org.example.notes', 'Example', false]);
 // F10: a process of the same person can name its scope app-lordos-lpk-<id>; it gets no seal and no signer
 eq('F10: an app\'s scope name on a program in the home folder: unpackaged, no seal, no signer',
   O(originOf(P(1, 0, 'payload', { app: 'lpk:org.example.notes', exe: '/home/alex/bin/tool' }), facts)), ['unpackaged', '/home/alex/bin/tool', null, false]);
@@ -225,13 +225,13 @@ eq('F10: a program named lord-server that the lordos package doesn\'t own',
     O(originOf(P(1, 0, 'lord-server', { app: 'lpk:org.example.notes', exe: '/usr/local/bin/lord-server' }), facts))],
   [['unpackaged', '/home/alex/.cache/lord-server', null, false], ['unpackaged', '/usr/local/bin/lord-server', null, false]]);
 eq('F10: another app\'s package folder, or a way out of it, is not this app\'s companion',
-  [lordosAppExe('/usr/lib/lordos-apps/org.other.app/bin/x', 'org.example.notes', facts), lordosAppExe('/usr/lib/lordos-apps/org.example.notes/../../../../home/alex/x', 'org.example.notes', facts),
-    lordosAppExe('/usr/lib/lordos-apps/org.example.notes.evil/x', 'org.example.notes', facts), lordosAppExe('/usr/lib/lordos-apps/../x', '..', facts)],
+  [lordosAppExe('/usr/lib/collins-apps/org.other.app/bin/x', 'org.example.notes', facts), lordosAppExe('/usr/lib/collins-apps/org.example.notes/../../../../home/alex/x', 'org.example.notes', facts),
+    lordosAppExe('/usr/lib/collins-apps/org.example.notes.evil/x', 'org.example.notes', facts), lordosAppExe('/usr/lib/collins-apps/../x', '..', facts)],
   [false, false, false, false]);
 eq('F10: the app\'s executable without its owner known yet: no badge (as for any process)',
-  originOf(P(1, 0, 'lord-server', { app: 'lpk:org.example.notes', exe: '/usr/lib/lordos/bin/lord-server-unknown/lord-server' }), facts), null);
+  originOf(P(1, 0, 'lord-server', { app: 'lpk:org.example.notes', exe: '/usr/lib/collins/bin/lord-server-unknown/lord-server' }), facts), null);
 eq('F10: an unreadable executable in an app\'s scope: no badge', originOf(P(1, 0, 'x', { app: 'lpk:org.example.notes', exe: '' }), facts), null);
-eq('the .lpk package folder is pkgapp.h\'s', LPK_APPS_ROOT, '/usr/lib/lordos-apps/');
+eq('the .lpk package folder is pkgapp.h\'s', LPK_APPS_ROOT, '/usr/lib/collins-apps/');
 eq('a Flatpak app: its scope', O(originOf(P(1, 0, 'gimp', { app: 'flatpak:org.gimp.GIMP', exe: '/app/bin/gimp' }), facts)), ['flatpak', 'org.gimp.GIMP', null, false]);
 eq('a web app: its scope and site', O(originOf(P(1, 0, 'WebKitWebProces', { app: 'desktop:lordos-web-calendar' }), facts)), ['webapp', 'calendar', 'calendar.example.org', false]);
 eq('a machine: its scope and name', O(originOf(P(1, 0, 'qemu-system-x86', { app: 'desktop:lordos-vm-abc' }), facts)), ['machine', 'abc', 'Ubuntu', false]);

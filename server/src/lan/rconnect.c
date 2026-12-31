@@ -26,7 +26,7 @@
 extern char **environ;
 
 /* the lordos-rclone package's binary (docs/CLOUD.md 3.1); Debian's only if that one isn't there */
-#define RCLONE_OURS "/usr/lib/lordos/rclone/rclone"
+#define RCLONE_OURS "/usr/lib/collins/rclone/rclone"
 #define RCLONE_DEBIAN "/usr/bin/rclone"
 static const char *rclone_path(void) { return access(RCLONE_OURS, X_OK) && !access(RCLONE_DEBIAN, X_OK) ? RCLONE_DEBIAN : RCLONE_OURS; }
 #define RCLONE rclone_path()

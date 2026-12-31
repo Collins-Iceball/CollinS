@@ -92,8 +92,8 @@ static int path_ok(const char *p) { struct stat st; return stat(p, &st) == 0; }
 /* snprintf that, if it doesn't fit, leaves the destination empty (truncated paths are useless) */
 #define SP(dst, ...) do { int r_ = snprintf(dst, sizeof dst, __VA_ARGS__); if (r_ < 0 || (size_t)r_ >= sizeof dst) dst[0] = 0; } while (0)
 
-/* Paths of lord-server and of the data: next to this binary (installed: /usr/lib/lordos/bin,
- * data in /usr/lib/lordos; development: server/build, data at the repository root). */
+/* Paths of lord-server and of the data: next to this binary (installed: /usr/lib/collins/bin,
+ * data in /usr/lib/collins; development: server/build, data at the repository root). */
 static void find_paths(void) {
     char exe[PATH_MAX];
     ssize_t n = readlink("/proc/self/exe", exe, sizeof exe - 1);
@@ -101,7 +101,8 @@ static void find_paths(void) {
     exe[n] = 0;
     char *slash = strrchr(exe, '/');
     if (slash) *slash = 0;
-    SP(rd_conf.server, "%s/lord-server", exe);
+    SP(rd_conf.server, "%s/collins-server", exe);
+    if (!path_ok(rd_conf.server)) SP(rd_conf.server, "%s/lord-server", exe);   /* development tree */
     char root[PATH_MAX], probe[PATH_MAX + 32];
     SP(root, "%s/..", exe);
     SP(probe, "%s/themes", root);

@@ -1,4 +1,4 @@
-/* pkgapp.h — packaged apps: the third, read-only app root, /usr/lib/lordos-apps/<id>/ (docs/GO-LINK.md, 3.2).
+/* pkgapp.h — packaged apps: the third, read-only app root, /usr/lib/collins-apps/<id>/ (docs/GO-LINK.md, 3.2).
  * Installed by a .deb, with the layout of an unpacked .lpk. Never system code: it isn't in code-manifest.json and it
  * runs in the usual sandbox. A folder there counts only if root owns it and no one else can write it, and it loads
  * only signed by a key LordOS's signed catalog lists as a Verified author, at every load. Only here does the
@@ -9,7 +9,7 @@
 #include "sign.h"
 #include <stddef.h>
 
-#define PKGAPP_ROOT "/usr/lib/lordos-apps"
+#define PKGAPP_ROOT "/usr/lib/collins-apps"
 #define PKGAPP_MANIFEST_MAX (256 * 1024)
 
 typedef struct {

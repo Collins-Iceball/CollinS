@@ -404,7 +404,7 @@ export function chainCache() {
 //   'lordos'     a LordOS app: an isolated .lpk app (its scope app-lordos-lpk-<id>; facts.signer: who signed it). The
 //                scope counts only in the session's root-owned subtree (mon.c mon_scope_parse), and the executable must
 //                be one an app's process can have: the lordos package's lord-server (`lord-server --app <id>`) or the
-//                app's own companion in its root-owned package folder (/usr/lib/lordos-apps/<id>/). Else the process is
+//                app's own companion in its root-owned package folder (/usr/lib/collins-apps/<id>/). Else the process is
 //                badged by its executable like any other (lordosAppExe; security finding F10);
 //   'flatpak'    a Flatpak app (its scope app-lordos-fp-<id>);
 //   'webapp'     a web app (lord-web and WebKit in app-lordos-lordos-web-<app>; facts.webapp(app): its site);
@@ -419,7 +419,7 @@ const DELETED = ' (deleted)';
 export const exePath = (exe) => (String(exe || '').endsWith(DELETED) ? String(exe).slice(0, -DELETED.length) : String(exe || ''));
 export const isLordOSPackage = (pkg) => pkg === 'lordos' || /^lordos-[a-z0-9.+-]+$/.test(pkg || '');
 // The package folder of the installed .lpk apps (server/src/sec/pkgapp.h PKGAPP_ROOT): root-owned, checked at load.
-export const LPK_APPS_ROOT = '/usr/lib/lordos-apps/';
+export const LPK_APPS_ROOT = '/usr/lib/collins-apps/';
 const LPK_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 // Whether exe may be the process of the isolated app <id>: the lordos package's lord-server (facts.owner says so, from
 // dpkg's root-owned database; the name alone proves nothing), or a file inside the app's own package folder (its

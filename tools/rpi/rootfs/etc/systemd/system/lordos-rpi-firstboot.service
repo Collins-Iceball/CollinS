@@ -4,11 +4,11 @@ Documentation=file:///usr/share/doc/lordos/README.md
 DefaultDependencies=no
 After=local-fs.target systemd-remount-fs.service
 Before=lordos.service systemd-user-sessions.service
-ConditionPathExists=/usr/lib/lordos/rpi/firstboot
+ConditionPathExists=/usr/lib/collins/rpi/firstboot
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/lordos/rpi/firstboot
+ExecStart=/usr/lib/collins/rpi/firstboot
 RemainAfterExit=yes
 StandardOutput=journal+console
 

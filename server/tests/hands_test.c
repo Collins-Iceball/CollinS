@@ -2806,9 +2806,9 @@ static void levels(void) {
         clock_ms += 5000;
         CHECK(call(":7.1", &rd, &why) == HANDS_OK, "the connection is still let in after the timeout: a read goes on (not stopped, not forgotten)");
         char e[HANDS_ERROR_TEXT_MAX];
-        CHECK(strstr(hands_error_text(HANDS_ERR_REFUSED, "approval", e, sizeof e), "didn't answer in time") && !strstr(e, "No LordOS session"), "what the agent is told: the person did not answer (%s)", e);
-        CHECK(strstr(mcp_noanswer_text(1, e, sizeof e), "did not answer this call in time") && !strstr(e, "No LordOS session"), "a call lordos-mcp gave up waiting for is never \"no session\" (%s)", e);
-        CHECK(strstr(mcp_noanswer_text(0, e, sizeof e), "No LordOS session"), "nobody on the bus still is");
+        CHECK(strstr(hands_error_text(HANDS_ERR_REFUSED, "approval", e, sizeof e), "didn't answer in time") && !strstr(e, "No CollinS session"), "what the agent is told: the person did not answer (%s)", e);
+        CHECK(strstr(mcp_noanswer_text(1, e, sizeof e), "did not answer this call in time") && !strstr(e, "No CollinS session"), "a call lordos-mcp gave up waiting for is never \"no session\" (%s)", e);
+        CHECK(strstr(mcp_noanswer_text(0, e, sizeof e), "No CollinS session"), "nobody on the bus still is");
     }
     /* (QA ws226, F14) every sentence a refusal can tell the agent is whole: it fits lordos-mcp's buffer (two were cut at
      * 256 bytes, mid-sentence) and ends with a full stop */
@@ -4117,7 +4117,7 @@ static void alma_client(void) {
     hands_serve(1, NULL, 0);
     hands_unhold();
     clock_ms += 10000;
-    CHECK(hands_hello_token(":9.5", "Alma", "/usr/lib/lordos/bin/lordos-mcp", 1, HANDS_K_ALMA, "", "") == HANDS_OK, "a connection with the token, said to be alma");
+    CHECK(hands_hello_token(":9.5", "Alma", "/usr/lib/collins/bin/lordos-mcp", 1, HANDS_K_ALMA, "", "") == HANDS_OK, "a connection with the token, said to be alma");
     {
         char *j = hands_status_json();
         const char *c5 = j ? strstr(j, "\"bus\":\":9.5\"") : NULL;

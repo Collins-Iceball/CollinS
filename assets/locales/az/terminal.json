@@ -278,7 +278,7 @@
   "prefs.file.profiles": "Profillər",
   "prefs.file.import": "Profilləri idxal et…",
   "prefs.file.export": "Profilləri ixrac et…",
-  "prefs.file.backupsNote": "İdxal LordTerminal JSON ixracını və başqa terminal emulyatorunun profillərini və ya parametrlərini (.plist, .itermcolors) qəbul edir; idxal etdikləriniz konfiqurasiya faylına yazılır.",
+  "prefs.file.backupsNote": "İdxal CollinSTerminal JSON ixracını və başqa terminal emulyatorunun profillərini və ya parametrlərini (.plist, .itermcolors) qəbul edir; idxal etdikləriniz konfiqurasiya faylına yazılır.",
   "prefs.file.chooseTitle": "Terminalın konfiqurasiyası harada saxlanılsın",
   "prefs.file.exportTitle": "Terminalın profillərini ixrac et",
   "prefs.file.askMove": "Cari konfiqurasiya bu fayla köçürülsün? Bundan sonra hər dəyişiklik burada saxlanılacaq.",

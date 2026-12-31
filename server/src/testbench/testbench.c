@@ -21,7 +21,7 @@
  *   --gl                                 also starts the 3D view (G does it interactively)
  *   lordos-testbench --toolkits [--json] [--only gtk4-wayland,...]
  *                                       opens no window itself: runs the toolkit harnesses (GTK 3/4, Qt 5/6, plain
- *                                       X11) in /usr/lib/lordos/toolkit-audit and scores each one (tkrun.c,
+ *                                       X11) in /usr/lib/collins/toolkit-audit and scores each one (tkrun.c,
  *                                       docs/TOOLKIT-AUDIT.md)
  *   lordos-testbench --toolkits --last  the saved result (~/.cache/lordos/toolkit-audit.json) in a few checked
  *                                       English lines, for lordos-issue

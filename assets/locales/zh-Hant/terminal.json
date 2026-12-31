@@ -274,7 +274,7 @@
   "prefs.file.profiles": "描述檔",
   "prefs.file.import": "匯入描述檔…",
   "prefs.file.export": "匯出描述檔…",
-  "prefs.file.backupsNote": "匯入可接受 LordTerminal 的 JSON 匯出檔，以及其他終端機模擬器的描述檔或偏好設定（.plist、.itermcolors）；匯入的內容會寫入設定檔。",
+  "prefs.file.backupsNote": "匯入可接受 CollinSTerminal 的 JSON 匯出檔，以及其他終端機模擬器的描述檔或偏好設定（.plist、.itermcolors）；匯入的內容會寫入設定檔。",
   "prefs.file.chooseTitle": "「終端機」設定的保存位置",
   "prefs.file.exportTitle": "匯出「終端機」的描述檔",
   "prefs.file.askMove": "要將目前的設定移到此檔案嗎？之後每次變更都會儲存在這裡。",

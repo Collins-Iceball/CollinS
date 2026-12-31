@@ -8,7 +8,7 @@
 // its status line as lord-claude-status prints it is read from the screen (parseScreenStatus), and inside a local
 // screen or tmux the session that matches it gives the rest (matchSession).
 
-export const BRIDGE = '/usr/lib/lordos/bin/lord-claude-status';
+export const BRIDGE = '/usr/lib/collins/bin/lord-claude-status';
 export const sessionFile = (home, pid) => `${home}/.claude/sessions/${pid}.json`;
 export const snapshotFile = (home, id) => `${home}/.cache/lordos/claude/${id}.json`;
 export const settingsFile = (home) => `${home}/.claude/settings.json`;

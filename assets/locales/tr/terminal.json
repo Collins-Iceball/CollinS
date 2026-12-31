@@ -278,7 +278,7 @@
   "prefs.file.profiles": "Profiller",
   "prefs.file.import": "Profilleri İçe Aktar…",
   "prefs.file.export": "Profilleri Dışa Aktar…",
-  "prefs.file.backupsNote": "İçe aktarma bir LordTerminal JSON dışa aktarımını ve başka bir terminal öykünücüsünün profillerini veya tercihlerini (.plist, .itermcolors) kabul eder; içe aktardıklarınız yapılandırma dosyasına yazılır.",
+  "prefs.file.backupsNote": "İçe aktarma bir CollinSTerminal JSON dışa aktarımını ve başka bir terminal öykünücüsünün profillerini veya tercihlerini (.plist, .itermcolors) kabul eder; içe aktardıklarınız yapılandırma dosyasına yazılır.",
   "prefs.file.chooseTitle": "Terminal yapılandırmasının tutulacağı yer",
   "prefs.file.exportTitle": "Terminal profillerini dışa aktar",
   "prefs.file.askMove": "Geçerli yapılandırma bu dosyaya taşınsın mı? Bundan sonra her değişiklik buraya kaydedilir.",

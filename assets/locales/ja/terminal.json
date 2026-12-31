@@ -274,7 +274,7 @@
   "prefs.file.profiles": "プロファイル",
   "prefs.file.import": "プロファイルを読み込む…",
   "prefs.file.export": "プロファイルを書き出す…",
-  "prefs.file.backupsNote": "読み込みには LordTerminal の JSON 書き出しや、他のターミナルエミュレータのプロファイルや設定（.plist、.itermcolors）を使えます。読み込んだ内容は設定ファイルに書き込まれます。",
+  "prefs.file.backupsNote": "読み込みには CollinSTerminal の JSON 書き出しや、他のターミナルエミュレータのプロファイルや設定（.plist、.itermcolors）を使えます。読み込んだ内容は設定ファイルに書き込まれます。",
   "prefs.file.chooseTitle": "ターミナルの設定の保存先",
   "prefs.file.exportTitle": "ターミナルのプロファイルを書き出す",
   "prefs.file.askMove": "現在の設定をこのファイルに移動しますか？今後の変更はすべてここに保存されます。",

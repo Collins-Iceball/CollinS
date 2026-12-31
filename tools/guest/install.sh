@@ -55,7 +55,7 @@ esac
 disc_arch=$( { tr -cd 'a-z0-9' < "$here/arch.txt"; } 2>/dev/null)
 
 lordos=0
-[ -x "$SYSROOT/usr/bin/lord-server" ] || [ -d "$SYSROOT/usr/lib/lordos" ] && lordos=1
+[ -x "$SYSROOT/usr/bin/lord-server" ] || [ -d "$SYSROOT/usr/lib/collins" ] && lordos=1
 
 pm=none
 for p in apt-get dnf yum zypper pacman apk; do

@@ -3,7 +3,7 @@
  * (LordOS-bridge docs/ANDROID.md §2, §7; hook X7, approved 2026-12-07; AGENTS.md "Android (stage A1)"):
  *
  *   lord.android.state() → { installed, images, running, frozen, memoryMiB, tasks, shared, ready, busy, microg }
- *     installed   /usr/lib/lordos/bin/lord-droid is there (the lordos-bridge-android package)
+ *     installed   /usr/lib/collins/bin/lord-droid is there (the lordos-bridge-android package)
  *     images      /var/lib/lordos/android/images/{system,vendor}.img are both there
  *     running     the service lordos-android-<this uid>.service has a cgroup; frozen: its cgroup.freeze is 1
  *     memoryMiB   its memory.current, tasks its pids.current (0 when stopped)

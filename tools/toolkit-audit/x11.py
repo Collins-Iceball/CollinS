@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-# x11.py: the plain X11 harness of "lordos-testbench --toolkits" (installed as /usr/lib/lordos/toolkit-audit/x11.py).
+# x11.py: the plain X11 harness of "lordos-testbench --toolkits" (installed as /usr/lib/collins/toolkit-audit/x11.py).
 #
 # A plain X client under Xwayland, written against the X11 core protocol itself (Python 3 standard library only:
 # socket and struct). LordOS links neither libX11 nor libxcb (docs/ARCHITECTURE.md, "Xwayland"; the window manager in

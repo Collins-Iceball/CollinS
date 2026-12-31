@@ -1,7 +1,7 @@
 #!/bin/sh
 # fastfetch and neofetch on LordOS until the real package is installed: LordOS's own lordos-fetch.
 #
-# This file is /usr/lib/lordos/fallback-bin/fastfetch and neofetch is a link to it. That folder is the LAST one in
+# This file is /usr/lib/collins/fallback-bin/fastfetch and neofetch is a link to it. That folder is the LAST one in
 # PATH (/etc/profile.d/lordos-fallback.sh and lord-sessiond's session PATH), so `apt install fastfetch` or
 # `apt install neofetch` puts the real command in /usr/bin, ahead of this one: no file conflict and nothing to
 # remove. A shell that already ran this one keeps its path in its command hash, so a real command found anywhere

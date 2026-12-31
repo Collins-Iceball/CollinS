@@ -17,7 +17,7 @@ elif [ -r ~/.bash_login ]; then . ~/.bash_login
 elif [ -r ~/.profile ]; then . ~/.profile
 fi
 
-if [ -n "$LORD_TERM_INTEGRATION_LOADED" ] || [ "$TERM_PROGRAM" != LordTerminal ]; then return 0; fi
+if [ -n "$LORD_TERM_INTEGRATION_LOADED" ] || [ "$TERM_PROGRAM" != CollinSTerminal ]; then return 0; fi
 LORD_TERM_INTEGRATION_LOADED=1
 
 __lord_status() {

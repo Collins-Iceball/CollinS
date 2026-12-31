@@ -401,7 +401,7 @@ static void test_memlock(void) {
     char st[256], rel[160];
     snprintf(st, sizeof st, "Name:\tlord-vm\nPPid:\t1\nUid:\t%u\t%u\t%u\t%u\n", (unsigned)req.uid, (unsigned)req.uid, (unsigned)req.uid, (unsigned)req.uid);
     put("proc/5151/status", st);
-    lnk("proc/5151/exe", "/usr/lib/lordos/bin/lord-vm");
+    lnk("proc/5151/exe", "/usr/lib/collins/bin/lord-vm");
     mk("sys/kernel/iommu_groups/16");
     mk("sys/kernel/iommu_groups/17");
     mk("sys/bus/mdev/devices/" ID1);
@@ -488,7 +488,7 @@ static void test_memlock(void) {
     lnk("proc/5151/exe", "/usr/bin/bash");
     ACT(vm_act_memlock, a);
     CHECK(err("vm.memlockRefused") && !pl_pid, "parent not lord-vm: %s", last);
-    lnk("proc/5151/exe", "/usr/lib/lordos/bin/lord-vm");
+    lnk("proc/5151/exe", "/usr/lib/collins/bin/lord-vm");
     FAKE_QEMU(q, ID1, 4096, -1, 5000);
     ACT(vm_act_memlock, a);
     CHECK(err("vm.memlockRefused") && !pl_pid, "doesn't hold the vGPU's group: %s", last);

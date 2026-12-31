@@ -274,7 +274,7 @@
   "prefs.file.profiles": "配置文件",
   "prefs.file.import": "导入配置文件…",
   "prefs.file.export": "导出配置文件…",
-  "prefs.file.backupsNote": "导入支持 LordTerminal 的 JSON 导出文件，以及其他终端模拟器的配置文件或偏好设置（.plist、.itermcolors）；导入的内容会写入配置文件。",
+  "prefs.file.backupsNote": "导入支持 CollinSTerminal 的 JSON 导出文件，以及其他终端模拟器的配置文件或偏好设置（.plist、.itermcolors）；导入的内容会写入配置文件。",
   "prefs.file.chooseTitle": "终端配置的保存位置",
   "prefs.file.exportTitle": "导出终端的配置文件",
   "prefs.file.askMove": "将当前配置移到此文件？从现在起每次更改都会保存在这里。",

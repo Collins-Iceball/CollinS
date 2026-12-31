@@ -1,16 +1,16 @@
 #!/bin/sh
 # migrate — applies LordOS's system migrations, each one once (docs/UPDATES.md, "Migrations").
 #
-#   /usr/lib/lordos/migrate [<previous version>]     (the lordos package's postinst runs it)
+#   /usr/lib/collins/migrate [<previous version>]     (the lordos package's postinst runs it)
 #
-# Every /usr/lib/lordos/migrations/NNN-<version>-<name>.sh runs in NNN order unless
+# Every /usr/lib/collins/migrations/NNN-<version>-<name>.sh runs in NNN order unless
 # /var/lib/lordos/migrations/NNN-<version>-<name> records that it already ran, so any upgrade path
 # (0.8.1 → 0.8.3, or 0.8.0 → 0.8.3 at once) ends in the same state. A migration is idempotent,
 # never touches the users' home folders and gets the previous version in LORDOS_OLD_VERSION (empty
 # on a new install). If one fails, the next ones don't run and the package stays unconfigured, so
 # `dpkg --configure -a` (or the Store's next update) runs it again.
 set -eu
-DIR=${LORDOS_MIGRATIONS_DIR:-/usr/lib/lordos/migrations}
+DIR=${LORDOS_MIGRATIONS_DIR:-/usr/lib/collins/migrations}
 STATE=${LORDOS_MIGRATIONS_STATE:-/var/lib/lordos/migrations}
 mkdir -p "$STATE"
 for m in "$DIR"/[0-9][0-9][0-9]-*.sh; do

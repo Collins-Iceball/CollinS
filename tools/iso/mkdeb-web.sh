@@ -1,6 +1,6 @@
 #!/bin/sh
 # mkdeb-web.sh — builds lordos-web_<version>_<arch>.deb, the LordOS Web Runtime (docs/WEBAPPS.md): lord-web, the only
-# binary that links WPE WebKit, at /usr/lib/lordos/bin/lord-web next to lord-server (the one path lord-server starts it
+# binary that links WPE WebKit, at /usr/lib/collins/bin/lord-web next to lord-server (the one path lord-server starts it
 # from). Optional, apart from the lordos package: without it the rest of LordOS works unchanged and the web app
 # features say how to get it. Its dependencies are WebKit itself, GStreamer's plugins for media, and what WebKit's
 # sandbox needs (bubblewrap, xdg-dbus-proxy): the sandbox is never turned off, so they are Depends, not Recommends.
@@ -32,15 +32,15 @@ fi
 RECS="hunspell-en-us, hunspell-es, hunspell-pt-br"
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
-mkdir -p "$T/DEBIAN" "$T/usr/lib/lordos/bin" "$T/usr/share/doc/lordos-web"
-install -m 755 server/build/lord-web "$T/usr/lib/lordos/bin/lord-web"
-"$STRIP" --strip-unneeded "$T/usr/lib/lordos/bin/lord-web" 2>/dev/null || true
+mkdir -p "$T/DEBIAN" "$T/usr/lib/collins/bin" "$T/usr/share/doc/lordos-web"
+install -m 755 server/build/lord-web "$T/usr/lib/collins/bin/lord-web"
+"$STRIP" --strip-unneeded "$T/usr/lib/collins/bin/lord-web" 2>/dev/null || true
 # lord-web's web process extension (Chrome's Client Hints, docs/WEBAPPS.md "Browser identity"): WebKit loads it only from
 # this folder next to lord-web, which lord-web names itself
 [ -f server/build/lord-web-ext/lord-web-ext.so ] || { echo "missing server/build/lord-web-ext/lord-web-ext.so (make -C server)" >&2; exit 1; }
-mkdir -p "$T/usr/lib/lordos/bin/lord-web-ext"
-install -m 644 server/build/lord-web-ext/lord-web-ext.so "$T/usr/lib/lordos/bin/lord-web-ext/lord-web-ext.so"
-"$STRIP" --strip-unneeded "$T/usr/lib/lordos/bin/lord-web-ext/lord-web-ext.so" 2>/dev/null || true
+mkdir -p "$T/usr/lib/collins/bin/lord-web-ext"
+install -m 644 server/build/lord-web-ext/lord-web-ext.so "$T/usr/lib/collins/bin/lord-web-ext/lord-web-ext.so"
+"$STRIP" --strip-unneeded "$T/usr/lib/collins/bin/lord-web-ext/lord-web-ext.so" 2>/dev/null || true
 cat > "$T/usr/share/doc/lordos-web/copyright" <<C
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Files: *

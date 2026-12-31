@@ -77,7 +77,7 @@
     const prev = ns.get(58830) || {};
     const compute = (prev.compute || 0) + Math.round(0.04 * 1e9);
     ns.set(58830, { compute });
-    r.list.push({ pid: 58830, ppid: 58829, name: 'lord-tts', cmd: 'lord-tts', exe: '/usr/lib/lordos/lord-tts', model: '', self: false, app: 'desktop:voice', appName: 'LordOS Voice',
+    r.list.push({ pid: 58830, ppid: 58829, name: 'lord-tts', cmd: 'lord-tts', exe: '/usr/lib/collins/lord-tts', model: '', self: false, app: 'desktop:voice', appName: 'LordOS Voice',
       libs: ['libvulkan.so.1', 'libvulkan_radeon.so', 'libggml-vulkan.so'],
       clients: [{ driver: 'amdgpu', pdev: '0000:01:00.0', id: 58830, engines: { compute }, capacity: {}, cycles: {}, totalCycles: {}, mem: { vram: { memory: null, total: 310 * MIB, resident: 310 * MIB, shared: 0 }, gtt: { memory: null, total: 8 * MIB, resident: 8 * MIB, shared: 0 } } }], kfd: [], nvDev: [] });
     return r;

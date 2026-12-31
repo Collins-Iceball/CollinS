@@ -80,7 +80,7 @@ int vm_jail_venus(const VmVenusJail *j);
 /* virglrenderer's render server (Debian's virgl-server package), which lord-vm starts for a venus machine */
 #define VM_VENUS_SERVER "/usr/libexec/virgl_render_server"
 /* the library QEMU preloads to take the render server's connection from lord-vm (venusshim.c) */
-#define VM_VENUS_SHIM "/usr/lib/lordos/lib/lordos-venus-shim.so"
+#define VM_VENUS_SHIM "/usr/lib/collins/lib/lordos-venus-shim.so"
 /* the BAR venus maps the guest's host-visible Vulkan memory through (QEMU's hostmem) */
 #define VM_VENUS_HOSTMEM_MB 4096
 

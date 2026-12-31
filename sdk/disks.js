@@ -41,11 +41,11 @@ export const disks = {
 
 // The formats that come with the Store's Disk Formats item (docs/FILES.md); lord-server asks the same in disk-mount.
 export const COMMERCIAL_FORMATS = ['vfat', 'exfat', 'ntfs', 'hfsplus', 'apfs'];
-const FORMATS_MARK = '/usr/lib/lordos/disk-formats.enabled';
+const FORMATS_MARK = '/usr/lib/collins/disk-formats.enabled';
 export const diskFormatsOn = () => { try { stat(FORMATS_MARK); return true; } catch (e) { return false; } };
 const there = (path) => { try { stat(path); return true; } catch (e) { return false; } };
 // APFS's driver is the item's optional part: the item can be in without it, and it can be added later on the same page
-const apfsMissing = () => there('/usr/lib/lordos/disk-formats.apfs') && !there('/usr/share/doc/apfs-dkms');
+const apfsMissing = () => there('/usr/lib/collins/disk-formats.apfs') && !there('/usr/share/doc/apfs-dkms');
 export const needsDiskFormats = (fstype) => COMMERCIAL_FORMATS.includes(fstype) && (!diskFormatsOn() || (fstype === 'apfs' && apfsMissing()));
 // (2026-11-23) its page in Apps LordOS, LordOS's own store (apps/store/lordospages.js)
 export const openDiskFormats = () => wm.open('store', { args: { page: 'lordos', native: 'diskFormats', nonce: Date.now() } });

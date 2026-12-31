@@ -1,5 +1,5 @@
 #!/bin/sh
-# /usr/lib/lordos/immutable/update — PROTOTYPE A/B updater of the immutable LordOS image
+# /usr/lib/collins/immutable/update — PROTOTYPE A/B updater of the immutable LordOS image
 # (docs/IMMUTABLE.md). It follows systemd-sysupdate's on-disk conventions (Debian 13 does not ship
 # systemd-sysupdate): partition labels lordos_usr_<v> / lordos_usr_v_<v>, partition UUIDs derived
 # from the dm-verity root hash, and a UKI lordos_<v>+<tries>.efi in the ESP for systemd-boot's

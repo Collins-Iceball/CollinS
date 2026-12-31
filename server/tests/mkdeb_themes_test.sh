@@ -36,20 +36,20 @@ files "$TH" > "$T/themes.list"
 check "no file is in both packages" test -z "$(LC_ALL=C comm -12 "$T/core.list" "$T/themes.list")"
 outside=$(while read -r p; do
     case "$p" in
-        /usr/share/doc/lordos-themes/*|/usr/lib/lordos/code-manifest.d/lordos-themes.json|/usr/lib/lordos/code-manifest.d/lordos-themes.sig) continue ;;
+        /usr/share/doc/lordos-themes/*|/usr/lib/collins/code-manifest.d/lordos-themes.json|/usr/lib/collins/code-manifest.d/lordos-themes.sig) continue ;;
     esac
     mine=0
-    for id in $IDS; do case "$p" in "/usr/lib/lordos/themes/$id/"*) mine=1 ;; esac; done
+    for id in $IDS; do case "$p" in "/usr/lib/collins/themes/$id/"*) mine=1 ;; esac; done
     [ $mine = 1 ] || echo "$p"
 done < "$T/themes.list")
 check "lordos-themes holds only its themes, its manifest and its docs" test -z "$outside"
 for id in $IDS; do
-    check "lordos-themes has $id" grep -qx "/usr/lib/lordos/themes/$id/theme.bundle.js" "$T/themes.list"
-    check "lordos has no $id" eval "! grep -q '^/usr/lib/lordos/themes/$id/' '$T/core.list'"
+    check "lordos-themes has $id" grep -qx "/usr/lib/collins/themes/$id/theme.bundle.js" "$T/themes.list"
+    check "lordos has no $id" eval "! grep -q '^/usr/lib/collins/themes/$id/' '$T/core.list'"
 done
-for id in default greeter; do check "lordos keeps $id" grep -qx "/usr/lib/lordos/themes/$id/theme.bundle.js" "$T/core.list"; done
-check "lordos has no code-manifest.d" eval "! grep -q '^/usr/lib/lordos/code-manifest.d' '$T/core.list'"
-check "lordos has code-manifest.json" grep -qx /usr/lib/lordos/code-manifest.json "$T/core.list"
+for id in default greeter; do check "lordos keeps $id" grep -qx "/usr/lib/collins/themes/$id/theme.bundle.js" "$T/core.list"; done
+check "lordos has no code-manifest.d" eval "! grep -q '^/usr/lib/collins/code-manifest.d' '$T/core.list'"
+check "lordos has code-manifest.json" grep -qx /usr/lib/collins/code-manifest.json "$T/core.list"
 
 f() { dpkg-deb -f "$1" "$2"; }
 check "lordos-themes: Architecture all" test "$(f "$TH" Architecture)" = all
@@ -58,7 +58,7 @@ check "lordos-themes: Replaces: lordos (<< $LV)" test "$(f "$TH" Replaces)" = "l
 check "lordos-themes: Breaks: lordos (<< $LV)" test "$(f "$TH" Breaks)" = "lordos (<< $LV)"
 check "lordos: Recommends lordos-themes" eval "f '$T/lordos.deb' Recommends | grep -q '\\(^\\|, \\)lordos-themes,'"
 check "lordos: Breaks lordos-themes (<< $LV)" eval "f '$T/lordos.deb' Breaks | grep -q 'lordos-themes (<< $LV)'"
-check "lordos-themes: its manifest is the tree's" eval "dpkg-deb --fsys-tarfile '$TH' | tar -xO ./usr/lib/lordos/code-manifest.d/lordos-themes.json | cmp -s - code-manifest.d/lordos-themes.json"
+check "lordos-themes: its manifest is the tree's" eval "dpkg-deb --fsys-tarfile '$TH' | tar -xO ./usr/lib/collins/code-manifest.d/lordos-themes.json | cmp -s - code-manifest.d/lordos-themes.json"
 
 # ---- dpkg, unprivileged in a scratch root: the packages' files without their maintainer scripts ----
 # lordos as built, minus its scripts (they start services); an older lordos that still had the themes (0.8.9.6.2 and
@@ -67,7 +67,7 @@ dpkg-deb -R "$T/lordos.deb" "$T/new" || exit 1
 rm -f "$T/new/DEBIAN/preinst" "$T/new/DEBIAN/postinst" "$T/new/DEBIAN/prerm" "$T/new/DEBIAN/postrm"
 dpkg-deb --root-owner-group -Zgzip -z1 -b "$T/new" "$T/new.deb" >/dev/null || exit 1
 dpkg-deb -x "$TH" "$T/new"
-rm -rf "$T/new/usr/lib/lordos/code-manifest.d" "$T/new/usr/share/doc/lordos-themes"
+rm -rf "$T/new/usr/lib/collins/code-manifest.d" "$T/new/usr/share/doc/lordos-themes"
 sed -i "s/^Version: .*/Version: 0.0.1/; /^Breaks:/d; /^Recommends:/d" "$T/new/DEBIAN/control"
 dpkg-deb --root-owner-group -Zgzip -z1 -b "$T/new" "$T/old.deb" >/dev/null || exit 1
 rm -rf "$T/new"
@@ -79,7 +79,7 @@ root() {    # a fresh dpkg database in $T/root
 }
 dp() { dpkg --root="$T/root" --admindir="$T/root/var/lib/dpkg" --force-not-root --force-bad-path --force-depends --log=/dev/null "$@" >> "$T/dpkg.log" 2>&1; }
 owners() {   # every file of lordos-themes has exactly that one owner
-    for p in $(grep '^/usr/lib/lordos/themes/' "$T/themes.list"); do
+    for p in $(grep '^/usr/lib/collins/themes/' "$T/themes.list"); do
         o=$(dpkg --root="$T/root" --admindir="$T/root/var/lib/dpkg" --force-not-root -S "$p" 2>/dev/null | sed 's/:.*//')
         [ "$o" = lordos-themes ] || { echo "  $p: owned by '$o'"; return 1; }
     done
@@ -97,9 +97,9 @@ check "dpkg: lordos lists none of them" eval "! dpkg --root='$T/root' --admindir
 root
 dp -i "$T/old.deb"
 check "dpkg: lordos-themes alone over the older lordos is refused (Breaks)" eval "! dp -i '$TH'"
-check "dpkg: and the older lordos still owns its themes" eval "dpkg --root='$T/root' --admindir='$T/root/var/lib/dpkg' --force-not-root -S /usr/lib/lordos/themes/classic/theme.bundle.js | grep -q '^lordos:'"
+check "dpkg: and the older lordos still owns its themes" eval "dpkg --root='$T/root' --admindir='$T/root/var/lib/dpkg' --force-not-root -S /usr/lib/collins/themes/classic/theme.bundle.js | grep -q '^lordos:'"
 check "dpkg: lordos first" dp -i "$T/new.deb"
-check "dpkg: Flow is there, the older lordos's Classic is gone with it" eval "test -f '$T/root/usr/lib/lordos/themes/default/theme.bundle.js' && test ! -e '$T/root/usr/lib/lordos/themes/classic/theme.bundle.js'"
+check "dpkg: Flow is there, the older lordos's Classic is gone with it" eval "test -f '$T/root/usr/lib/collins/themes/default/theme.bundle.js' && test ! -e '$T/root/usr/lib/collins/themes/classic/theme.bundle.js'"
 check "dpkg: then lordos-themes" dp -i "$TH"
 check "dpkg: one owner per file in that order too" owners
 
@@ -107,7 +107,7 @@ root
 dp -i "$T/new.deb"
 dp -i "$TH"
 check "dpkg: lordos-themes removed" dp -r lordos-themes
-check "dpkg: lordos stays with Flow and the login screen" eval "test -f '$T/root/usr/lib/lordos/themes/default/theme.bundle.js' && test -f '$T/root/usr/lib/lordos/themes/greeter/theme.bundle.js' && test ! -e '$T/root/usr/lib/lordos/themes/classic'"
+check "dpkg: lordos stays with Flow and the login screen" eval "test -f '$T/root/usr/lib/collins/themes/default/theme.bundle.js' && test -f '$T/root/usr/lib/collins/themes/greeter/theme.bundle.js' && test ! -e '$T/root/usr/lib/collins/themes/classic'"
 
 root
 check "dpkg: lordos-themes alone is refused (Depends)" eval "! dpkg --root='$T/root' --admindir='$T/root/var/lib/dpkg' --force-not-root --force-bad-path --log=/dev/null -i '$TH' >> '$T/dpkg.log' 2>&1"

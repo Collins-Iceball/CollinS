@@ -278,7 +278,7 @@
   "prefs.file.profiles": "Profilok",
   "prefs.file.import": "Profilok importálása…",
   "prefs.file.export": "Profilok exportálása…",
-  "prefs.file.backupsNote": "Az importálás LordTerminal JSON-exportot, valamint más terminálemulátor profiljait vagy beállításait (.plist, .itermcolors) fogad; amit importálsz, a konfigurációs fájlba íródik.",
+  "prefs.file.backupsNote": "Az importálás CollinSTerminal JSON-exportot, valamint más terminálemulátor profiljait vagy beállításait (.plist, .itermcolors) fogad; amit importálsz, a konfigurációs fájlba íródik.",
   "prefs.file.chooseTitle": "Hol legyen a Terminál konfigurációja",
   "prefs.file.exportTitle": "A Terminál profiljainak exportálása",
   "prefs.file.askMove": "Áthelyezed a jelenlegi konfigurációt ebbe a fájlba? Mostantól minden módosítás ide mentődik.",

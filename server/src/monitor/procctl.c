@@ -107,7 +107,7 @@ const char *proc_protect_reason(int pid, unsigned flags, const char *comm, const
     if (in_system(comm) || in_system(eb)) return "system";
     /* lord-server: an isolated app (`lord-server --app <id>`) may be quit; any other instance
      * (another session, a terminal holder) is part of LordOS */
-    if (!strcmp(eb, "lord-server") || (!eb[0] && comm && !strcmp(comm, "lord-server")))
+    if (!strcmp(eb, "collins-server") || !strcmp(eb, "lord-server") || (!eb[0] && comm && (!strcmp(comm, "collins-server") || !strcmp(comm, "lord-server"))))
         return argv1 && !strcmp(argv1, "--app") ? NULL : "system";
     return NULL;
 }
@@ -451,7 +451,7 @@ void proc_detail_json(Buf *b, int pid, unsigned long long start, int full, int s
     const char *why = proc_protect_reason(pid, s.flags, s.comm, exe, a1, session_pid);
     mon_buf_printf(b, ",\"prot\":");
     if (why) mon_buf_str(b, why); else mon_buf_printf(b, "null");
-    mon_buf_printf(b, ",\"isolated\":%s", !strcmp(base_of(exe), "lord-server") && !strcmp(a1, "--app") ? "true" : "false");
+    mon_buf_printf(b, ",\"isolated\":%s", (!strcmp(base_of(exe), "collins-server") || !strcmp(base_of(exe), "lord-server")) && !strcmp(a1, "--app") ? "true" : "false");
     mon_buf_printf(b, ",\"kthread\":%s", (s.flags & PF_KTHREAD_FLAG) || pid == 2 ? "true" : "false");
     snprintf(path, sizeof path, "/proc/%d/cwd", pid);
     if (full) { ssize_t k = readlink(path, cwd, sizeof cwd - 1); cwd[k > 0 ? k : 0] = 0; }

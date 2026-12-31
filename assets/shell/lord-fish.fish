@@ -3,7 +3,7 @@
 # configuración del usuario. Mismas secuencias que bash/zsh: OSC 133 A/B/C/D, OSC 7 y
 # OSC 1337 RemoteHost.
 
-if status is-interactive; and test "$TERM_PROGRAM" = LordTerminal; and not set -q LORD_TERM_INTEGRATION_LOADED
+if status is-interactive; and test "$TERM_PROGRAM" = CollinSTerminal; and not set -q LORD_TERM_INTEGRATION_LOADED
     set -g LORD_TERM_INTEGRATION_LOADED 1
     set -g __lord_ran 0
 

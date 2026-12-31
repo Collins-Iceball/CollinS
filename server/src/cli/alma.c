@@ -1,5 +1,5 @@
 /* alma.c — the `alma` command: ✨ AI Writing from the terminal (docs/AI.md "Writing from the terminal"). Installed as
- * /usr/lib/lordos/bin/alma, /usr/bin/alma a link to it. Awaiting the maintainer's approval (AGENTS.md).
+ * /usr/lib/collins/bin/alma, /usr/bin/alma a link to it. Awaiting the maintainer's approval (AGENTS.md).
  *
  *   alma corregir "texto"        alma correct "text"          (fix)
  *   alma mejorar "texto"         alma improve "text"
@@ -60,7 +60,7 @@ static int load_json(const char *path, JDoc *d) {
 }
 
 static void load_catalog(const char *l, JDoc *d) {
-    /* installed: /usr/lib/lordos/bin → /usr/lib/lordos/assets; built: server/build → assets */
+    /* installed: /usr/lib/collins/bin → /usr/lib/collins/assets; built: server/build → assets */
     const char *tries[] = { "%s/../assets/locales/%s/alma.json", "%s/../../assets/locales/%s/alma.json" };
     for (size_t i = 0; i < sizeof tries / sizeof tries[0]; i++) {
         char p[PATH_MAX + 96];

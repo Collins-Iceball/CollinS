@@ -278,7 +278,7 @@
   "prefs.file.profiles": "Wasifu",
   "prefs.file.import": "Ingiza Wasifu…",
   "prefs.file.export": "Hamisha Wasifu…",
-  "prefs.file.backupsNote": "Kuingiza hupokea JSON iliyohamishwa ya LordTerminal na wasifu au mapendeleo ya kiigaji kingine cha terminali (.plist, .itermcolors); unachoingiza huandikwa kwenye faili ya usanidi.",
+  "prefs.file.backupsNote": "Kuingiza hupokea JSON iliyohamishwa ya CollinSTerminal na wasifu au mapendeleo ya kiigaji kingine cha terminali (.plist, .itermcolors); unachoingiza huandikwa kwenye faili ya usanidi.",
   "prefs.file.chooseTitle": "Mahali pa kuhifadhi usanidi wa Terminal",
   "prefs.file.exportTitle": "Hamisha wasifu wa Terminal",
   "prefs.file.askMove": "Hamisha usanidi wa sasa kwenye faili hii? Kuanzia sasa kila badiliko litahifadhiwa hapa.",

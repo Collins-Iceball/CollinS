@@ -275,7 +275,7 @@ static int as_root(unsigned uid) {
     long long before = num(wcur);
     printf("cgreclaim-test: the web app's scope holds %lld MB\n", before >> 20);
     CHECK(before > (400LL << 20), "the victim's memory isn't counted: %lld", before);
-    /* the client's executable is this test: its folder stands in for /usr/lib/lordos/bin */
+    /* the client's executable is this test: its folder stands in for /usr/lib/collins/bin */
     char bindir[PATH_MAX];
     ssize_t bl = readlink("/proc/self/exe", bindir, sizeof bindir - 1);
     bindir[bl > 0 ? bl : 0] = 0;

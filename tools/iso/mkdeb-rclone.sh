@@ -1,6 +1,6 @@
 #!/bin/sh
 # mkdeb-rclone.sh — builds lordos-rclone_<version>_<arch>.deb: rclone's official release binary, unmodified, at
-# /usr/lib/lordos/rclone/rclone, so it never fights Debian's /usr/bin/rclone (docs/CLOUD.md 3.1 and 17.2 item 7).
+# /usr/lib/collins/rclone/rclone, so it never fights Debian's /usr/bin/rclone (docs/CLOUD.md 3.1 and 17.2 item 7).
 # Cloud (server/src/cloud) and Files' Connect to Server (server/src/lan/rconnect.c) run this binary.
 #
 #   tools/iso/mkdeb-rclone.sh <output folder> [amd64] [arm64]     (from the repository root; default: both)
@@ -78,8 +78,8 @@ for ARCH in $ARCHES; do
     fi
     PKG=$W/pkg-$ARCH
     D=$PKG/usr/share/doc/lordos-rclone
-    install -d "$PKG/usr/lib/lordos/rclone" "$D" "$PKG/DEBIAN"
-    install -m 755 "$BIN" "$PKG/usr/lib/lordos/rclone/rclone"
+    install -d "$PKG/usr/lib/collins/rclone" "$D" "$PKG/DEBIAN"
+    install -m 755 "$BIN" "$PKG/usr/lib/collins/rclone/rclone"
     {
         cat <<C
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
@@ -109,7 +109,7 @@ Priority: optional
 Homepage: https://rclone.org
 Description: rclone for LordOS Cloud and Connect to Server
  rclone's official release binary v$RCLONE_VERSION, unmodified, at
- /usr/lib/lordos/rclone/rclone, apart from Debian's own rclone package. LordOS
+ /usr/lib/collins/rclone/rclone, apart from Debian's own rclone package. LordOS
  runs it for the cloud accounts of Cloud (rclone rcd on a Unix socket, for the
  session user only) and for the remote folders of Files' Connect to Server.
 C

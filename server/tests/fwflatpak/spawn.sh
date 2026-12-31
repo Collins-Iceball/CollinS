@@ -15,7 +15,7 @@
 . "$(dirname "$0")/../fwlinux/lib.sh"
 D=$(cd "$(dirname "$0")" && pwd)
 B=$D/../../build
-BIN=/usr/lib/lordos/bin
+BIN=/usr/lib/collins/bin
 [ -x "$B/fpspawn-cli" ] || { echo "missing build/fpspawn-cli (make -C server build/fpspawn-cli)"; exit 2; }
 command -v flatpak >/dev/null || { echo "skipped: flatpak is not installed"; exit 0; }
 command -v dbus-daemon >/dev/null || { echo "skipped: needs dbus-daemon"; exit 0; }
@@ -47,7 +47,7 @@ cleanup() {
 trap cleanup EXIT
 serve() {   # serve <id> <seconds>: as the session's lord-server would launch it
     local env="HOME=$HOME USER=$(id -un) LANG=C.UTF-8 PATH=/usr/bin:/bin XDG_RUNTIME_DIR=$RT WAYLAND_DISPLAY=wayland-0"
-    env="$env DBUS_SESSION_BUS_ADDRESS=unix:path=$RT/bus LORDOS_SESSIOND=1 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=LordOS"
+    env="$env DBUS_SESSION_BUS_ADDRESS=unix:path=$RT/bus LORDOS_SESSIOND=1 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=CollinS"
     [ -S /tmp/.X11-unix/X0 ] && env="$env DISPLAY=:0" && [ -e "$RT/lord-xauth.0" ] && env="$env XAUTHORITY=$RT/lord-xauth.0"
     sudo sh -c "echo \$\$ > $SESS/server/cgroup.procs && exec setpriv --reuid=$U --regid=$G --init-groups env -i $env \"\$@\"" sh "$BIN/fpspawn-cli" "$1" "$2" >>"$RT/serve.log" 2>&1 &
 }

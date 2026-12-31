@@ -7,7 +7,7 @@
 # The file is the browser's initial_preferences next to its binary (or its master_preferences, when
 # that is the one it reads). A file the vendor ships is merged, never replaced: its keys stay and
 # LordOS's two keys are added only where absent; a file that isn't a JSON object, or a symlink, is left
-# alone. The C code does it: /usr/lib/lordos/bin/lord-browser-prefs, built from the engine's own
+# alone. The C code does it: /usr/lib/collins/bin/lord-browser-prefs, built from the engine's own
 # browserprefs.c (and the JSON reader) alone, with no arguments; it always exits 0, and so does this: a
 # browser default never fails an upgrade. Running it again changes nothing.
 #
@@ -21,7 +21,7 @@ if [ -n "$R" ]; then
     "$LORDOS_BROWSER_PREFS_TEST" --root "$R" || true
     exit 0
 fi
-B=/usr/lib/lordos/bin/lord-browser-prefs
+B=/usr/lib/collins/bin/lord-browser-prefs
 [ -x "$B" ] || exit 0
 "$B" || true
 exit 0

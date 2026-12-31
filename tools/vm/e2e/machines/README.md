@@ -32,7 +32,7 @@ without touching your files, your session or your machines. Test only: nothing h
   session gets a hard link in `~/Images` and Machines copies it in. `images.py --windows` adds Microsoft's Windows 11
   Enterprise Evaluation and virtio-win, each checked against the SHA-256 the catalog pins.
 - **The guest tools** a machine installs (Install Clipboard Helper, the Windows tools) come from lord-vm's fixed paths,
-  `/usr/lib/lordos/guest/`: the installed LordOS's, not this build's (a security choice of lord-vm). On a computer without
+  `/usr/lib/collins/guest/`: the installed LordOS's, not this build's (a security choice of lord-vm). On a computer without
   LordOS installed those steps fail.
 
 ## Run

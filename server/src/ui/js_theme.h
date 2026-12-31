@@ -19,7 +19,7 @@ int jst_is_user_bundle(const char *path, char *id, size_t n);
 /* <root>/<id>/theme.js for a valid id: 0 */
 int jst_bundle_path(const char *id, char *out, size_t n);
 
-/* the system's themes folder (/usr/lib/lordos/themes), set once by main.c */
+/* the system's themes folder (/usr/lib/collins/themes), set once by main.c */
 void jst_set_system_themes(const char *dir);
 const char *jst_system_themes(void);
 

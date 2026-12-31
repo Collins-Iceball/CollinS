@@ -162,7 +162,7 @@ int main(int argc, char **argv) {
     snprintf(a.sun_path, sizeof a.sun_path, "%s", sockpath);
     unlink(sockpath);
     if (lis < 0 || bind(lis, (struct sockaddr *)&a, sizeof a) || chmod(sockpath, 0666) || listen(lis, 4)) { perror("socket"); goto out; }
-    /* the client's executable is this test: its folder stands in for /usr/lib/lordos/bin (insecure: not root-owned) */
+    /* the client's executable is this test: its folder stands in for /usr/lib/collins/bin (insecure: not root-owned) */
     char bindir[PATH_MAX];
     ssize_t bl = readlink("/proc/self/exe", bindir, sizeof bindir - 1);
     bindir[bl > 0 ? bl : 0] = 0;

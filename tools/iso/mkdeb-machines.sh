@@ -8,15 +8,15 @@
 #
 # Prints only the path of the package on standard output. Contents, the files tools/iso/mkdeb.sh installed for Machines
 # until 0.8.9.6.2, nothing else:
-#   /usr/lib/lordos/bin/lord-vm, lord-vmdisplay      the supervisor of one machine and its display helper
-#   /usr/lib/lordos/bin/lord-vmunpack                a machine group's verified archive unpacked in its sandbox (Whonix)
-#   /usr/lib/lordos/bin/lord-pgpv                    the OpenPGP check of a system the person added, in its sandbox
-#   /usr/lib/lordos/bin/machines, /usr/bin/machines, /usr/bin/lordvm   Machines from the terminal, with its bash completion
-#   /usr/lib/lordos/lib/lord-vm-usb.so, lordos-venus-shim.so            preloaded by lord-vm into a machine's QEMU
-#   /usr/lib/lordos/guest/lordos-guest-tools-<arch>.iso                 the Guest Tools disc (its SHA-256 is lord-vm's)
-#   /usr/lib/lordos/guest/windows/lordos-guest-win.exe                  the Windows guest tools (amd64)
-#   /usr/lib/lordos/firmware/lordos-gvt-gop.rom                         the GVT-g GOP option ROM (amd64)
-#   /usr/lib/lordos/assets/machines/                 the download catalog, the makers' keys, the marks and symbols
+#   /usr/lib/collins/bin/lord-vm, lord-vmdisplay      the supervisor of one machine and its display helper
+#   /usr/lib/collins/bin/lord-vmunpack                a machine group's verified archive unpacked in its sandbox (Whonix)
+#   /usr/lib/collins/bin/lord-pgpv                    the OpenPGP check of a system the person added, in its sandbox
+#   /usr/lib/collins/bin/machines, /usr/bin/machines, /usr/bin/lordvm   Machines from the terminal, with its bash completion
+#   /usr/lib/collins/lib/lord-vm-usb.so, lordos-venus-shim.so            preloaded by lord-vm into a machine's QEMU
+#   /usr/lib/collins/guest/lordos-guest-tools-<arch>.iso                 the Guest Tools disc (its SHA-256 is lord-vm's)
+#   /usr/lib/collins/guest/windows/lordos-guest-win.exe                  the Windows guest tools (amd64)
+#   /usr/lib/collins/firmware/lordos-gvt-gop.rom                         the GVT-g GOP option ROM (amd64)
+#   /usr/lib/collins/assets/machines/                 the download catalog, the makers' keys, the marks and symbols
 #   /usr/lib/systemd/logind.conf.d/lordos-machines.conf, /usr/lib/tmpfiles.d/lordos-thp.conf
 #   /usr/share/doc/lordos-machines/                  copyright, changelog
 #
@@ -62,7 +62,7 @@ STAMP=$(TZ=UTC date -u -d "@$EPOCH" +%Y%m%d%H%M.%S 2>/dev/null || TZ=UTC date -u
 
 PKG=$(mktemp -d)
 trap 'rm -rf "$PKG"' EXIT
-L="$PKG/usr/lib/lordos"
+L="$PKG/usr/lib/collins"
 D="$PKG/usr/share/doc/lordos-machines"
 install -d "$L/bin" "$L/lib" "$L/guest" "$L/assets" "$PKG/usr/bin" "$PKG/usr/share/bash-completion/completions" "$D" "$PKG/DEBIAN"
 # lord-vm supervises one machine, lord-vmdisplay carries its picture and input (docs/VIRTUALIZATION.md, "Phase 1
@@ -75,8 +75,8 @@ done
 # Machines from the terminal: next to lord-vm, which it runs (/proc/self/exe); its texts are lordos's (../assets/locales)
 install -m 755 "$B/machines" "$L/bin/machines"
 "$STRIP" --strip-unneeded "$L/bin/machines" 2>/dev/null || true
-ln -s ../lib/lordos/bin/machines "$PKG/usr/bin/machines"
-ln -s ../lib/lordos/bin/machines "$PKG/usr/bin/lordvm"
+ln -s ../lib/collins/bin/machines "$PKG/usr/bin/machines"
+ln -s ../lib/collins/bin/machines "$PKG/usr/bin/lordvm"
 install -m 644 packaging/bash-completion/machines "$PKG/usr/share/bash-completion/completions/machines"
 ln -s machines "$PKG/usr/share/bash-completion/completions/lordvm"
 # preloaded by lord-vm into the QEMU of a machine with USB devices (lord-vm-usb.so, AGENTS.md "Machines' USB devices") or
@@ -133,7 +133,7 @@ License: Expat
  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
-Comment: usr/lib/lordos/assets/machines/keys holds the public OpenPGP keys the
+Comment: usr/lib/collins/assets/machines/keys holds the public OpenPGP keys the
  systems' makers publish (packaging/keys/machines), as they publish them.
 C
 printf 'lordos-machines (%s) trixie; urgency=medium\n\n  * Machines for LordOS %s, built by tools/iso/mkdeb-machines.sh.\n\n -- LordOS <lord.basex@gmail.com>  %s\n' \
@@ -177,7 +177,7 @@ exit 0
 C
 chmod 755 "$PKG/DEBIAN/postinst" "$PKG/DEBIAN/prerm" "$PKG/DEBIAN/postrm"
 find "$PKG/usr" -type d -exec chmod 755 {} +
-find "$PKG/usr/share" "$PKG/usr/lib/lordos/assets" "$PKG/usr/lib/lordos/guest" "$PKG/usr/lib/lordos/lib" "$PKG/usr/lib/systemd" "$PKG/usr/lib/tmpfiles.d" -type f -exec chmod 644 {} +
+find "$PKG/usr/share" "$PKG/usr/lib/collins/assets" "$PKG/usr/lib/collins/guest" "$PKG/usr/lib/collins/lib" "$PKG/usr/lib/systemd" "$PKG/usr/lib/tmpfiles.d" -type f -exec chmod 644 {} +
 [ -d "$L/firmware" ] && find "$L/firmware" -type f -exec chmod 644 {} +
 (cd "$PKG" && find usr -type f | LC_ALL=C sort | xargs md5sum) > "$PKG/DEBIAN/md5sums"
 SIZE=$(du -sk "$PKG/usr" | awk '{print $1}')

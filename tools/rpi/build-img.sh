@@ -260,7 +260,7 @@ else
     done
     # the package must be complete: the documents and media helpers and the firewall's BPF programs
     for f in lord-doc lord-media lord-ocr lord-tts lord-upscale; do
-        dpkg-deb -c "$DEB" | grep -q "/usr/lib/lordos/bin/$f\$" || { echo "build-img.sh: $f missing from the package (build packages, see $WORK/build.log)" >&2; exit 1; }
+        dpkg-deb -c "$DEB" | grep -q "/usr/lib/collins/bin/$f\$" || { echo "build-img.sh: $f missing from the package (build packages, see $WORK/build.log)" >&2; exit 1; }
     done
     [ -s "$BR/src/LordOS/server/build/gen/np_bpf.h" ] || { echo "build-img.sh: lord-netperm built without its BPF programs (clang)" >&2; exit 1; }
     umount_ch "$BR"
@@ -382,20 +382,20 @@ chmod 440 "$CH/etc/sudoers.d/lordos-setup"
 mkdir -p "$CH/var/lib/systemd/linger"; : > "$CH/var/lib/systemd/linger/lordos"
 mkdir -p "$CH/etc/lordos"
 # until first boot nobody logs in automatically; rpi/firstboot decides (login screen or lordos)
-printf '# Raspberry Pi: set by /usr/lib/lordos/rpi/firstboot on first boot.\nAUTOLOGIN=\n' > "$CH/etc/lordos/session.conf"
+printf '# Raspberry Pi: set by /usr/lib/collins/rpi/firstboot on first boot.\nAUTOLOGIN=\n' > "$CH/etc/lordos/session.conf"
 in_root "$CH" useradd --system --home-dir /var/lib/lordos-greeter --create-home --shell /usr/sbin/nologin --comment LordOS lordos-greeter
 in_root "$CH" usermod -aG render,video lordos-greeter
 in_root "$CH" systemctl --global enable pipewire.socket pipewire-pulse.socket wireplumber.service > /dev/null 2>&1 || true
 
 # first boot and wait for vc4
-install -d "$CH/usr/lib/lordos/rpi" "$CH/etc/systemd/system/lordos.service.d"
-install -m 755 "$RPI/usr/lib/lordos/rpi/firstboot" "$RPI/usr/lib/lordos/rpi/wait-kms" "$CH/usr/lib/lordos/rpi/"
-# the post-flash check (docs/RASPBERRY.md, "After flashing"): sudo /usr/lib/lordos/rpi/verify-board
-install -m 755 "$ROOT/tools/rpi/verify-board.sh" "$CH/usr/lib/lordos/rpi/verify-board"
+install -d "$CH/usr/lib/collins/rpi" "$CH/etc/systemd/system/lordos.service.d"
+install -m 755 "$RPI/usr/lib/collins/rpi/firstboot" "$RPI/usr/lib/collins/rpi/wait-kms" "$CH/usr/lib/collins/rpi/"
+# the post-flash check (docs/RASPBERRY.md, "After flashing"): sudo /usr/lib/collins/rpi/verify-board
+install -m 755 "$ROOT/tools/rpi/verify-board.sh" "$CH/usr/lib/collins/rpi/verify-board"
 install -m 644 "$RPI/etc/systemd/system/lordos-rpi-firstboot.service" "$CH/etc/systemd/system/"
 install -m 644 "$RPI/etc/systemd/system/lordos.service.d/rpi.conf" "$CH/etc/systemd/system/lordos.service.d/"
 # the on-board Bluetooth: SCO routing helper, started by udev for the UART controller (docs/RASPBERRY.md)
-install -m 755 "$RPI/usr/lib/lordos/rpi/bt-uart" "$CH/usr/lib/lordos/rpi/"
+install -m 755 "$RPI/usr/lib/collins/rpi/bt-uart" "$CH/usr/lib/collins/rpi/"
 install -m 644 "$RPI/etc/systemd/system/lordos-rpi-bt@.service" "$CH/etc/systemd/system/"
 install -D -m 644 "$RPI/etc/udev/rules.d/90-lordos-rpi-bt.rules" "$CH/etc/udev/rules.d/90-lordos-rpi-bt.rules"
 mkdir -p "$CH/var/lib/lordos/rpi"

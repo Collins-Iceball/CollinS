@@ -114,7 +114,7 @@ int iconfind_svg_allowed(const char *real, const char *home) {
     /* a Flatpak app's exported icon is a link into its deployment (app/<id>/<arch>/<branch>/<commit>/export/share/) */
     /* LordOS's own assets (root's, from the package): Machines' symbols and the systems' logos */
     static const char *const sys[] = { "/usr/share/", "/usr/local/share/", "/opt/", "/var/lib/flatpak/exports/share/",
-                                       "/var/lib/flatpak/app/", "/usr/lib/lordos/assets/", NULL };
+                                       "/var/lib/flatpak/app/", "/usr/lib/collins/assets/", NULL };
     /* a web app's icon: the site's own, fetched into the cache (ui/webicon.c), or the registry's (sdk/apps.js
      * webAppIcon); left out, a site's SVG icon was never drawn (QA ws174: WhatsApp's row stayed blank) */
     static const char *const own[] = { "/.local/share/icons/", "/.icons/", "/.local/share/flatpak/exports/share/",

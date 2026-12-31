@@ -14,10 +14,10 @@ SUGGESTS=
 [ "$ARCH" = amd64 ] && SUGGESTS="Suggests: apfs-dkms, linux-headers-amd64"
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
-mkdir -p "$T/DEBIAN" "$T/usr/lib/lordos" "$T/usr/share/doc/lordos-disk-formats"
-echo "1" > "$T/usr/lib/lordos/disk-formats.enabled"
+mkdir -p "$T/DEBIAN" "$T/usr/lib/collins" "$T/usr/share/doc/lordos-disk-formats"
+echo "1" > "$T/usr/lib/collins/disk-formats.enabled"
 # where the driver can be added later: the Store, Files and disk-mount read this instead of guessing the architecture
-[ "$ARCH" = amd64 ] && echo "1" > "$T/usr/lib/lordos/disk-formats.apfs"
+[ "$ARCH" = amd64 ] && echo "1" > "$T/usr/lib/collins/disk-formats.apfs"
 cat > "$T/usr/share/doc/lordos-disk-formats/copyright" <<C
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Files: *

@@ -64,7 +64,7 @@ resolve() { # $1 = kind (depends|recommends), $2 = the control field
 # Font versions, when fontconfig's fc-scan is there: "file<TAB>version"
 : > "$tmp/fontver.tsv"
 if command -v fc-scan >/dev/null; then
-    for f in "$tmp"/root/usr/lib/lordos/assets/fonts/*.ttf; do
+    for f in "$tmp"/root/usr/lib/collins/assets/fonts/*.ttf; do
         [ -f "$f" ] || continue
         printf '%s\t%s\n' "$(basename "$f")" "$(fc-scan --format '%{fontversion}\n' "$f" 2>/dev/null | head -n 1)" >> "$tmp/fontver.tsv"
     done
@@ -184,12 +184,12 @@ for name, prefix, home in fonts:
     sid = spdxid("Font-" + name)
     packages.append(pkg(sid, name, ver, "OFL-1.1", "NOASSERTION", home=home,
                         checksums=files_like(r"/fonts/" + re.escape(prefix)) or None,
-                        comment="Font shipped in usr/lib/lordos/assets/fonts, Inter and JetBrains Mono also in usr/share/fonts/truetype/lordos (checksums of its .ttf files)"))
+                        comment="Font shipped in usr/lib/collins/assets/fonts, Inter and JetBrains Mono also in usr/share/fonts/truetype/lordos (checksums of its .ttf files)"))
     contains.append(sid)
 sid = spdxid("Font-Noto-subsets")
 packages.append(pkg(sid, "Noto Sans Arabic, Devanagari, Thai and CJK SC (subsets)", "NOASSERTION", "OFL-1.1", "NOASSERTION",
                     home="https://github.com/notofonts",
-                    comment="Subsets built into usr/lib/lordos/bin/lord-bench, not separate files (tools/gen-lbfonts.py)"))
+                    comment="Subsets built into usr/lib/collins/bin/lord-bench, not separate files (tools/gen-lbfonts.py)"))
 contains.append(sid)
 
 data = [("DB-IP Lite Country", r"/monitor/geoip-country", "CC-BY-4.0", "https://db-ip.com",

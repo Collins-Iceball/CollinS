@@ -13,12 +13,12 @@ After=getty@tty1.service
 Type=simple
 # sessions alive from before a restart: their cgroup controllers off for a moment, so systemd 258 and later can
 # start lord-sessiond in this unit's root cgroup (it turns them back on; docs/SESSIONS.md, "cgroups", GitHub #140)
-ExecStartPre=-/usr/lib/lordos/bin/lord-sessiond --release-cgroups
+ExecStartPre=-/usr/lib/collins/bin/lord-sessiond --release-cgroups
 # live only: grub language (lordos.lang) and the lordos user's folders
-ExecStartPre=-/usr/lib/lordos/lordos-live-prep
+ExecStartPre=-/usr/lib/collins/lordos-live-prep
 # the last step before lord-sessiond: Plymouth drops DRM master and leaves its last frame up
-ExecStartPre=-/usr/lib/lordos/lordos-splash deactivate
-ExecStart=/usr/lib/lordos/bin/lord-sessiond
+ExecStartPre=-/usr/lib/collins/lordos-splash deactivate
+ExecStart=/usr/lib/collins/bin/collins-sessiond
 # SIGHUP: rereads /etc/lordos/remote/config (Settings → Sharing)
 ExecReload=/bin/kill -HUP $MAINPID
 TTYPath=/dev/tty1

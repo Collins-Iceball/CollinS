@@ -8,7 +8,7 @@
  * while it is copied refused) into ~/Android/From LordOS/<drop-id>/ under a cleaned name, writes the manifest
  * (.lordos-share: each copy's MIME type from its content) and then runs the one closed verb of the launch path:
  *
- *     /usr/lib/lordos/bin/lord-droid-wm share <package> <drop-id>
+ *     /usr/lib/collins/bin/lord-droid-wm share <package> <drop-id>
  *
  * as the person, a fixed argv, no shell. Only lord-server writes ~/Android/From LordOS (fsops_protected); a drop's
  * folder is removed, without following links and on its own file system only, when its copies are gone (read), after
@@ -24,7 +24,7 @@
 
 #define DSH_ENGINE      "lordos.android"     /* the security-context engine of Android's Wayland socket (X9) */
 #define DSH_APP_PREFIX  "waydroid."          /* an Android app's window: app id "waydroid.<package>" */
-#define DSH_PROG        "/usr/lib/lordos/bin/lord-droid-wm"
+#define DSH_PROG        "/usr/lib/collins/bin/lord-droid-wm"
 #define DSH_MAX_FILES   20
 #define DSH_MAX_FILE    (2ULL << 30)         /* 2 GiB a file */
 #define DSH_MAX_DROP    (4ULL << 30)         /* 4 GiB a drop; twice that must be free */

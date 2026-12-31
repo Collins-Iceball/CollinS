@@ -60,7 +60,7 @@ command -v bash >/dev/null 2>&1 && {
 }
 
 # lord-sessiond's session PATH ends with the same folder (zsh and fish in the Terminal keep it)
-check "session PATH" "$(grep -c '"PATH=/usr/local/bin:/usr/bin:/bin:/usr/games:/usr/lib/lordos/fallback-bin"' "$R/server/src/remote/sess.c")" "1"
+check "session PATH" "$(grep -c '"PATH=/usr/local/bin:/usr/bin:/bin:/usr/games:/usr/lib/collins/fallback-bin"' "$R/server/src/remote/sess.c")" "1"
 
 [ "$fails" -eq 0 ] && echo "fetch-fallback: $n checks passed"
 exit "$fails"

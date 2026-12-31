@@ -7,9 +7,9 @@ Documentation=file:///usr/share/doc/lordos/README.md
 Before=bluetooth.service
 After=sys-subsystem-bluetooth-devices-%i.device
 BindsTo=sys-subsystem-bluetooth-devices-%i.device
-ConditionPathExists=/usr/lib/lordos/rpi/bt-uart
+ConditionPathExists=/usr/lib/collins/rpi/bt-uart
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/lordos/rpi/bt-uart %I
+ExecStart=/usr/lib/collins/rpi/bt-uart %I
 RemainAfterExit=yes

@@ -278,7 +278,7 @@
   "prefs.file.profiles": "Profiilit",
   "prefs.file.import": "Tuo profiileja…",
   "prefs.file.export": "Vie profiileja…",
-  "prefs.file.backupsNote": "Tuonti hyväksyy LordTerminalin JSON-viennin sekä toisen pääte-emulaattorin profiilit tai asetukset (.plist, .itermcolors); tuomasi sisältö kirjoitetaan asetustiedostoon.",
+  "prefs.file.backupsNote": "Tuonti hyväksyy CollinSTerminalin JSON-viennin sekä toisen pääte-emulaattorin profiilit tai asetukset (.plist, .itermcolors); tuomasi sisältö kirjoitetaan asetustiedostoon.",
   "prefs.file.chooseTitle": "Minne Päätteen asetukset tallennetaan",
   "prefs.file.exportTitle": "Vie Päätteen profiilit",
   "prefs.file.askMove": "Siirretäänkö nykyiset asetukset tähän tiedostoon? Tästä lähtien jokainen muutos tallennetaan tänne.",

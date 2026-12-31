@@ -277,7 +277,7 @@ unsigned long long fetch_status_rss(const char *status) {
 void fetch_terminal_pick(const char *term_program, const char *term_version, int ssh, const char *tty,
                          const char *const *ancestors, int nanc, char *out, size_t n) {
     out[0] = 0;
-    if (term_program && !strcmp(term_program, "LordTerminal")) snprintf(out, n, "CollinS Terminal");
+    if (term_program && !strcmp(term_program, "CollinSTerminal")) snprintf(out, n, "CollinS Terminal");
     else if (term_program && *term_program)
         snprintf(out, n, "%.40s%s%.16s", term_program, term_version && *term_version ? " " : "", term_version ? term_version : "");
     else if (ssh) snprintf(out, n, "SSH");
@@ -343,7 +343,7 @@ static void scan_procs(FetchLive *l, int *xwayland) {
         snprintf(path, sizeof path, "/proc/%s/comm", e->d_name);
         read_line(path, comm, sizeof comm);
         if (!strcmp(comm, "Xwayland")) *xwayland = 1;
-        if (strcmp(comm, "lord-server")) continue;
+        if (strcmp(comm, "collins-server") && strcmp(comm, "lord-server")) continue;
         /* the session's, not an isolated app's (lord-server --app <id>) */
         snprintf(path, sizeof path, "/proc/%s/cmdline", e->d_name);
         char *cmd = slurp(path, 4096);
@@ -363,7 +363,7 @@ static void scan_procs(FetchLive *l, int *xwayland) {
 }
 
 /* The LordOS desktop in use (settings.json's theme, named by its theme.json: next to this binary when installed,
- * /usr/lib/lordos/bin/../themes, or in the repository for a development build) and the interface language. */
+ * /usr/lib/collins/bin/../themes, or in the repository for a development build) and the interface language. */
 static void desktop(FetchLive *l, char *lang, size_t ln) {
     char p[PATH_MAX + 64], theme[72];
     struct passwd *pw = getpwuid(getuid());
@@ -382,7 +382,7 @@ static void desktop(FetchLive *l, char *lang, size_t ln) {
         char q[PATH_MAX + 128];
         if (up[i] && !exe[0]) continue;
         if (up[i]) snprintf(q, sizeof q, "%.*s%s/themes/%s/theme.json", PATH_MAX, exe, up[i], theme);
-        else snprintf(q, sizeof q, "/usr/lib/lordos/themes/%s/theme.json", theme);
+        else snprintf(q, sizeof q, "/usr/lib/collins/themes/%s/theme.json", theme);
         t = slurp(q, 256 * 1024);
         fetch_theme_name(t, l->desktop, sizeof l->desktop);
         free(t);

@@ -266,12 +266,12 @@ static JSValue f_host(JSContext *c, JSValueConst t, int argc, JSValueConst *argv
     {
         JSValue gt = JS_NewObject(c);
 #if defined(__aarch64__)
-        const char *lx = "/usr/lib/lordos/guest/lordos-guest-arm64";
+        const char *lx = "/usr/lib/collins/guest/lordos-guest-arm64";
 #else
-        const char *lx = "/usr/lib/lordos/guest/lordos-guest-amd64";
+        const char *lx = "/usr/lib/collins/guest/lordos-guest-amd64";
 #endif
         JS_SetPropertyStr(c, gt, "linux", JS_NewBool(c, !access(lx, R_OK)));
-        JS_SetPropertyStr(c, gt, "windows", JS_NewBool(c, !access("/usr/lib/lordos/guest/windows/lordos-guest-win.exe", R_OK)));
+        JS_SetPropertyStr(c, gt, "windows", JS_NewBool(c, !access("/usr/lib/collins/guest/windows/lordos-guest-win.exe", R_OK)));
         JS_SetPropertyStr(c, o, "guestTools", gt);
     }
     /* where machines live: free space and what kind of disk (a microSD card is slow for machines) */

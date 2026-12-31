@@ -434,8 +434,8 @@ int apps_list(const char *lang, const DesktopApp **out) {
             int flen = snprintf(file, sizeof file, "%s/%s", dirs[d], de->d_name);
             if (flen < 0 || flen >= PATH_MAX || parse_desktop(file, lang, e)) continue;
             if (!e->is_app || e->hidden || e->nodisplay || !e->has_name || !e->exec[0]) continue;
-            if (e->only[0] && !list_has(e->only, "LordOS")) continue;
-            if (e->not_[0] && list_has(e->not_, "LordOS")) continue;
+            if (e->only[0] && !list_has(e->only, "CollinS") && !list_has(e->only, "LordOS")) continue;
+            if (e->not_[0] && (list_has(e->not_, "CollinS") || list_has(e->not_, "LordOS"))) continue;
             char prog[PATH_MAX];
             if (e->tryexec[0] && find_program(e->tryexec, d == 0, prog, sizeof prog)) continue;
             /* a terminal app is typed into a shell: its program must be one the launcher would find */

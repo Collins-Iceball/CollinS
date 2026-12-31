@@ -8500,7 +8500,7 @@ int wl_start(void) {
     /* inherited by apps opened from the LordOS terminal */
     setenv("WAYLAND_DISPLAY", socket_name, 1);
     setenv("XDG_SESSION_TYPE", "wayland", 1);
-    setenv("XDG_CURRENT_DESKTOP", "LordOS", 1);
+    setenv("XDG_CURRENT_DESKTOP", "CollinS", 1);
     toolkit_env();                      /* GDK_BACKEND, QT_QPA_PLATFORM, …: Wayland first, X11 as the fallback (toolkitenv.h) */
     clip_seen = term_clipboard_gen();
     fprintf(stderr, "wayland: %s/%s\n", getenv("XDG_RUNTIME_DIR"), socket_name);

@@ -5,7 +5,7 @@
 # 1. First boot: grows the system partition (number 2) to the end of the SD card or NVMe.
 # 2. First boot: the user.
 #    0) If the boot partition has a lordos-firstrun.txt (written by the LordOS Imager,
-#       docs/IMAGER.md), /usr/lib/lordos/bin/lordos-firstrun validates it strictly and applies it
+#       docs/IMAGER.md), /usr/lib/collins/bin/lordos-firstrun validates it strictly and applies it
 #       once (computer name, language, time zone, keyboard, Wi-Fi, user, SSH, remote desktop,
 #       Bluetooth, appearance, cooling), then shreds it. If it is invalid, nothing of it is applied
 #       and the steps below run as if it weren't there.
@@ -140,7 +140,7 @@ wifi_from() {
 }
 
 # ---- 2. first boot: the LordOS Imager's first-run file, then the user ----
-FIRSTRUN=/usr/lib/lordos/bin/lordos-firstrun
+FIRSTRUN=/usr/lib/collins/bin/lordos-firstrun
 if [ -e "$STATE/firstboot-pending" ] && [ -f "$BOOT/lordos-firstrun.txt" ]; then
     if [ -x "$FIRSTRUN" ]; then
         log "applying lordos-firstrun.txt (LordOS Imager)"

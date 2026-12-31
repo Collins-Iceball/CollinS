@@ -278,7 +278,7 @@
   "prefs.file.profiles": "Perfils",
   "prefs.file.import": "Importa perfils…",
   "prefs.file.export": "Exporta perfils…",
-  "prefs.file.backupsNote": "La importació accepta una exportació JSON de LordTerminal i els perfils o preferències d’un altre emulador de terminal (.plist, .itermcolors); el que importis s’escriu al fitxer de configuració.",
+  "prefs.file.backupsNote": "La importació accepta una exportació JSON de CollinSTerminal i els perfils o preferències d’un altre emulador de terminal (.plist, .itermcolors); el que importis s’escriu al fitxer de configuració.",
   "prefs.file.chooseTitle": "On vols guardar la configuració del Terminal",
   "prefs.file.exportTitle": "Exporta els perfils del Terminal",
   "prefs.file.askMove": "Vols moure la configuració actual a aquest fitxer? A partir d’ara cada canvi es desarà aquí.",

@@ -268,7 +268,7 @@ static int cmp_seen(const void *a, const void *b) { const Seen *x = a, *y = b; r
 static int refused(const char *exe, const char *pkg) {
     const char *b = strrchr(exe, '/');
     b = b ? b + 1 : exe;
-    if (!strncmp(b, "lord-", 5) || !strncmp(exe, "/usr/lib/lordos/", 16)) return 1;
+    if (!strncmp(b, "lord-", 5) || !strncmp(b, "collins-", 8) || !strncmp(exe, "/usr/lib/collins/", 17)) return 1;
     static const char *const core[] = { "lordos", "libc-bin", "libc6", "coreutils", "bash", "dash", "util-linux", "systemd", "systemd-sysv", "dbus",
                                         "dbus-daemon", "dbus-broker", "login", "passwd", "sudo", "pipewire-bin", "wireplumber", "xwayland", "procps", NULL };
     if (pkg && pkg[0] && !strncmp(pkg, "lordos-", 7)) return 1;

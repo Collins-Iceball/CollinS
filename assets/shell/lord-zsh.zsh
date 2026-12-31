@@ -2,7 +2,7 @@
 # Mismas secuencias que lord-bash.sh: OSC 133 A/B/C/D (marcas de prompt y comandos),
 # OSC 7 (directorio) y OSC 1337 RemoteHost (usuario@host, para el cambio automático de perfil).
 
-[[ "$TERM_PROGRAM" == LordTerminal && -z "$LORD_TERM_INTEGRATION_LOADED" ]] || return 0
+[[ "$TERM_PROGRAM" == CollinSTerminal && -z "$LORD_TERM_INTEGRATION_LOADED" ]] || return 0
 typeset -g LORD_TERM_INTEGRATION_LOADED=1
 typeset -g __lord_ran=0
 

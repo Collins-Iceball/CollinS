@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # tools/toolkit-audit/gtk4.py — the GTK 4 harness of "lordos-testbench --toolkits" (installed in
-# /usr/lib/lordos/toolkit-audit/). It opens one standard window with PyGObject's GTK 4, checks from inside what a
+# /usr/lib/collins/toolkit-audit/). It opens one standard window with PyGObject's GTK 4, checks from inside what a
 # GTK 4 app sees on this compositor, prints ONE JSON line on stdout and exits by itself within 5 s.
 #
 #   GDK_BACKEND=wayland|x11 WAYLAND_DEBUG=1 python3 -I gtk4.py

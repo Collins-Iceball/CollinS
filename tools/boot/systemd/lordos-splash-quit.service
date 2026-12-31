@@ -8,5 +8,5 @@ ConditionPathExists=/usr/bin/plymouth
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/lordos/lordos-splash quit
+ExecStart=/usr/lib/collins/lordos-splash quit
 TimeoutStartSec=60

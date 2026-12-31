@@ -1,5 +1,5 @@
 /* machines.c — the `machines` command: LordOS's Machines from the terminal (docs/VIRTUALIZATION.md "From the
- * terminal"; approved by the maintainer 2026-11-21). Installed as /usr/lib/lordos/bin/machines, /usr/bin/machines a
+ * terminal"; approved by the maintainer 2026-11-21). Installed as /usr/lib/collins/bin/machines, /usr/bin/machines a
  * link to it.
  *
  *   machines list [--json]                     machines status NAME [--json]
@@ -90,7 +90,7 @@ static int load_json(const char *path, JDoc *d) {
 }
 
 static void load_catalog(const char *lang, const char *ns, JDoc *d) {
-    /* installed: /usr/lib/lordos/bin → /usr/lib/lordos/assets; built: server/build → assets */
+    /* installed: /usr/lib/collins/bin → /usr/lib/collins/assets; built: server/build → assets */
     const char *tries[] = { "%s/../assets/locales/%s/%s.json", "%s/../../assets/locales/%s/%s.json" };
     for (size_t i = 0; i < sizeof tries / sizeof tries[0]; i++) {
         char p[PATH_MAX + 96];

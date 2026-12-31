@@ -15,7 +15,7 @@ CYCLES=${2:-10}
 CARD=${3:-/dev/dri/card0}
 GPU=${4:-1}
 OUT=${OUT:-/tmp/gpu-cycle}
-LIB=${LIB:-/usr/lib/lordos}
+LIB=${LIB:-/usr/lib/collins}
 RT=$OUT/rt
 rm -rf "$OUT"
 mkdir -p "$RT" "$OUT/home"

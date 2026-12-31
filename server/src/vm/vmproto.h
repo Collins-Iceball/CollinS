@@ -333,7 +333,7 @@ enum { VJS_RUNNING = 0, VJS_DONE, VJS_FAILED };
 /* VAG_EXTRA_OFF / VAG_EXTRA_ON: the guest tools turn off (and back on) a display of the guest that isn't on a PCI
  * adapter while the one the picture shows is (AGK_EXTRA; VAC_EXTRA, VAC_EXTRA_OFF say when each is offered) */
 /* VAG_DISC (b = 1 in, 0 out): the LordOS Guest Tools disc (6.17) for a Linux guest without a usable qemu-guest-agent:
- * lord-vm puts its own copy (/usr/lib/lordos/guest/lordos-guest-tools-<arch>.iso, opened at the start, its SHA-256 the
+ * lord-vm puts its own copy (/usr/lib/collins/guest/lordos-guest-tools-<arch>.iso, opened at the start, its SHA-256 the
  * one compiled in) in the machine's CD drive in place of what was there, and takes it out once the guest agent answers
  * (qemu-guest-agent connects or lordos-guest says hello) or when asked. Never in a machine locked for anonymity. The
  * person runs its install.sh in the guest, which asks for the password with the guest's own prompt. Refused while the drive

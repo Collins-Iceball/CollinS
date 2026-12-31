@@ -5,8 +5,8 @@
 #   tools/iso/mkdeb-hwdata.sh <output folder>      (from the repository root; needs dpkg-deb)
 #
 # Prints only the path of the package on standard output. Contents, nothing else:
-#   /usr/lib/lordos/assets/hwreport/snapshot.json       assets/hwreport/snapshot.json (tools/hwreport/catalog.mjs)
-#   /usr/lib/lordos/assets/hwreport/snapshot.json.sig   its Ed25519 signature with the release key
+#   /usr/lib/collins/assets/hwreport/snapshot.json       assets/hwreport/snapshot.json (tools/hwreport/catalog.mjs)
+#   /usr/lib/collins/assets/hwreport/snapshot.json.sig   its Ed25519 signature with the release key
 #                                                       (tools/release/sign-hwsnapshot.sh, the maintainer's machine)
 #   /usr/share/doc/lordos-hwdata/                       copyright, changelog
 #
@@ -69,7 +69,7 @@ RFC=$(LC_ALL=C date -u -R -d "@$EPOCH" 2>/dev/null || LC_ALL=C date -u -j -r "$E
 
 PKG=$(mktemp -d)
 trap 'rm -rf "$PKG"' EXIT
-H="$PKG/usr/lib/lordos/assets/hwreport"
+H="$PKG/usr/lib/collins/assets/hwreport"
 D="$PKG/usr/share/doc/lordos-hwdata"
 install -d "$H" "$D" "$PKG/DEBIAN"
 install -m 644 "$SNAP" "$H/snapshot.json"

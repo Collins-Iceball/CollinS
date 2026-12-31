@@ -294,7 +294,7 @@
   "prefs.file.profiles": "الملفات الشخصية",
   "prefs.file.import": "استيراد الملفات الشخصية…",
   "prefs.file.export": "تصدير الملفات الشخصية…",
-  "prefs.file.backupsNote": "يقبل الاستيراد تصدير JSON من LordTerminal والملفات الشخصية أو التفضيلات لمحاكي طرفية آخر (.plist، .itermcolors)؛ ويُكتب ما تستورده في ملف الإعدادات.",
+  "prefs.file.backupsNote": "يقبل الاستيراد تصدير JSON من CollinSTerminal والملفات الشخصية أو التفضيلات لمحاكي طرفية آخر (.plist، .itermcolors)؛ ويُكتب ما تستورده في ملف الإعدادات.",
   "prefs.file.chooseTitle": "مكان حفظ إعدادات الطرفية",
   "prefs.file.exportTitle": "تصدير الملفات الشخصية للطرفية",
   "prefs.file.askMove": "هل تريد نقل الإعدادات الحالية إلى هذا الملف؟ من الآن فصاعدًا يُحفظ كل تغيير هنا.",

@@ -6,12 +6,12 @@
 #   tools/iso/mkdeb-themes.sh <output folder>      (from the repository root, after npm run build; needs dpkg-deb)
 #
 # Prints only the path of the package on standard output. Contents, nothing else:
-#   /usr/lib/lordos/themes/<id>/                       theme.json, theme.bundle.js and assets/, for each id in
+#   /usr/lib/collins/themes/<id>/                       theme.json, theme.bundle.js and assets/, for each id in
 #                                                      tools/iso/lordos-themes.ids (themes/<id> pinned from
 #                                                      LordOS-themes-official by tools/themes-sync.mjs, built by
 #                                                      npm run build)
-#   /usr/lib/lordos/code-manifest.d/lordos-themes.json the package's own code manifest (tools/code-manifest.mjs)
-#   /usr/lib/lordos/code-manifest.d/lordos-themes.sig  its Ed25519 signature with the release key (tools/release/
+#   /usr/lib/collins/code-manifest.d/lordos-themes.json the package's own code manifest (tools/code-manifest.mjs)
+#   /usr/lib/collins/code-manifest.d/lordos-themes.sig  its Ed25519 signature with the release key (tools/release/
 #                                                      sign-code.sh, on the maintainer's LordOS)
 #   /usr/share/doc/lordos-themes/                      copyright, changelog
 #
@@ -75,7 +75,7 @@ STAMP=$(TZ=UTC date -u -d "@$EPOCH" +%Y%m%d%H%M.%S 2>/dev/null || TZ=UTC date -u
 PKG=$(mktemp -d)
 CHK=$(mktemp -d)
 trap 'rm -rf "$PKG" "$CHK"' EXIT
-L="$PKG/usr/lib/lordos"
+L="$PKG/usr/lib/collins"
 D="$PKG/usr/share/doc/lordos-themes"
 install -d "$L/themes" "$L/code-manifest.d" "$D" "$PKG/DEBIAN"
 # the same files tools/iso/mkdeb.sh installed for these themes until 0.8.9.6.2

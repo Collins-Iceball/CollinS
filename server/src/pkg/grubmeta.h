@@ -18,7 +18,7 @@
 
 #include <stddef.h>
 
-#define GRUBMETA_DEB_DIR "/usr/lib/lordos/installer/grub"   /* on the live ISO (tools/iso/build.sh) */
+#define GRUBMETA_DEB_DIR "/usr/lib/collins/installer/grub"   /* on the live ISO (tools/iso/build.sh) */
 #define GRUBMETA_WANT    "/var/lib/lordos/grub-meta.want"    /* written by migration 014, root only */
 
 /* The package for the firmware: efi 1 → grub-efi-amd64 / grub-efi-arm64; efi 0 → grub-pc (x86-64), NULL elsewhere. */

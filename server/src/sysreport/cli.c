@@ -57,7 +57,7 @@ static int usage(int fetch) {
 /* lordos-fetch's lines from the build, as About shows them: the compositor's version, the UI engine, and the build
  * with the state of the system code. That state is the signature of <LordOS folder>/code-manifest.json with the key
  * this build trusts (what lord-server checks first, sec/codesig.h; the folder is this binary's ../, so
- * /usr/lib/lordos when installed); lord-server also checks each file's hash when it loads it. */
+ * /usr/lib/collins when installed); lord-server also checks each file's hash when it loads it. */
 static void fetch_build_facts(FetchLive *l) {
     snprintf(l->server, sizeof l->server, "lord-server %s", LORD_VERSION);
     if (LORD_REACT_VERSION[0])

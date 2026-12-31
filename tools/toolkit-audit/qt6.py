@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # tools/toolkit-audit/qt6.py — the Qt 6 harness of `lordos-testbench --toolkits` (installed to
-# /usr/lib/lordos/toolkit-audit/qt6.py by tools/iso/mkdeb.sh).
+# /usr/lib/collins/toolkit-audit/qt6.py by tools/iso/mkdeb.sh).
 #
 # It opens one 600x400 window with PyQt6, runs the checks it can see from inside the toolkit, prints ONE JSON
 # line on stdout and exits by itself within 5 s:

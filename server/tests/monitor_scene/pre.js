@@ -12,10 +12,10 @@
   const CHROME = { app: 'desktop:google-chrome', appName: 'Google Chrome', exe: '/opt/google/chrome/chrome' };
   const fake = (me) => [
     P(1, 0, 'systemd', 0, { user: 'root', prot: 'init', exe: '/usr/lib/systemd/systemd' }),
-    P(410, 1, 'lord-sessiond', 0, { user: 'root', prot: 'system', exe: '/usr/lib/lordos/lord-sessiond', rss: 9 * MB }),
-    P(520, 410, 'lord-server', me, { app: 'lordos', self: true, prot: 'session', exe: '/usr/lib/lordos/lord-server', rss: 412 * MB, cpu: 0.031, threads: 23 }),
-    P(531, 520, 'lord-media', me, { app: 'lordos', prot: 'system', exe: '/usr/lib/lordos/lord-media', rss: 38 * MB }),
-    P(540, 520, 'lord-server', me, { app: 'lpk:mail', exe: '/usr/lib/lordos/lord-server', rss: 96 * MB, cpu: 0.004, threads: 6 }),
+    P(410, 1, 'lord-sessiond', 0, { user: 'root', prot: 'system', exe: '/usr/lib/collins/lord-sessiond', rss: 9 * MB }),
+    P(520, 410, 'lord-server', me, { app: 'lordos', self: true, prot: 'session', exe: '/usr/lib/collins/lord-server', rss: 412 * MB, cpu: 0.031, threads: 23 }),
+    P(531, 520, 'lord-media', me, { app: 'lordos', prot: 'system', exe: '/usr/lib/collins/lord-media', rss: 38 * MB }),
+    P(540, 520, 'lord-server', me, { app: 'lpk:mail', exe: '/usr/lib/collins/lord-server', rss: 96 * MB, cpu: 0.004, threads: 6 }),
     P(2100, 410, 'chrome', me, { ...CHROME, rss: 512 * MB, pss: 380 * MB, cpu: 0.064, threads: 41 }),
     P(2106, 2100, 'chrome', me, { ...CHROME, cmd: 'chrome --type=zygote', rss: 61 * MB, threads: 3 }),
     P(2107, 2106, 'chrome', me, { ...CHROME, cmd: 'chrome --type=zygote', rss: 22 * MB, threads: 2 }),
@@ -27,7 +27,7 @@
     P(2400, 410, 'chrome', me, { app: 'desktop:chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default', appName: 'WhatsApp Web', exe: '/opt/google/chrome/chrome', rss: 220 * MB, cpu: 0.012, threads: 22 }),
     P(2600, 410, 'bwrap', me, { app: 'flatpak:org.gimp.GIMP', appName: 'GNU Image Manipulation Program', exe: '/usr/bin/bwrap', rss: 2 * MB }),
     P(2601, 2600, 'gimp-2.10', me, { app: 'flatpak:org.gimp.GIMP', appName: 'GNU Image Manipulation Program', exe: '/app/bin/gimp-2.10', rss: 182 * MB, cpu: 0.009, threads: 12 }),
-    P(2700, 520, 'lord-web', me, { app: 'desktop:lordos-web-calendar', exe: '/usr/lib/lordos/lord-web', rss: 58 * MB, threads: 9 }),
+    P(2700, 520, 'lord-web', me, { app: 'desktop:lordos-web-calendar', exe: '/usr/lib/collins/lord-web', rss: 58 * MB, threads: 9 }),
     P(2701, 2700, 'WebKitWebProces', me, { app: 'desktop:lordos-web-calendar', exe: '/usr/lib/x86_64-linux-gnu/webkitgtk-6.0/WebKitWebProcess', rss: 151 * MB, cpu: 0.015, threads: 16 }),
     P(3000, 520, 'bash', me, { app: 'lordos:terminal', exe: '/usr/bin/bash', rss: 5 * MB }),
     P(3011, 3000, 'claude', me, { app: 'lordos:terminal', exe: '/home/alex/.local/share/claude/versions/2.1/claude', rss: 268 * MB, cpu: 0.042, threads: 18 }),
@@ -58,7 +58,7 @@
     return out;
   }
   const OWN = {
-    '/usr/lib/lordos/lord-sessiond': 'lordos', '/usr/lib/lordos/lord-server': 'lordos', '/usr/lib/lordos/lord-media': 'lordos', '/usr/lib/lordos/lord-web': 'lordos-web',
+    '/usr/lib/collins/lord-sessiond': 'lordos', '/usr/lib/collins/lord-server': 'lordos', '/usr/lib/collins/lord-media': 'lordos', '/usr/lib/collins/lord-web': 'lordos-web',
     '/opt/google/chrome/chrome': 'google-chrome-stable', '/opt/google/chrome/chrome_crashpad_handler': 'google-chrome-stable', '/usr/bin/bwrap': 'bubblewrap',
     '/usr/lib/x86_64-linux-gnu/webkitgtk-6.0/WebKitWebProcess': 'libwebkitgtk-6.0-4', '/usr/bin/bash': 'bash', '/usr/bin/dash': 'dash', '/usr/bin/sleep': 'coreutils',
     '/usr/bin/make': 'make', '/usr/libexec/gcc/x86_64-linux-gnu/14/cc1': 'cpp-14-x86-64-linux-gnu', '/usr/bin/pipewire': 'pipewire-bin',

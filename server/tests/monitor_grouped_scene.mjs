@@ -40,7 +40,7 @@ const signals = [];
 lord.locale.catalog = (lang, ns) => (lang === 'en' && ns === 'monitor' ? JSON.stringify(monitorEn) : null);
 lord.monitor = new Proxy({
   signal: (pid, st, kind) => { signals.push(`${pid}:${st}:${kind}`); return null; },
-  exeOwners: (paths) => Object.fromEntries(paths.map((p) => [p, { '/usr/lib/lordos/lord-server': 'lordos', '/opt/google/chrome/chrome': 'google-chrome-stable',
+  exeOwners: (paths) => Object.fromEntries(paths.map((p) => [p, { '/usr/lib/collins/lord-server': 'lordos', '/opt/google/chrome/chrome': 'google-chrome-stable',
     '/opt/google/chrome/chrome_crashpad_handler': 'google-chrome-stable', '/usr/bin/bash': 'bash' }[p] ?? ''])),
 }, { get: (o, k) => (k in o ? o[k] : () => null) });
 lord.pkg = new Proxy({ info: (name) => ({ name, origin: name === 'google-chrome-stable' ? 'Google LLC' : 'Debian' }) }, { get: (o, k) => (k in o ? o[k] : () => null) });
@@ -51,7 +51,7 @@ const P = (pid, ppid, name, o = {}) => ({ pid, ppid, name, uid: ME, user: 'alex'
   start: st / 100, prot: null, self: false, ...o });
 const CHROME = { app: 'desktop:google-chrome', appName: 'Google Chrome', exe: '/opt/google/chrome/chrome' };
 let list = [
-  P(500, 1, 'lord-server', { app: 'lordos', self: true, prot: 'session', exe: '/usr/lib/lordos/lord-server', rss: 300 * MB, cpu: 0.02 }),
+  P(500, 1, 'lord-server', { app: 'lordos', self: true, prot: 'session', exe: '/usr/lib/collins/lord-server', rss: 300 * MB, cpu: 0.02 }),
   P(600, 500, 'chrome', { ...CHROME, rss: 400 * MB, cpu: 0.10, threads: 40 }),
   P(601, 600, 'chrome', { ...CHROME, rss: 50 * MB }),
   P(603, 601, 'chrome', { ...CHROME, rss: 200 * MB, cpu: 0.30, threads: 20 }),

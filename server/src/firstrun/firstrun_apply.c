@@ -1,5 +1,5 @@
 /* firstrun_apply.c — lordos-firstrun: applies lordos-firstrun.txt once, as root, on the first boot of
- * a LordOS Raspberry Pi image (called by /usr/lib/lordos/rpi/firstboot). See docs/IMAGER.md.
+ * a LordOS Raspberry Pi image (called by /usr/lib/collins/rpi/firstboot). See docs/IMAGER.md.
  *
  *   lordos-firstrun check <file>                         parse only; prints "ok" or the reason
  *   lordos-firstrun apply <file> [--root DIR --boot DIR] parse, apply, shred the file

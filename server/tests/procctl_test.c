@@ -92,12 +92,12 @@ int main(void) {
         snprintf(f, sizeof f, "%s/lordos.list", dir);
         if ((o = fopen(f, "w"))) {
             for (int i = 0; i < 300; i++) fputc('x', o);          /* a long line in the middle is skipped, not misread */
-            fputs("\n/usr/lib/lordos/lord-server\n", o);
+            fputs("\n/usr/lib/collins/lord-server\n", o);
             fclose(o);
         }
         snprintf(f, sizeof f, "%s/lordos.md5sums", dir);
         if ((o = fopen(f, "w"))) { fputs("/home/u/bin/tool\n", o); fclose(o); }    /* not a list */
-        const char *paths[] = { "/home/u/bin/tool", "/opt/google/chrome/chrome", "/usr/lib/lordos/lord-server", "/usr/sbin/ldconfig" };
+        const char *paths[] = { "/home/u/bin/tool", "/opt/google/chrome/chrome", "/usr/lib/collins/lord-server", "/usr/sbin/ldconfig" };
         char out[4][EXEOWN_PKG_MAX];
         CHECK(exeown_scan(dir, paths, 4, out) == 3);
         CHECK(STREQ(out[0], "") && STREQ(out[1], "google-chrome-stable") && STREQ(out[2], "lordos") && STREQ(out[3], "libc-bin"));
@@ -125,9 +125,9 @@ int main(void) {
     CHECK(STREQ(proc_protect_reason(1, 0, "systemd", "/usr/lib/systemd/systemd", NULL, 999), "init"));
     CHECK(STREQ(proc_protect_reason(2, 0x00200000, "kthreadd", "", NULL, 999), "kernel"));
     CHECK(STREQ(proc_protect_reason(77, 0x00200000, "kworker/0:1", "", NULL, 999), "kernel"));
-    CHECK(STREQ(proc_protect_reason(999, 0, "lord-server", "/usr/lib/lordos/bin/lord-server", NULL, 999), "session"));
-    CHECK(STREQ(proc_protect_reason(500, 0, "lord-server", "/usr/lib/lordos/bin/lord-server", "--term-holder", 999), "system"));
-    CHECK(proc_protect_reason(501, 0, "lord-server", "/usr/lib/lordos/bin/lord-server", "--app", 999) == NULL);
+    CHECK(STREQ(proc_protect_reason(999, 0, "lord-server", "/usr/lib/collins/bin/lord-server", NULL, 999), "session"));
+    CHECK(STREQ(proc_protect_reason(500, 0, "lord-server", "/usr/lib/collins/bin/lord-server", "--term-holder", 999), "system"));
+    CHECK(proc_protect_reason(501, 0, "lord-server", "/usr/lib/collins/bin/lord-server", "--app", 999) == NULL);
     const char *sys[] = { "lord-sessiond", "lord-netperm", "lord-netd", "lord-fand", "lord-vault", "lord-maild", "lord-doc", "lord-media",
                           "lord-admin", "pipewire", "pipewire-pulse", "wireplumber" };
     for (size_t i = 0; i < sizeof sys / sizeof sys[0]; i++) CHECK(STREQ(proc_protect_reason(600, 0, sys[i], "", NULL, 999), "system"));

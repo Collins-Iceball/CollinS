@@ -64,7 +64,7 @@
  *              once no vGPU is left                                                                            anyone
  *   vm-memlock      "<pid>"                         the locked-memory limit of the caller's QEMU of a machine with a vGPU
  *              (maintainer's decision 2026-11-21): a live /usr/bin/qemu-system-* of the caller whose parent is the
- *              installed /usr/lib/lordos/bin/lord-vm, whose -uuid and vfio-pci-nohotplug sysfsdev name a vGPU the caller
+ *              installed /usr/lib/collins/bin/lord-vm, whose -uuid and vfio-pci-nohotplug sysfsdev name a vGPU the caller
  *              made and which holds that vGPU's /dev/vfio/<group> open; one grant per vGPU (pid and start time noted,
  *              another refused while it lives); soft and hard RLIMIT_MEMLOCK of that one process = its -m + 512 MB,
  *              refused when every live grant together would pass the cap (vm.memlockCap need= cap=<free>). Nothing else

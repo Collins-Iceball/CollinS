@@ -25,7 +25,7 @@
 #include <unistd.h>
 
 #ifndef STUDIO_BG_CATALOG
-#define STUDIO_BG_CATALOG "/usr/lib/lordos/assets/studio/backgrounds.json"
+#define STUDIO_BG_CATALOG "/usr/lib/collins/assets/studio/backgrounds.json"
 #endif
 #ifndef STUDIO_BG_STORE
 #define STUDIO_BG_STORE "/var/lib/lordos/studio"

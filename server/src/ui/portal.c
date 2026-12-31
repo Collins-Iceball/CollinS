@@ -73,7 +73,7 @@ static char font_ui[64] = "Sans 10", font_mono[64] = "Monospace 10";   /* fonts_
 #define ICON_THEME "Adwaita"          /* LordOS's own icons come from it (iconfind.c); GTK's default, "gnome", is gone */
 
 /* LordOS's fonts where fontconfig, and so a Flatpak app's sandbox (/run/host/fonts), can see them: the lordos package
- * installs Inter and JetBrains Mono there as well as in /usr/lib/lordos/assets/fonts (tools/iso/mkdeb.sh). */
+ * installs Inter and JetBrains Mono there as well as in /usr/lib/collins/assets/fonts (tools/iso/mkdeb.sh). */
 #define LORDOS_FONT_DIR "/usr/share/fonts/truetype/lordos"
 
 enum { V_U, V_S, V_RGB, V_D };
@@ -622,7 +622,7 @@ static int proc_descends(unsigned pid, unsigned anc, int max) {
 }
 
 /* The one program the descent rule trusts (tests point it at their own build). */
-const char *portal_lord_open_path = "/usr/lib/lordos/bin/lord-open";
+const char *portal_lord_open_path = "/usr/lib/collins/bin/lord-open";
 
 /* pid runs lord-open: the kernel's /proc/<pid>/exe is the same file (device and inode) as the installed one, read
  * while the bus's pidfd of the caller (ProcessFD) still names that pid before and after (portal_pidfd_is), so a pid

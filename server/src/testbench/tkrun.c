@@ -1,6 +1,6 @@
 /* tkrun.c — `lordos-testbench --toolkits`: runs the toolkit harnesses (tkrun.h, docs/TOOLKIT-AUDIT.md).
  *
- * Each harness is a small Python 3 program installed in /usr/lib/lordos/toolkit-audit/. It runs only when its
+ * Each harness is a small Python 3 program installed in /usr/lib/collins/toolkit-audit/. It runs only when its
  * bindings are already installed (a quick import probe first); nothing is ever installed. It runs as this user,
  * in its own process group, with a clean environment: the session's display variables, the backend variable
  * (GDK_BACKEND or QT_QPA_PLATFORM), WAYLAND_DEBUG=1 and the C locale (so the stderr patterns are English). Its
@@ -445,8 +445,8 @@ static void load_catalog(const char *lang, JDoc *d) {
     self[k > 0 ? k : 0] = 0;
     char *sl = strrchr(self, '/');
     if (sl) *sl = 0;
-    /* installed: /usr/lib/lordos/assets; built: server/build → assets */
-    snprintf(p, sizeof p, "/usr/lib/lordos/assets/locales/%s/toolkitaudit.json", lang);
+    /* installed: /usr/lib/collins/assets; built: server/build → assets */
+    snprintf(p, sizeof p, "/usr/lib/collins/assets/locales/%s/toolkitaudit.json", lang);
     load_json(p, d);
     if (d->root) return;
     snprintf(p, sizeof p, "%s/../../assets/locales/%s/toolkitaudit.json", self, lang);

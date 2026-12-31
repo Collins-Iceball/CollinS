@@ -8,7 +8,7 @@
 #include <stddef.h>
 
 /* the binary of the lordos-rclone package; Connect to Server uses it too (lan/rconnect.c) */
-#define CLOUD_RCLONE "/usr/lib/lordos/rclone/rclone"
+#define CLOUD_RCLONE "/usr/lib/collins/rclone/rclone"
 /* firewall app desktop:lordos-cloud, scope app-lordos-lordos-cloud.scope (reserved: sec/cgroup.h app_scope_reserved) */
 #define CLOUD_SCOPE "lordos-cloud"
 

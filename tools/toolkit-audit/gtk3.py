@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# gtk3.py — the GTK 3 harness of `lordos-testbench --toolkits` (installed as /usr/lib/lordos/toolkit-audit/gtk3.py).
+# gtk3.py — the GTK 3 harness of `lordos-testbench --toolkits` (installed as /usr/lib/collins/toolkit-audit/gtk3.py).
 #
 # A small GTK 3 window (PyGObject, Gtk 3.0) that checks from the inside how GTK 3 behaves on the running compositor,
 # on the backend the orchestrator picks with GDK_BACKEND (wayland, or x11 under Xwayland). It prints ONE JSON line

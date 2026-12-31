@@ -10,7 +10,7 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const box = (id) => { try { const l = lord.getLayout(id); return l && l[2] > 0 && l[3] > 0 ? l : null; } catch (e) { return null; } };
   const step = (what, ok, extra) => log(`${what} ${ok ? 'done' : 'missing'}${extra ? ` (${extra})` : ''}`);
-  const KEYS = ['os', 'kernel', 'host', 'cpu', 'memory', 'case', 'uptime', 'bootTime', 'server', 'engine', 'codeLabel', 'display', 'ram', 'render', 'pauses'];
+  const KEYS = ['os', 'kernel', 'host', 'cpu', 'memory', 'case', 'uptime', 'bootTime', 'display'];
   const SIZE = 12;   // typeScale.callout
   let n = 0;
   const shot = async (name) => {
@@ -45,12 +45,12 @@
         if (!fits || !inside(b, row) || !inside(row, list)) bad.push(`${k} "${s}" text ${Math.round(whole)} box ${b.map(Math.round).join(',')} row ${row ? row.map(Math.round).join(',') : '-'}`);
       }
     }
-    step(`${label}: the labels are on screen`, seen >= 12, `${seen} labels`);
+    step(`${label}: the labels are on screen`, seen >= 7, `${seen} labels`);
     step(`${label}: no label is cut`, !bad.length, bad.join('; '));
   };
   (async () => {
     await sleep(2500);
-    log(`language ${sdk.t('about.pauses')} (${sdk.direction()})`);
+    log(`language ${sdk.t('about.display')} (${sdk.direction()})`);
     await front(490, Math.min(730, lord.screen.height - 70));
     check('its own size');
     await shot('about');

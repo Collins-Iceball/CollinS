@@ -36,7 +36,7 @@ let st = 9000;
 const P = (pid, ppid, name, o = {}) => ({ pid, ppid, name, uid: ME, user: 'alex', cmd: name, exe: `/usr/bin/${name}`, cpu: 0, rss: 10 * MB, threads: 1, st: st += 10,
   start: st / 100, prot: null, self: false, ...o });
 const NAMES = ['bash', 'node', 'claude', 'sh', 'make', 'cc1', 'python3', 'git', 'ssh', 'rg'];
-const list = [P(500, 1, 'lord-server', { app: 'lordos', self: true, prot: 'session', exe: '/usr/lib/lordos/lord-server' })];
+const list = [P(500, 1, 'lord-server', { app: 'lordos', self: true, prot: 'session', exe: '/usr/lib/collins/lord-server' })];
 for (let i = 0; i < N / 10; i++) {
   const sh = 1000 + i * 20;
   list.push(P(sh, 500, 'bash', { app: 'lordos:terminal' }));

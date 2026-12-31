@@ -1,6 +1,6 @@
 /* lordosbackup.c — the `lordos-backup` command: LordOS Backups from the terminal (docs/SYSTEM.md "Backups from the
  * terminal"; approved by the maintainer 2026-11-29; AGENTS.md "The lordos-backup command's session channel").
- * Installed as /usr/lib/lordos/bin/lordos-backup, /usr/bin/lordos-backup a link to it.
+ * Installed as /usr/lib/collins/bin/lordos-backup, /usr/bin/lordos-backup a link to it.
  *
  *   lordos-backup status [--json]                    lordos-backup list [--json]
  *   lordos-backup ls BACKUP [PATH] [--json]          lordos-backup now [--wait]
@@ -74,7 +74,7 @@ static int load_json(const char *path, JDoc *d) {
 }
 
 static void load_catalog(const char *lang, const char *ns, JDoc *d) {
-    /* installed: /usr/lib/lordos/bin → /usr/lib/lordos/assets; built: server/build → assets */
+    /* installed: /usr/lib/collins/bin → /usr/lib/collins/assets; built: server/build → assets */
     const char *tries[] = { "%s/../assets/locales/%s/%s.json", "%s/../../assets/locales/%s/%s.json" };
     for (size_t i = 0; i < sizeof tries / sizeof tries[0]; i++) {
         char p[PATH_MAX + 96];

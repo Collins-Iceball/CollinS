@@ -166,7 +166,7 @@ void disk_act_resize_probe(const AdminReq *r, const char *arg, size_t len);
 void disk_act_resize(const AdminReq *r, const char *arg, size_t len);
 
 /* The Store's Disk Formats item: FAT, exFAT, NTFS, HFS+ and APFS on the desktop (mount; making and renaming NTFS). */
-#define DISK_FORMATS_MARK "/usr/lib/lordos/disk-formats.enabled"
+#define DISK_FORMATS_MARK "/usr/lib/collins/disk-formats.enabled"
 
 /* All are A_ANYONE: each one requires an administrator for internal disks (removable ones are
  * open to any session user, like udisks) and refuses the system disk. The smart-* ones

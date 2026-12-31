@@ -230,7 +230,7 @@ fi
 # --gpu: lordos-sysreport builds the report from world-readable files and scrubs the user's and the computer's names
 # and the home's path itself; it reads nothing that needs root, so no password is asked
 if [ "$gpu" = 1 ]; then
-    R=/usr/lib/lordos/bin/lordos-sysreport
+    R=/usr/lib/collins/bin/lordos-sysreport
     [ -x "$R" ] || R=$(command -v lordos-sysreport 2>/dev/null)
     if [ -z "$R" ] || ! "$R" gpu; then
         echo "lordos-issue: this LordOS can't make the graphics report: its lordos-sysreport has no 'gpu' command yet" >&2
@@ -410,7 +410,7 @@ have() { command -v "$1" >/dev/null 2>&1; }
 
     step "signed code and apps"
     section "Integrity"
-    L=/usr/lib/lordos/bin/lord-server
+    L=/usr/lib/collins/bin/lord-server
     if [ -x "$L" ]; then
         echo "-- LordOS's signed code"
         "$L" --check-code 2>&1 | grep -v -E '^ok +|^code: hash ok' | tail -n 15
@@ -437,7 +437,7 @@ have() { command -v "$1" >/dev/null 2>&1; }
 
     # another login screen enabled at boot next to LordOS's fights it for the screen (GitHub #187)
     section "Other display managers enabled at boot"
-    if [ -x /usr/lib/lordos/lordos-dm-check ]; then /usr/lib/lordos/lordos-dm-check && echo none; fi
+    if [ -x /usr/lib/collins/lordos-dm-check ]; then /usr/lib/collins/lordos-dm-check && echo none; fi
     end
 
     section "Firmware messages"

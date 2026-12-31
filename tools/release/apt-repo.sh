@@ -403,7 +403,7 @@ check_hwdata() {
     command -v openssl >/dev/null 2>&1 || die "openssl is needed to check the snapshot of $1"
     t=$(mktemp -d)
     debtool dpkg-deb --fsys-tarfile "$1" | tar -x -C "$t" -f - || { rm -rf "$t"; die "cannot read $1"; }
-    h=$t/usr/lib/lordos/assets/hwreport
+    h=$t/usr/lib/collins/assets/hwreport
     [ -f "$h/snapshot.json" ] && [ -f "$h/snapshot.json.sig" ] || { rm -rf "$t"; die "$1 has no signed snapshot (tools/release/sign-hwsnapshot.sh)"; }
     { base64 -d < "$h/snapshot.json.sig" > "$t/sig.bin" || base64 -D < "$h/snapshot.json.sig" > "$t/sig.bin"; } 2>/dev/null
     openssl pkeyutl -verify -pubin -inkey "$pub" -rawin -in "$h/snapshot.json" -sigfile "$t/sig.bin" >/dev/null 2>&1 ||
@@ -428,7 +428,7 @@ check_themes() {
     command -v openssl >/dev/null 2>&1 || die "openssl is needed to check the code manifest of $1"
     t=$(mktemp -d)
     debtool dpkg-deb --fsys-tarfile "$1" | tar -x -C "$t" -f - || { rm -rf "$t"; die "cannot read $1"; }
-    h=$t/usr/lib/lordos/code-manifest.d
+    h=$t/usr/lib/collins/code-manifest.d
     [ -f "$h/lordos-themes.json" ] && [ -f "$h/lordos-themes.sig" ] || { rm -rf "$t"; die "$1 has no signed code manifest (tools/release/sign-code.sh)"; }
     { base64 -d < "$h/lordos-themes.sig" > "$t/sig.bin" || base64 -D < "$h/lordos-themes.sig" > "$t/sig.bin"; } 2>/dev/null
     openssl pkeyutl -verify -pubin -inkey "$pub" -rawin -in "$h/lordos-themes.json" -sigfile "$t/sig.bin" >/dev/null 2>&1 ||

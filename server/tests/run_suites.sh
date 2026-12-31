@@ -862,8 +862,8 @@ EOF
     if have python3 && [ -x build/cloud-harness ]; then run "cloud-signin-fake (src/cloud, OneDrive's drive choice, turning accounts off)" sh tests/cloud_signin_fake.sh build
     else skip "cloud-signin-fake" "python3 and build/cloud-harness"; fi
     # encrypted folders (#265) against rclone's own WebDAV server: names and contents encrypted, the kit read by a plain rclone
-    if have python3 && have fusermount3 && [ -x build/cloud-harness ] && [ -x /usr/lib/lordos/rclone/rclone ]; then
-        run "cloud-crypt-integration (src/cloud, encrypted folders and their recovery kit)" sh tests/cloud_crypt_integration.sh build /usr/lib/lordos/rclone/rclone
+    if have python3 && have fusermount3 && [ -x build/cloud-harness ] && [ -x /usr/lib/collins/rclone/rclone ]; then
+        run "cloud-crypt-integration (src/cloud, encrypted folders and their recovery kit)" sh tests/cloud_crypt_integration.sh build /usr/lib/collins/rclone/rclone
     else skip "cloud-crypt-integration" "python3, fusermount3, build/cloud-harness and lordos-rclone"; fi
     if have node; then run "mail-foldertree-test (apps/mail)" node tests/mail_foldertree_test.mjs; fi
     if have node; then run "mail-auth-model-test (sdk/mailauthmodel.js)" node tests/mail_auth_model_test.mjs; fi

@@ -300,7 +300,7 @@ static int binary_ok(void) {
  * doc/helper.c, monitor/nvgpu_main.c) keep working. */
 static void session_reaper(pid_t pid, const char *user, int greeter) {
     syscall(SYS_close_range, 3, ~0u, 0);
-    prctl(PR_SET_NAME, "lord-sessreap");
+    prctl(PR_SET_NAME, "collins-reaper");
     signal(SIGHUP, SIG_IGN);                /* lord-sessiond's reload and stop are not for it */
     signal(SIGTERM, SIG_IGN);
     signal(SIGPIPE, SIG_IGN);
@@ -368,7 +368,7 @@ static void spawn(const struct passwd *pw, const char *rt, const char *lang, int
         /* fallback-bin last: fastfetch and neofetch run lordos-fetch until the real package is installed
          * (packaging/fallback-bin/fastfetch); the Terminal's zsh and fish keep this PATH, bash re-adds it from
          * /etc/profile.d/lordos-fallback.sh */
-        env[ne++] = "PATH=/usr/local/bin:/usr/bin:/bin:/usr/games:/usr/lib/lordos/fallback-bin";
+        env[ne++] = "PATH=/usr/local/bin:/usr/bin:/bin:/usr/games:/usr/lib/collins/fallback-bin";
         env[ne++] = (char *)lang;
         env[ne++] = xdg;
         env[ne++] = home;

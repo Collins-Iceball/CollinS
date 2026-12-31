@@ -133,7 +133,7 @@ done
 chroot "$CH" getent passwd collins | grep -q ':CollinS' && echo "  ok       user CollinS" || echo "  MISSING  user CollinS"
 grep -qx CollinS-live "$CH/etc/hostname" && echo "  ok       computer name CollinS-live" || echo "  MISSING  computer name CollinS-live"
 grep -q '^NAME="CollinS"' "$CH/usr/lib/os-release" && echo "  ok       system name CollinS" || echo "  MISSING  system name CollinS"
-chroot "$CH" sh -c 'for f in /usr/lib/lordos/bin/*; do ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|  BROKEN $f:|"; done' || true
+chroot "$CH" sh -c 'for f in /usr/lib/collins/bin/*; do ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|  BROKEN $f:|"; done' || true
 INNER
 
 chroot "$B" /usr/bin/env -i TERM="${TERM:-dumb}" /bin/bash /root/inner.sh

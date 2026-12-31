@@ -278,7 +278,7 @@
   "prefs.file.profiles": "نمایه‌ها",
   "prefs.file.import": "وارد کردن نمایه‌ها…",
   "prefs.file.export": "صادر کردن نمایه‌ها…",
-  "prefs.file.backupsNote": "وارد کردن، خروجی JSON از LordTerminal و نمایه‌ها یا ترجیحات یک شبیه‌ساز پایانهٔ دیگر (‎.plist، ‎.itermcolors) را می‌پذیرد؛ آنچه وارد می‌کنید در فایل پیکربندی نوشته می‌شود.",
+  "prefs.file.backupsNote": "وارد کردن، خروجی JSON از CollinSTerminal و نمایه‌ها یا ترجیحات یک شبیه‌ساز پایانهٔ دیگر (‎.plist، ‎.itermcolors) را می‌پذیرد؛ آنچه وارد می‌کنید در فایل پیکربندی نوشته می‌شود.",
   "prefs.file.chooseTitle": "پیکربندی «پایانه» کجا نگه داشته شود",
   "prefs.file.exportTitle": "صادر کردن نمایه‌های «پایانه»",
   "prefs.file.askMove": "پیکربندی کنونی به این فایل منتقل شود؟ از این پس هر تغییر اینجا ذخیره می‌شود.",

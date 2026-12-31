@@ -4,7 +4,7 @@
 //       packages the app; signs it with --key, with $LPK_KEY or with ~/.config/lordos/lpk-key.json
 //       (if it exists). Without a key the result is «Unsigned» (still with contenido.json, to detect damage).
 //   node tools/lpk.mjs tree <folder> <output folder> --key key.json [--companion binary]
-//       a signed unpacked tree for /usr/lib/lordos-apps/<id>/ (a packaged app, installed by a .deb; docs/GO-LINK.md):
+//       a signed unpacked tree for /usr/lib/collins-apps/<id>/ (a packaged app, installed by a .deb; docs/GO-LINK.md):
 //       the only form that may declare "companion", screen-share or remote-input. Its key must be a Verified author's.
 //   node tools/lpk.mjs keygen [--name "Name"] [--out file]
 //       creates an Ed25519 key pair (default ~/.config/lordos/lpk-key.json, mode 600).

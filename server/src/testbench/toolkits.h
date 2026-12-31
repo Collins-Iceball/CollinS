@@ -4,7 +4,7 @@
  * tests/toolkit_audit_test.c with fake harnesses.
  *
  * A combination is one toolkit on one backend (gtk4-wayland, qt5-xcb, ...): its harness, a small Python 3 program in
- * /usr/lib/lordos/toolkit-audit/, opens one window, checks from inside what an app of that toolkit sees, prints ONE
+ * /usr/lib/collins/toolkit-audit/, opens one window, checks from inside what an app of that toolkit sees, prints ONE
  * JSON line and exits. Its checks are weighted, and on Wayland every global it bound is one more check (weight 1)
  * that passes when no protocol error is attributed to it. A crash, a kill at 8 s or a fatal Wayland, EGL or Vulkan
  * error gives the combination 0 %. Privacy: a result carries only toolkit names and versions, the backend, numbers

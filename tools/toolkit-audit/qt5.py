@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # tools/toolkit-audit/qt5.py — the Qt 5 harness of the toolkit audit (`lordos-testbench --toolkits`, docs/WAYLAND.md).
-# Installed as /usr/lib/lordos/toolkit-audit/qt5.py. It runs only when PyQt5 is already installed (python3-pyqt5,
+# Installed as /usr/lib/collins/toolkit-audit/qt5.py. It runs only when PyQt5 is already installed (python3-pyqt5,
 # and qtwayland5 for the Wayland backend): LordOS depends on neither and this program never installs anything.
 #
 # The orchestrator picks the backend with QT_QPA_PLATFORM (wayland or xcb) and, on Wayland, sets WAYLAND_DEBUG=1 to

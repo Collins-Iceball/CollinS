@@ -4,57 +4,57 @@
 #        DEBUG_SYMBOLS=1 tools/iso/mkdeb.sh ...   also keeps lord-server's and lord-sessiond's symbols in <output>.debug/
 #
 # Contents:
-#   /usr/lib/lordos/bin/lord-sessiond     sessions, login screen and remote desktop (root)
-#   /usr/lib/lordos/bin/lord-netperm      per-app network permissions with cgroup BPF (root, own service)
-#   /usr/lib/lordos/bin/lord-netd         system networking (root; launched and watched by lord-sessiond)
-#   /usr/lib/lordos/bin/lord-fand         fan control by temperature (root, own service, enabled)
-#   /usr/lib/lordos/bin/lord-autoinstall  the live ISO's unattended install (root, lordos-autoinstall.service; docs/UNATTENDED.md)
-#   /usr/lib/lordos/bin/lord-browser-prefs  the Chromium-based browsers' initial preferences (root, run only by
+#   /usr/lib/collins/bin/lord-sessiond     sessions, login screen and remote desktop (root)
+#   /usr/lib/collins/bin/lord-netperm      per-app network permissions with cgroup BPF (root, own service)
+#   /usr/lib/collins/bin/lord-netd         system networking (root; launched and watched by lord-sessiond)
+#   /usr/lib/collins/bin/lord-fand         fan control by temperature (root, own service, enabled)
+#   /usr/lib/collins/bin/lord-autoinstall  the live ISO's unattended install (root, lordos-autoinstall.service; docs/UNATTENDED.md)
+#   /usr/lib/collins/bin/lord-browser-prefs  the Chromium-based browsers' initial preferences (root, run only by
 #                                         migration 009; no arguments; docs/PACKAGES.md "Browser defaults")
-#   /usr/lib/lordos/bin/lord-pkexec       /usr/bin/pkexec on LordOS, no privilege (docs/PRIVACY.md); the real one
+#   /usr/lib/collins/bin/lord-pkexec       /usr/bin/pkexec on LordOS, no privilege (docs/PRIVACY.md); the real one
 #                                         is diverted to /usr/bin/pkexec.distrib by postinst
-#   /usr/lib/lordos/bin/lord-server       each session's server (looks for ../themes and ../assets)
+#   /usr/lib/collins/bin/lord-server       each session's server (looks for ../themes and ../assets)
 #   /usr/bin/lordos-sysreport             System Information's report and LordBench as a command (user;
-#                                         docs/BENCHMARK.md): a link to /usr/lib/lordos/bin/lordos-sysreport,
+#                                         docs/BENCHMARK.md): a link to /usr/lib/collins/bin/lordos-sysreport,
 #                                         which starts the lord-bench and lord-media next to it
 #   /usr/bin/lordos-fetch                 the crown and a summary of the computer (a link to the same binary)
-#   /usr/lib/lordos/fallback-bin/{fastfetch,neofetch}  lordos-fetch under those names until the real package is
+#   /usr/lib/collins/fallback-bin/{fastfetch,neofetch}  lordos-fetch under those names until the real package is
 #                                         installed; /etc/profile.d/lordos-fallback.sh puts the folder last in PATH
 #   (not here since 0.8.9.6.3: Machines' programs and data, lord-vm, lord-vmdisplay, lord-vmunpack, lord-pgpv, the machines
 #   command, the guest tools discs, the GVT-g ROM, assets/machines and its logind and tmpfiles settings, are the
 #   lordos-machines package (tools/iso/mkdeb-machines.sh), and lord-sql is lordos-databases (tools/iso/mkdeb-databases.sh):
 #   optional apps whose packages this one Recommends, for the systems that had them; docs/PACKAGES.md "Optional LordOS apps")
 #   /usr/bin/alma                         ✨ AI Writing from the terminal (docs/AI.md "Writing from the terminal"; awaiting the
-#                                         maintainer's approval): a link to /usr/lib/lordos/bin/alma, which asks the
+#                                         maintainer's approval): a link to /usr/lib/collins/bin/alma, which asks the
 #                                         session's lord-server over the session bus (org.lordos.Writing1)
 #   /usr/bin/lordos-mcp                   Hands (docs/HANDS.md; approved by the maintainer on 2026-11-26): the MCP server that lets
 #                                         an AI agent (Claude Code, Alma) use the desktop through org.lordos.Hands1; a link to
-#                                         /usr/lib/lordos/bin/lordos-mcp, next to lord-server for its --headless QA desktop
+#                                         /usr/lib/collins/bin/lordos-mcp, next to lord-server for its --headless QA desktop
 #   /usr/bin/lordos-issue                 what a bug report needs, ready to paste (CONTRIBUTING.md)
 #   /usr/bin/lordos-backup                Backups from the terminal (docs/SYSTEM.md "Backups from the terminal"; approved by the
-#                                         maintainer on 2026-11-29): a link to /usr/lib/lordos/bin/lordos-backup, which asks the
+#                                         maintainer on 2026-11-29): a link to /usr/lib/collins/bin/lordos-backup, which asks the
 #                                         session's lord-server over $XDG_RUNTIME_DIR/lordos-backup.sock (texts from ../assets)
-#   /usr/lib/lordos/lordos-dm-check       another display manager enabled next to lordos.service (#187): postinst warns
-#   /usr/lib/lordos/bin/lord-open         a Linux app's "open this file" in LordOS's own apps (docs/WAYLAND.md, "Opening
+#   /usr/lib/collins/lordos-dm-check       another display manager enabled next to lordos.service (#187): postinst warns
+#   /usr/lib/collins/bin/lord-open         a Linux app's "open this file" in LordOS's own apps (docs/WAYLAND.md, "Opening
 #                                         files from Linux apps"): asks the session's portal (OpenURI.OpenFile), no privilege
 #   /usr/share/applications/lordos-{files,photos,pdf,player,editor,calendar,contacts}.desktop and lordos-mimeapps.list
-#                                         the entries that run it (NoDisplay) and GLib's defaults for XDG_CURRENT_DESKTOP=LordOS
+#                                         the entries that run it (NoDisplay) and GLib's defaults for XDG_CURRENT_DESKTOP=CollinS
 #                                         (generated by tools/gen-open-desktop.mjs into packaging/desktop/open/)
 #   /usr/bin/lordos-testbench             the visual test bench (a Wayland client; docs/PAPER-VALIDATION.md), and
 #   /usr/share/applications/lordos-testbench.desktop   its launcher entry
 #   /usr/share/applications/lordos-toolkit-audit.desktop   lordos-testbench --toolkits in a Terminal window
-#   /usr/lib/lordos/toolkit-audit/        the harnesses of `lordos-testbench --toolkits` (tools/toolkit-audit/*.py, not
+#   /usr/lib/collins/toolkit-audit/        the harnesses of `lordos-testbench --toolkits` (tools/toolkit-audit/*.py, not
 #                                         the *_test.py: small Python 3 windows per toolkit; each runs only if that
 #                                         toolkit's bindings are already installed, so no GTK, Qt or binding is a dependency)
-#   /usr/lib/lordos/themes/<theme>/       theme.json, theme.bundle.js and their resources: Flow (default) and the
+#   /usr/lib/collins/themes/<theme>/       theme.json, theme.bundle.js and their resources: Flow (default) and the
 #                                         login screen (greeter). Since 0.8.9.6.3 Classic, Workspaces and Luna (the ids
 #                                         in tools/iso/lordos-themes.ids) are the lordos-themes package
 #                                         (tools/iso/mkdeb-themes.sh), which this one Recommends
-#   /usr/lib/lordos/assets/               fonts, texts (locales), icons, shell integration, cloud/providers.json (the
+#   /usr/lib/collins/assets/               fonts, texts (locales), icons, shell integration, cloud/providers.json (the
 #                                         Cloud providers verified on LordOS: without it every one read "not verified", #195)
-#   /usr/lib/lordos/code-manifest.json    SHA-256 of every bundle LordOS runs as its own code, and
-#   /usr/lib/lordos/code-manifest.sig     its Ed25519 signature (release key; docs/SIGNING.md)
-#   /usr/lib/lordos/lordos-live-prep      live preparation (grub language, folders)
+#   /usr/lib/collins/code-manifest.json    SHA-256 of every bundle LordOS runs as its own code, and
+#   /usr/lib/collins/code-manifest.sig     its Ed25519 signature (release key; docs/SIGNING.md)
+#   /usr/lib/collins/lordos-live-prep      live preparation (grub language, folders)
 #   /usr/lib/systemd/system/lordos.service  lord-sessiond on tty1
 #   /usr/lib/systemd/system/system.slice.d/lordos-memory.conf  MemoryLow= for system.slice (docs/SESSIONS.md, "Memory")
 #   /usr/lib/systemd/zram-generator.conf.d/50-lordos.conf  zram swap by default (systemd-zram-generator, a Depends;
@@ -62,9 +62,9 @@
 #   /usr/lib/systemd/system/lordos-text-login.service  a login prompt on tty1 in text mode (docs/SESSIONS.md)
 #   /etc/grub.d/11_lordos_text            the boot menu's "LordOS (text mode)" entry
 #   /usr/bin/startlordos                  the desktop from a text console, as startx
-#   /usr/lib/lordos/lordos-splash         boot splash hand-off (Plymouth → LordOS, docs/SESSIONS.md)
+#   /usr/lib/collins/lordos-splash         boot splash hand-off (Plymouth → LordOS, docs/SESSIONS.md)
 #   /usr/share/backgrounds/lordos/        the wallpapers (<category>/lordos-<name>.jpg, thumbs/), linked
-#                                         from /usr/lib/lordos/assets/wallpapers
+#                                         from /usr/lib/collins/assets/wallpapers
 #   /usr/share/plymouth/themes/lordos/    the boot splash theme (selected by the ISO, the Raspberry Pi
 #                                         image or install.sh; the package never selects it)
 #   /usr/share/grub/themes/lordos/        the boot menu theme (the ISO's disk installer and install.sh; unused on a Pi)
@@ -72,13 +72,13 @@
 #   /usr/share/glib-2.0/schemas/90_lordos.gschema.override, /etc/gtk-{3,4}.0/settings.ini
 #                                         GTK's window-button layout where the session can't give its own (#52)
 #   /usr/share/fonts/truetype/lordos/     Inter and JetBrains Mono again, where fontconfig and Flatpak apps see them
-#   (not here: /usr/lib/lordos/assets/hwreport/, the signed tested-hardware snapshot, is the lordos-hwdata
+#   (not here: /usr/lib/collins/assets/hwreport/, the signed tested-hardware snapshot, is the lordos-hwdata
 #   package from tools/iso/mkdeb-hwdata.sh, which this one Depends on; docs/BENCHMARK.md)
-#   /usr/lib/lordos/apt/lordos.sources    the signed LordOS repository on lordos.org (updates from the
+#   /usr/lib/collins/apt/lordos.sources    the signed LordOS repository on lordos.org (updates from the
 #                                         Store and apt; docs/UPDATES.md): postinst copies it to
 #                                         /etc/apt/sources.list.d/ when missing, postrm removes it
 #   /usr/share/keyrings/lordos-archive-keyring.gpg   the key that signs that repository
-#   /usr/lib/lordos/migrate, migrations/  version-to-version system migrations, run by postinst
+#   /usr/lib/collins/migrate, migrations/  version-to-version system migrations, run by postinst
 #   /etc/kernel/postinst.d/zz-lordos-reboot-required  "restart required" after a kernel update
 #   /etc/logrotate.d/lordos              rotation of /var/log/lordos (server/src/lordlog.h); logrotate is a Recommends
 #   /etc/systemd/system/flatpak-system-helper.service, /etc/systemd/user/flatpak-portal.service,
@@ -166,7 +166,7 @@ for t in themes/*/theme.bundle.js; do [ -f "$t" ] || { echo "built themes missin
 
 PKG=$(mktemp -d)
 trap 'rm -rf "$PKG"' EXIT
-L="$PKG/usr/lib/lordos"
+L="$PKG/usr/lib/collins"
 install -d "$L/bin" "$L/themes" "$L/assets" "$PKG/usr/lib/systemd/system" "$PKG/usr/share/doc/lordos" "$PKG/DEBIAN"
 install -m 755 server/build/lord-server "$L/bin/lord-server"
 install -m 755 server/build/lord-sessiond "$L/bin/lord-sessiond"
@@ -197,8 +197,8 @@ install -m 755 server/build/lordos-firstrun "$L/bin/lordos-firstrun"
 install -d "$PKG/usr/bin"
 install -m 755 server/build/lordos-sysreport "$L/bin/lordos-sysreport"
 "$STRIP" --strip-unneeded "$L/bin/lordos-sysreport" 2>/dev/null || true
-ln -s ../lib/lordos/bin/lordos-sysreport "$PKG/usr/bin/lordos-sysreport"
-ln -s ../lib/lordos/bin/lordos-sysreport "$PKG/usr/bin/lordos-fetch"
+ln -s ../lib/collins/bin/lordos-sysreport "$PKG/usr/bin/lordos-sysreport"
+ln -s ../lib/collins/bin/lordos-sysreport "$PKG/usr/bin/lordos-fetch"
 # `fastfetch` and `neofetch` run lordos-fetch until the real package is installed: the folder is the last one in
 # PATH (profile.d below and lord-sessiond's session PATH), so the real /usr/bin/fastfetch comes first
 install -D -m 755 packaging/fallback-bin/fastfetch "$L/fallback-bin/fastfetch"
@@ -209,23 +209,25 @@ install -m 755 packaging/bin/lordos-dm-check "$L/lordos-dm-check"
 # ✨ AI Writing from the terminal: in the LordOS folder because it reads its texts from ../assets (alma.json)
 install -m 755 server/build/alma "$L/bin/alma"
 "$STRIP" --strip-unneeded "$L/bin/alma" 2>/dev/null || true
-ln -s ../lib/lordos/bin/alma "$PKG/usr/bin/alma"
-ln -s ../lib/lordos/bin/alma "$PKG/usr/bin/lumo"   # keep:lumo — the command's name until 0.8.9.6.3, kept for scripts
+ln -s ../lib/collins/bin/alma "$PKG/usr/bin/alma"
+ln -s ../lib/collins/bin/alma "$PKG/usr/bin/lumo"   # keep:lumo — the command's name until 0.8.9.6.3, kept for scripts
 # a Linux app's "open this file" in LordOS's own apps (docs/WAYLAND.md, "Opening files from Linux apps"): lord-open and
-# the NoDisplay entries that run it, with GLib's defaults for XDG_CURRENT_DESKTOP=LordOS (tools/gen-open-desktop.mjs)
+# the NoDisplay entries that run it, with GLib's defaults for XDG_CURRENT_DESKTOP=CollinS (tools/gen-open-desktop.mjs)
 if command -v node >/dev/null; then node tools/gen-open-desktop.mjs --check || exit 1; fi
 install -m 755 server/build/lord-open "$L/bin/lord-open"
 "$STRIP" --strip-unneeded "$L/bin/lord-open" 2>/dev/null || true
 install -d "$PKG/usr/share/applications"
 for f in packaging/desktop/open/*; do install -m 644 "$f" "$PKG/usr/share/applications/${f##*/}"; done
+# GLib looks for <desktop name>-mimeapps.list, and the desktop is now CollinS
+mv "$PKG/usr/share/applications/lordos-mimeapps.list" "$PKG/usr/share/applications/collins-mimeapps.list"
 # Hands: next to lord-server, which its --headless QA desktop starts (with ../themes and ../assets)
 install -m 755 server/build/lordos-mcp "$L/bin/lordos-mcp"
 "$STRIP" --strip-unneeded "$L/bin/lordos-mcp" 2>/dev/null || true
-ln -s ../lib/lordos/bin/lordos-mcp "$PKG/usr/bin/lordos-mcp"
+ln -s ../lib/collins/bin/lordos-mcp "$PKG/usr/bin/lordos-mcp"
 # Backups from the terminal: in the LordOS folder because it reads its texts from ../assets (backupcli.json)
 install -m 755 server/build/lordos-backup "$L/bin/lordos-backup"
 "$STRIP" --strip-unneeded "$L/bin/lordos-backup" 2>/dev/null || true
-ln -s ../lib/lordos/bin/lordos-backup "$PKG/usr/bin/lordos-backup"
+ln -s ../lib/collins/bin/lordos-backup "$PKG/usr/bin/lordos-backup"
 # the visual test bench: a plain Wayland client, launched like any Linux app
 [ -x server/build/lordos-testbench ] && {
     install -m 755 server/build/lordos-testbench "$PKG/usr/bin/lordos-testbench"
@@ -372,9 +374,9 @@ if [ -x server/build/lordos-guest ]; then
     # "Send to LordOS" (docs/VIRTUALIZATION.md 6.21): Open With for every file, and Dolphin's service menu; the helper by
     # its packaged path, which isn't in PATH
     install -d "$PKG/usr/share/applications" "$PKG/usr/share/kio/servicemenus"
-    sed 's|^Exec=lordos-guest |Exec=/usr/lib/lordos/guest/lordos-guest |' tools/guest/lordos-send-to-host.desktop >"$PKG/usr/share/applications/lordos-send-to-host.desktop"
+    sed 's|^Exec=lordos-guest |Exec=/usr/lib/collins/guest/lordos-guest |' tools/guest/lordos-send-to-host.desktop >"$PKG/usr/share/applications/lordos-send-to-host.desktop"
     chmod 644 "$PKG/usr/share/applications/lordos-send-to-host.desktop"
-    sed 's|^Exec=lordos-guest |Exec=/usr/lib/lordos/guest/lordos-guest |' tools/guest/lordos-send-to-host-kde.desktop >"$PKG/usr/share/kio/servicemenus/lordos-send-to-host.desktop"
+    sed 's|^Exec=lordos-guest |Exec=/usr/lib/collins/guest/lordos-guest |' tools/guest/lordos-send-to-host-kde.desktop >"$PKG/usr/share/kio/servicemenus/lordos-send-to-host.desktop"
     chmod 755 "$PKG/usr/share/kio/servicemenus/lordos-send-to-host.desktop"
 fi
 # (0.8.9.6.3) lord-sql, the Databases app's client, is lordos-databases (tools/iso/mkdeb-databases.sh)
@@ -457,7 +459,7 @@ if [ "${REQUIRE_SIGNED_CODE:-0}" = 1 ] && [ -d .git ]; then node tools/app-versi
 "${CODE_CHECK_SERVER:-server/build/lord-server}" --check-code "$L" > "$PKG/code-check.log" 2>&1 || {
     tail -20 "$PKG/code-check.log" >&2; echo "the staged system code does not match code-manifest.json" >&2; exit 1; }
 tail -1 "$PKG/code-check.log"; rm -f "$PKG/code-check.log"
-install -m 755 tools/iso/rootfs/usr/lib/lordos/lordos-live-prep "$L/lordos-live-prep"
+install -m 755 tools/iso/rootfs/usr/lib/collins/lordos-live-prep "$L/lordos-live-prep"
 # lordos-testbench --toolkits: one small Python 3 harness per GUI toolkit (docs/TOOLKIT-AUDIT.md). x11.py needs only
 # the standard library; the GTK and Qt ones use only bindings that are already installed (python3-gi, PyQt5, PyQt6)
 # and report "not installed" otherwise: no Depends, nothing pulled in. New files, no migration.
@@ -544,8 +546,8 @@ install -D -m 644 assets/gtk/settings.ini "$PKG/etc/gtk-3.0/settings.ini"
 install -D -m 644 assets/gtk/settings.ini "$PKG/etc/gtk-4.0/settings.ini"
 # LordOS's interface and monospace fonts where fontconfig sees them, so GTK and Qt apps get the font the settings
 # portal names (server/src/ui/portal.c, LORDOS_FONT_DIR; docs/FLATPAK.md, "Fonts"): a Flatpak app's sandbox only sees
-# the host's /usr/share/fonts (as /run/host/fonts), never /usr/lib/lordos. Copies, not links: a link would point to
-# /usr/lib/lordos, which isn't in the sandbox. fontconfig's dpkg trigger refreshes the cache. New files, no migration.
+# the host's /usr/share/fonts (as /run/host/fonts), never /usr/lib/collins. Copies, not links: a link would point to
+# /usr/lib/collins, which isn't in the sandbox. fontconfig's dpkg trigger refreshes the cache. New files, no migration.
 install -d "$PKG/usr/share/fonts/truetype/lordos"
 install -m 644 assets/fonts/Inter-*.ttf assets/fonts/Inter-LICENSE.txt assets/fonts/JetBrainsMono-*.ttf \
     assets/fonts/JetBrainsMono-LICENSE.txt "$PKG/usr/share/fonts/truetype/lordos/"
@@ -602,29 +604,29 @@ Comment: Created by iPERFEX with an AI image generator; part of the LordOS brand
  assets. The LordOS name, the crown and Alma shown in them are also covered by the
  LordOS trademark and brand policy (lordos.org).
 
-Files: usr/lib/lordos/assets/fonts/* usr/share/fonts/truetype/lordos/*
+Files: usr/lib/collins/assets/fonts/* usr/share/fonts/truetype/lordos/*
 License: OFL-1.1
  Inter, JetBrains Mono and Plus Jakarta Sans: SIL Open Font License 1.1 (each
  font's license text ships next to it, *-LICENSE.txt).
  On Debian: /usr/share/common-licenses does not include it; see https://openfontlicense.org
 
-Files: usr/lib/lordos/bin/lord-bench
+Files: usr/lib/collins/bin/lord-bench
 License: OFL-1.1
  Built into lord-bench for LordBench's shaping workload: subsets of Noto Sans Arabic,
  Devanagari, Thai and CJK SC. SIL Open Font License 1.1, full text and copyright
  notices in usr/share/doc/lordos/OFL-Noto.txt.
 
-Files: usr/lib/lordos/assets/monitor/geoip-country.mmdb.xz
+Files: usr/lib/collins/assets/monitor/geoip-country.mmdb.xz
 Copyright: db-ip.com
 License: CC-BY-4.0
  DB-IP Lite Country (https://db-ip.com), converted by tools/gen-monitor-data.py.
  https://creativecommons.org/licenses/by/4.0/
 
-Files: usr/lib/lordos/assets/monitor/land.bin usr/lib/lordos/assets/locales/*/countries.json
+Files: usr/lib/collins/assets/monitor/land.bin usr/lib/collins/assets/locales/*/countries.json
 License: public-domain
  Natural Earth (https://www.naturalearthdata.com).
 
-Files: usr/lib/lordos/assets/locales/*/languages.json
+Files: usr/lib/collins/assets/locales/*/languages.json
 Copyright: Unicode, Inc.
 License: Unicode-3.0
  Language names from Unicode CLDR (https://cldr.unicode.org) through Node.js's ICU, written by
@@ -634,12 +636,12 @@ Files: third_party/quickjs/* third_party/stb/*
 License: MIT and public-domain
  QuickJS (MIT) and stb (public domain / MIT), compiled into lord-server.
 
-Files: usr/lib/lordos/assets/geo/cities.tsv
+Files: usr/lib/collins/assets/geo/cities.tsv
 Copyright: GeoNames (https://www.geonames.org)
 License: CC-BY-4.0
  The weather widget's offline list of cities, reduced from GeoNames' cities15000 by tools/geo/fetch-cities.sh.
 
-Files: usr/lib/lordos/bin/lord-upscale
+Files: usr/lib/collins/bin/lord-upscale
 Copyright: 2017 Tencent (ncnn); The Khronos Group Inc. and others (glslang)
 License: BSD-3-Clause and others
  ncnn (https://github.com/Tencent/ncnn, the release tools/upscale/fetch-ncnn.sh pins) and the glslang it carries
@@ -693,7 +695,7 @@ if [ -x "$L/bin/lord-media" ]; then MEDIADEPS=", libavcodec61, libavformat61, li
 # the remote desktop is WebRTC only (docs/REMOTE.md, "Video (WebRTC)"): lord-sessiond always links libsrtp2 and usrsctp
 RTCDEPS=", libsrtp2-1, libusrsctp2"
 # file(1) (0.8.10, ws231 QA): xdg-open, which Chromium and most Linux apps run to open a download, finds a file's type
-# with file or mimetype when XDG_CURRENT_DESKTOP=LordOS (xdg-utils' "generic" desktop) and, without either, hands every
+# with file or mimetype when XDG_CURRENT_DESKTOP=CollinS (xdg-utils' "generic" desktop) and, without either, hands every
 # file to a web browser instead of lordos-mimeapps.list and lord-open. With libmagic1t64 and libmagic-mgc it is about
 # 0.5 MB to download and 10.5 MB installed (the compiled magic database); C, no interpreter (mimetype would bring Perl).
 # A Depends: opening a download must not depend on a Recommends. The ISO and the Raspberry Pi image list it too
@@ -708,7 +710,7 @@ if ! objdump -p "$L/bin/lord-sessiond" 2>/dev/null | grep -q "libsrtp2"; then ec
 # the signed tested-hardware snapshot, its own package (tools/iso/mkdeb-hwdata.sh): any version of format 1,
 # the first being the snapshot of 2026-10-27 (a format 2 is a Breaks in lordos-hwdata, not a change here)
 HWDATADEPS=", lordos-hwdata (>= 2026.10.27)"
-# rclone for Cloud and Connect to Server, rclone's signed release binary at /usr/lib/lordos/rclone (tools/iso/mkdeb-rclone.sh, docs/CLOUD.md 3.1);
+# rclone for Cloud and Connect to Server, rclone's signed release binary at /usr/lib/collins/rclone (tools/iso/mkdeb-rclone.sh, docs/CLOUD.md 3.1);
 # Debian's rclone (1.60) is too old for Cloud, and nothing runs /usr/bin/rclone any more
 RCLONEDEPS=", lordos-rclone (>= 1.75.2)"
 # MediaTek Wi-Fi firmware (MT7921/MT7922, #227): Debian split it out of firmware-misc-nonfree, which only Recommends it,
@@ -777,24 +779,24 @@ fi
 # the LordOS repository: added when missing, so an administrator's edit (Enabled: no) is kept; not a
 # conffile, so removing the package also removes it and apt keeps working (docs/UPDATES.md)
 if [ "$1" = configure ] && [ ! -e /etc/apt/sources.list.d/lordos.sources ] && [ -d /etc/apt/sources.list.d ]; then
-    install -m 644 /usr/lib/lordos/apt/lordos.sources /etc/apt/sources.list.d/lordos.sources
+    install -m 644 /usr/lib/collins/apt/lordos.sources /etc/apt/sources.list.d/lordos.sources
 fi
 # pkexec reaches the session's authentication agent through lord-pkexec (docs/PRIVACY.md, "Authentication
 # for Linux apps"); the real one keeps its setuid bit under another name, and its updates land there
 if [ "$1" = configure ]; then
     dpkg-divert --package lordos --quiet --rename --divert /usr/bin/pkexec.distrib --add /usr/bin/pkexec
-    ln -sfn ../lib/lordos/bin/lord-pkexec /usr/bin/pkexec
+    ln -sfn ../lib/collins/bin/lord-pkexec /usr/bin/pkexec
 fi
 # `say` is LordOS's text to speech (docs/VOICE.md); an alternative, so another package's say can sit beside it
-if [ "$1" = configure ] && [ -x /usr/lib/lordos/bin/lord-say ]; then
-    update-alternatives --quiet --install /usr/bin/say say /usr/lib/lordos/bin/lord-say 50
+if [ "$1" = configure ] && [ -x /usr/lib/collins/bin/lord-say ]; then
+    update-alternatives --quiet --install /usr/bin/say say /usr/lib/collins/bin/lord-say 50
 fi
 # lord-hidpp reads Logitech batteries through its own group (docs/DEVICES.md): the group, the setgid bit kept
 # across upgrades by dpkg-statoverride, and the udev rule applied to the devices already connected
-if [ "$1" = configure ] && [ -e /usr/lib/lordos/bin/lord-hidpp ]; then
+if [ "$1" = configure ] && [ -e /usr/lib/collins/bin/lord-hidpp ]; then
     getent group lordos-hidpp >/dev/null 2>&1 || groupadd --system lordos-hidpp
-    dpkg-statoverride --list /usr/lib/lordos/bin/lord-hidpp >/dev/null 2>&1 ||
-        dpkg-statoverride --update --add root lordos-hidpp 2755 /usr/lib/lordos/bin/lord-hidpp
+    dpkg-statoverride --list /usr/lib/collins/bin/lord-hidpp >/dev/null 2>&1 ||
+        dpkg-statoverride --update --add root lordos-hidpp 2755 /usr/lib/collins/bin/lord-hidpp
     if [ -d /run/udev ] && command -v udevadm >/dev/null 2>&1; then
         udevadm control --reload >/dev/null 2>&1 || true
         udevadm trigger --subsystem-match=hidraw --action=change >/dev/null 2>&1 || true
@@ -808,12 +810,12 @@ fi
 # another display manager enabled next to lordos.service (LightDM installed with another desktop, GitHub #187): both
 # start at boot and fight for the screen. Said, never changed here: which login screen to keep is the person's choice
 # (install.sh asks; lordos-issue shows it too). Printed on the terminal by apt; from the Store, among dpkg's output lines
-if [ "$1" = configure ] && [ -x /usr/lib/lordos/lordos-dm-check ]; then
-    /usr/lib/lordos/lordos-dm-check --warn >&2 || true
+if [ "$1" = configure ] && [ -x /usr/lib/collins/lordos-dm-check ]; then
+    /usr/lib/collins/lordos-dm-check --warn >&2 || true
 fi
 # version-to-version system changes, each applied once (docs/UPDATES.md, "Migrations")
-if [ "$1" = configure ] && [ -x /usr/lib/lordos/migrate ]; then
-    /usr/lib/lordos/migrate "${2:-}"
+if [ "$1" = configure ] && [ -x /usr/lib/collins/migrate ]; then
+    /usr/lib/collins/migrate "${2:-}"
 fi
 # an upgrade replaced the desktop under the running sessions: Store → Updates offers a restart
 # (the Debian convention /run/reboot-required; never on a new install or in an image build)
@@ -840,7 +842,7 @@ if [ "$1" = remove ] && command -v systemctl >/dev/null 2>&1; then
     systemctl disable lord-fand.service >/dev/null 2>&1 || true
     systemctl disable lordos-text-login.service >/dev/null 2>&1 || true
 fi
-if [ "$1" = remove ]; then update-alternatives --quiet --remove say /usr/lib/lordos/bin/lord-say 2>/dev/null || true; fi
+if [ "$1" = remove ]; then update-alternatives --quiet --remove say /usr/lib/collins/bin/lord-say 2>/dev/null || true; fi
 # the boot splash theme goes away with the package: Plymouth back to its default theme first
 if [ "$1" = remove ] && [ -x /usr/sbin/plymouth-set-default-theme ] &&
    [ "$(/usr/sbin/plymouth-set-default-theme 2>/dev/null)" = lordos ]; then
@@ -865,7 +867,7 @@ if { [ "$1" = remove ] || [ "$1" = purge ]; } && [ -e /boot/grub/grub.cfg ] && c
     update-grub >/dev/null 2>&1 || true
 fi
 # lord-hidpp's setgid override goes with the package; its group only on purge
-if [ "$1" = remove ] || [ "$1" = purge ]; then dpkg-statoverride --remove /usr/lib/lordos/bin/lord-hidpp >/dev/null 2>&1 || true; fi
+if [ "$1" = remove ] || [ "$1" = purge ]; then dpkg-statoverride --remove /usr/lib/collins/bin/lord-hidpp >/dev/null 2>&1 || true; fi
 if [ "$1" = purge ] && getent group lordos-hidpp >/dev/null 2>&1; then groupdel lordos-hidpp 2>/dev/null || true; fi
 # the real pkexec back in its place
 if [ "$1" = remove ] || [ "$1" = purge ]; then
@@ -882,5 +884,12 @@ install -D -m 644 packaging/keys/lordos-apps-keyring.gpg "$PKG/usr/share/keyring
 # files under /etc are conffiles (lintian: file-in-etc-not-marked-as-conffile)
 ( cd "$PKG" && find etc -type f | sed 's|^|/|' ) > "$PKG/DEBIAN/conffiles"
 chmod 644 "$PKG/DEBIAN/conffiles"
+# CollinS: the server and session programs carry CollinS names; the old names stay as links, as does the old folder,
+# for packages that still use them (web engine, databases, virtual machines)
+for n in server sessiond; do
+    mv "$L/bin/lord-$n" "$L/bin/collins-$n"
+    ln -s "collins-$n" "$L/bin/lord-$n"
+done
+ln -s collins "$PKG/usr/lib/lordos"
 dpkg-deb --root-owner-group --build "$PKG" "$OUT" >/dev/null
 echo "$OUT ($(du -h "$OUT" | cut -f1))"

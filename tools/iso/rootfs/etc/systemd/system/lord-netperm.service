@@ -5,7 +5,7 @@ Before=lordos.service
 
 [Service]
 Type=simple
-ExecStart=/usr/lib/lordos/bin/lord-netperm
+ExecStart=/usr/lib/collins/bin/lord-netperm
 Restart=always
 RestartSec=1
 StandardOutput=journal

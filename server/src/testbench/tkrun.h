@@ -6,7 +6,7 @@
 
 #include "toolkits.h"
 
-#define TK_HARNESS_DIR "/usr/lib/lordos/toolkit-audit"
+#define TK_HARNESS_DIR "/usr/lib/collins/toolkit-audit"
 #define TK_PYTHON "/usr/bin/python3"
 #define TK_KILL_MS 8000                 /* a harness exits by itself within 5 s; at 8 s its process group is killed */
 #define TK_PROBE_MS 5000

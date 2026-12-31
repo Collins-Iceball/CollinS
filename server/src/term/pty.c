@@ -93,7 +93,7 @@ static void child(int fd, const char *cwd, int id) {
     for (int i = 0; drop[i]; i++) unsetenv(drop[i]);
     setenv("TERM", "xterm-256color", 1);
     setenv("COLORTERM", "truecolor", 1);
-    setenv("TERM_PROGRAM", "LordTerminal", 1);
+    setenv("TERM_PROGRAM", "CollinSTerminal", 1);
     setenv("TERM_PROGRAM_VERSION", LORD_VERSION, 1);
     setenv("LORD_TERMINAL_SESSION", idbuf, 1);
     setenv("SHELL", shell, 1);

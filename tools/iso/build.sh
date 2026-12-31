@@ -103,7 +103,7 @@ PKGS_SPLASH="plymouth plymouth-label"
 # GRUB's firmware package for the installed system (0.8.10, approved by the maintainer 2026-12-06; src/pkg/grubmeta.h):
 # the installer installs grub-pc after a Legacy BIOS install or grub-efi-amd64 (grub-efi-arm64) after a UEFI one, so
 # Debian's GRUB updates rewrite the boot loader. Not installed here (they conflict, and the live system is both): their
-# .deb files, of the same version as the -bin packages in PKGS_INSTALLER, wait in /usr/lib/lordos/installer/grub (GRUB_META); ucf
+# .deb files, of the same version as the -bin packages in PKGS_INSTALLER, wait in /usr/lib/collins/installer/grub (GRUB_META); ucf
 # is what they need besides those
 PKGS_INSTALLER_GRUB="ucf"
 # guest tools for VMware virtual machines (power operations from the hypervisor, time sync, guest IP
@@ -190,12 +190,12 @@ in_ch apt-get install -y -q --no-install-recommends $PKGS_BASE $PKGS_TOOLS $PKGS
     >> "$WORK/apt.log" 2>&1 || { tail -30 "$WORK/apt.log"; exit 1; }
 # the firmware packages' .deb files, the exact version of the installed -bin ones (grub-pc Depends grub-pc-bin (= v))
 GV=$(chroot "$CH" dpkg-query -W -f '${Version}' grub-common)
-mkdir -p "$CH/usr/lib/lordos/installer/grub"
+mkdir -p "$CH/usr/lib/collins/installer/grub"
 for p in $GRUB_META; do
-    in_ch sh -c "cd /usr/lib/lordos/installer/grub && apt-get download -q '$p=$GV'" >> "$WORK/apt.log" 2>&1 ||
+    in_ch sh -c "cd /usr/lib/collins/installer/grub && apt-get download -q '$p=$GV'" >> "$WORK/apt.log" 2>&1 ||
         { echo "build.sh: could not download $p $GV (see $WORK/apt.log)" >&2; exit 1; }
 done
-chmod 644 "$CH"/usr/lib/lordos/installer/grub/*.deb
+chmod 644 "$CH"/usr/lib/collins/installer/grub/*.deb
 cp "$DEB" "$CH/tmp/lordos.deb"
 cp "$HWDEB" "$CH/tmp/lordos-hwdata.deb"
 cp "$RCDEB" "$CH/tmp/lordos-rclone.deb"

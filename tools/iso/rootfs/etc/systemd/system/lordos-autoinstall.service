@@ -12,7 +12,7 @@ Before=lordos.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/lordos/bin/lord-autoinstall
+ExecStart=/usr/lib/collins/bin/lord-autoinstall
 StandardOutput=journal+console
 StandardError=journal+console
 TimeoutStartSec=infinity

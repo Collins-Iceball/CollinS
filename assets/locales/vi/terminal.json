@@ -274,7 +274,7 @@
   "prefs.file.profiles": "Hồ sơ",
   "prefs.file.import": "Nhập hồ sơ…",
   "prefs.file.export": "Xuất hồ sơ…",
-  "prefs.file.backupsNote": "Nhập nhận tệp xuất JSON của LordTerminal và hồ sơ hoặc tùy chọn của trình giả lập terminal khác (.plist, .itermcolors); những gì bạn nhập được ghi vào tệp cấu hình.",
+  "prefs.file.backupsNote": "Nhập nhận tệp xuất JSON của CollinSTerminal và hồ sơ hoặc tùy chọn của trình giả lập terminal khác (.plist, .itermcolors); những gì bạn nhập được ghi vào tệp cấu hình.",
   "prefs.file.chooseTitle": "Nơi giữ cấu hình của Terminal",
   "prefs.file.exportTitle": "Xuất hồ sơ của Terminal",
   "prefs.file.askMove": "Chuyển cấu hình hiện tại sang tệp này? Từ giờ mọi thay đổi sẽ được lưu ở đây.",

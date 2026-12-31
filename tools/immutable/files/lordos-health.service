@@ -9,4 +9,4 @@ OnFailure=lordos-health-failed.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/lib/lordos/immutable/health-check
+ExecStart=/usr/lib/collins/immutable/health-check

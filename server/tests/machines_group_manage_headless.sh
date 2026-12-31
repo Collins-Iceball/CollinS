@@ -16,7 +16,7 @@ for t in qemu-img qemu-io xz tar python3 sha512sum unshare node; do command -v $
 [ -r /dev/kvm ] && [ -w /dev/kvm ] || { echo "skipped: needs /dev/kvm"; exit 77; }
 # the groups are Whonix's, amd64 only: lord-vm refuses them on another architecture (a Raspberry Pi 5)
 [ "$(uname -m)" = x86_64 ] || { echo "skipped: needs an x86-64 host (Whonix is amd64 only)"; exit 77; }
-[ -f /usr/lib/lordos/assets/machines/systems.json ] && [ -d /var/lib/lordos/machines/images ] || { echo "skipped: needs the installed catalog and image store to mount over"; exit 77; }
+[ -f /usr/lib/collins/assets/machines/systems.json ] && [ -d /var/lib/lordos/machines/images ] || { echo "skipped: needs the installed catalog and image store to mount over"; exit 77; }
 unshare -Urm true 2>/dev/null || { echo "skipped: needs user and mount namespaces"; exit 77; }
 D=$(mktemp -d "${TMPDIR:-/var/tmp}/lgmh.XXXXXX") || exit 1
 chmod 700 "$D"
@@ -54,7 +54,7 @@ node tests/perf/manifest.mjs "$ROOT" "themes/zgman/default/theme.bundle.js" || e
 printf '{"schema": 9, "desktopChosen": true, "language": "en"}\n' >"$D/home/.config/lordos/settings.json"
 REALHOME=$(getent passwd "$(id -u)" | cut -d: -f6)
 RT=/run/user/$(id -u)
-unshare -Urm sh -c "mount --bind '$D/fake' '$REALHOME' && { [ -d $RT ] && mount -t tmpfs -o mode=700 tmpfs $RT || true; } && mount --bind '$CAT' /usr/lib/lordos/assets/machines/systems.json && mount --bind '$D/images' /var/lib/lordos/machines/images && exec unshare --user --map-user=$(id -u) --map-group=$(id -g) \"\$0\" \"\$@\"" \
+unshare -Urm sh -c "mount --bind '$D/fake' '$REALHOME' && { [ -d $RT ] && mount -t tmpfs -o mode=700 tmpfs $RT || true; } && mount --bind '$CAT' /usr/lib/collins/assets/machines/systems.json && mount --bind '$D/images' /var/lib/lordos/machines/images && exec unshare --user --map-user=$(id -u) --map-group=$(id -g) \"\$0\" \"\$@\"" \
     env -u WAYLAND_DISPLAY -u DISPLAY -u LORD_SESSIOND -u LORDOS_SESSIOND -u DBUS_SESSION_BUS_ADDRESS \
     XDG_RUNTIME_DIR="$D" HOME="$D/home" LORD_GPU=0 LANG=en_US.UTF-8 \
     ./build/lord-server --headless 1280x800 --theme "$T/theme.bundle.js" --timeout 240 >"$D/server.log" 2>&1 &

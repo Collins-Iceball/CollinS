@@ -278,7 +278,7 @@
   "prefs.file.profiles": "پروفائلز",
   "prefs.file.import": "پروفائلز درآمد کریں…",
   "prefs.file.export": "پروفائلز برآمد کریں…",
-  "prefs.file.backupsNote": "درآمد LordTerminal کی JSON برآمد اور کسی دوسرے ٹرمینل ایمولیٹر کی پروفائلز یا ترجیحات (.plist، .itermcolors) لیتا ہے؛ جو آپ درآمد کرتے ہیں وہ کنفیگریشن فائل میں لکھا جاتا ہے۔",
+  "prefs.file.backupsNote": "درآمد CollinSTerminal کی JSON برآمد اور کسی دوسرے ٹرمینل ایمولیٹر کی پروفائلز یا ترجیحات (.plist، .itermcolors) لیتا ہے؛ جو آپ درآمد کرتے ہیں وہ کنفیگریشن فائل میں لکھا جاتا ہے۔",
   "prefs.file.chooseTitle": "ٹرمینل کی کنفیگریشن کہاں رکھیں",
   "prefs.file.exportTitle": "ٹرمینل کی پروفائلز برآمد کریں",
   "prefs.file.askMove": "موجودہ کنفیگریشن اس فائل میں منتقل کریں؟ اب سے ہر تبدیلی یہاں محفوظ ہوگی۔",

@@ -37,7 +37,7 @@ EXTRA_PKGS="sudo dbus-user-session pipewire pipewire-pulse pipewire-alsa wireplu
 LOCALES="en_US.UTF-8 es_ES.UTF-8 pt_BR.UTF-8 fr_FR.UTF-8 it_IT.UTF-8"
 KNOWN_DMS="gdm3 gdm sddm lightdm lxdm xdm slim nodm greetd ly"
 # remote desktop (--remote-desktop): the file Settings > Sharing and the Raspberry Pi switch file
-# write (server/src/remote/remote_admin.c, tools/rpi/rootfs/usr/lib/lordos/rpi/firstboot)
+# write (server/src/remote/remote_admin.c, tools/rpi/rootfs/usr/lib/collins/rpi/firstboot)
 REMOTE_DIR=/etc/lordos/remote
 REMOTE_CONF=$REMOTE_DIR/config
 REMOTE_DEFAULT_PORT=5673
@@ -480,7 +480,7 @@ get_hwdata() {
     ok "package: lordos-hwdata $(dpkg-deb -f "$HW_PATH" Version) (the tested-hardware snapshot)"
 }
 
-# (0.8.8.5) lordos depends on lordos-rclone, upstream rclone at /usr/lib/lordos/rclone for Cloud and Connect to
+# (0.8.8.5) lordos depends on lordos-rclone, upstream rclone at /usr/lib/collins/rclone for Cloud and Connect to
 # Server (docs/CLOUD.md 3.1): one package per architecture in the same release, taken and checked as above.
 get_rclone() {
     RC_PATH=""
@@ -921,7 +921,7 @@ has_login_account() {
 
 # --remote-desktop: the same file and format as Settings > Sharing (remote-enable/remote-config in
 # server/src/remote/remote_admin.c) and the Raspberry Pi image's remote-desktop switch file
-# (tools/rpi/rootfs/usr/lib/lordos/rpi/firstboot); lord-sessiond (lordos.service) reads it
+# (tools/rpi/rootfs/usr/lib/collins/rpi/firstboot); lord-sessiond (lordos.service) reads it
 setup_remote() {
     if [ "$REMOTE" != 1 ]; then remote_note; return 0; fi
     step "Turning on remote desktop"

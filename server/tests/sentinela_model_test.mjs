@@ -13,7 +13,7 @@ import { LLM_MODELS, packagesForModel, llmPackageOk, ENGINE_PACKAGE } from '../.
 const HOME = '/home/ana';
 const me = 1000;
 const proc = (o) => ({ pid: 4242, st: 777, ppid: 1, uid: me, name: 'kworkerd', exe: `${HOME}/.cache/x/kworkerd`, cpu: 1.97, rss: 300 << 20, threads: 4, ...o });
-const lordServer = { pid: 100, st: 5, uid: me, self: true, name: 'lord-server', exe: '/usr/lib/lordos/bin/lord-server', cpu: 0.1, rss: 1 << 28 };
+const lordServer = { pid: 100, st: 5, uid: me, self: true, name: 'lord-server', exe: '/usr/lib/collins/bin/lord-server', cpu: 0.1, rss: 1 << 28 };
 
 // ---- CPU: fires only once 5 minutes of samples are all above the limit ----
 {

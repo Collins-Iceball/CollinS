@@ -49,7 +49,7 @@ const char *web_self_dir(void) {
     static char dir[PATH_MAX];
     if (dir[0]) return dir;
     ssize_t n = readlink("/proc/self/exe", dir, sizeof dir - 1);
-    if (n <= 0) { snprintf(dir, sizeof dir, "/usr/lib/lordos/bin"); return dir; }
+    if (n <= 0) { snprintf(dir, sizeof dir, "/usr/lib/collins/bin"); return dir; }
     dir[n] = 0;
     char *s = strrchr(dir, '/');
     if (s && s != dir) *s = 0;

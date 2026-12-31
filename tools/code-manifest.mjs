@@ -6,7 +6,7 @@
 //
 //   node tools/code-manifest.mjs [--root <dir>] [--check]
 //
-// <dir> (default: the repository) holds themes/ and assets/ as installed (/usr/lib/lordos has the
+// <dir> (default: the repository) holds themes/ and assets/ as installed (/usr/lib/collins has the
 // same layout). The output is deterministic: the same files give the same bytes, so a signature
 // made on the maintainer's machine stays valid for the .debs, the ISO and the Raspberry Pi image.
 // If a manifest changes, its .sig next to it no longer matches and is removed.

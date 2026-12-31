@@ -72,13 +72,13 @@ int main(void) {
     CHECK(!vmwatch_cg_under(t, ""), "no scope known: never in");
 
     /* the installed program */
-    CHECK(vmwatch_exe_same("/usr/lib/lordos/bin/lord-vm", "/usr/lib/lordos/bin/lord-vm"), "the same");
-    CHECK(vmwatch_exe_same("/usr/lib/lordos/bin/lord-vm (deleted)", "/usr/lib/lordos/bin/lord-vm"), "upgraded under it");
-    CHECK(!vmwatch_exe_same("/home/ana/bin/lord-vm", "/usr/lib/lordos/bin/lord-vm"), "a copy elsewhere");
-    CHECK(!vmwatch_exe_same("/usr/lib/lordos/bin/lord-vm2", "/usr/lib/lordos/bin/lord-vm"), "a longer name");
-    CHECK(!vmwatch_exe_same("/usr/lib/lordos/bin/lord-vm (deleted)x", "/usr/lib/lordos/bin/lord-vm"), "a lookalike suffix");
-    CHECK(!vmwatch_exe_same("/usr/lib/lordos/bin/lord-vmXXXXXXXXXX", "/usr/lib/lordos/bin/lord-vm"), "same length as the suffix");
-    CHECK(!vmwatch_exe_same("", "/usr/lib/lordos/bin/lord-vm"), "none");
+    CHECK(vmwatch_exe_same("/usr/lib/collins/bin/lord-vm", "/usr/lib/collins/bin/lord-vm"), "the same");
+    CHECK(vmwatch_exe_same("/usr/lib/collins/bin/lord-vm (deleted)", "/usr/lib/collins/bin/lord-vm"), "upgraded under it");
+    CHECK(!vmwatch_exe_same("/home/ana/bin/lord-vm", "/usr/lib/collins/bin/lord-vm"), "a copy elsewhere");
+    CHECK(!vmwatch_exe_same("/usr/lib/collins/bin/lord-vm2", "/usr/lib/collins/bin/lord-vm"), "a longer name");
+    CHECK(!vmwatch_exe_same("/usr/lib/collins/bin/lord-vm (deleted)x", "/usr/lib/collins/bin/lord-vm"), "a lookalike suffix");
+    CHECK(!vmwatch_exe_same("/usr/lib/collins/bin/lord-vmXXXXXXXXXX", "/usr/lib/collins/bin/lord-vm"), "same length as the suffix");
+    CHECK(!vmwatch_exe_same("", "/usr/lib/collins/bin/lord-vm"), "none");
 
     /* the live answer: a stand-in lord-vm on a socket (mode: 0 both answers, 1 silent, 2 only its state) */
     for (int mode = 0; mode < 3; mode++) {

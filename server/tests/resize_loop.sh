@@ -266,11 +266,11 @@ $CLI disk-label "$P\\nrenamed" > "$W/lab.log" 2>&1
 check "ext4 label (e2label contained): OK" "grep -q '^OK renamed' $W/lab.log && [ \"\$(blkid -s LABEL -o value ${L}p2)\" = renamed ]"
 L=$(newdisk labn 1024 300 0700); P=$(basename "$L")p2
 mkntfs -Q -F "${L}p2" >/dev/null 2>&1; settle
-MARK=/usr/lib/lordos/disk-formats.enabled
+MARK=/usr/lib/collins/disk-formats.enabled
 if [ -e $MARK ]; then echo "   (the marker exists here: skipping the gate check)"; else
     $CLI disk-label "$P\\nwinlabel" > "$W/labn.log" 2>&1
     check "NTFS label without the marker: disk.formatsNeeded" "grep -q 'ERR disk.formatsNeeded' $W/labn.log"
-    mkdir -p /usr/lib/lordos && touch $MARK
+    mkdir -p /usr/lib/collins && touch $MARK
     $CLI disk-label "$P\\nwinlabel" > "$W/labn.log" 2>&1; rm -f $MARK
     check "NTFS label with the marker (ntfslabel contained): OK" "grep -q '^OK winlabel' $W/labn.log && [ \"\$(blkid -p -s LABEL -o value ${L}p2)\" = winlabel ]"
 fi

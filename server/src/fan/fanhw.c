@@ -562,7 +562,7 @@ int fanhw_uid_has_session(const char *root, unsigned uid) {
         if (!numbered(e->d_name, "") || strlen(e->d_name) > 10) continue;
         char p[FANHW_PATH], comm[32], st[1024];
         pathf(p, sizeof p, "%s/%s/comm", base, e->d_name);
-        if (read_str(p, comm, sizeof comm) || strcmp(comm, "lord-server")) continue;
+        if (read_str(p, comm, sizeof comm) || strcmp(comm, "collins-server") && strcmp(comm, "lord-server")) continue;
         pathf(p, sizeof p, "%s/%s/status", base, e->d_name);
         if (read_str(p, st, sizeof st)) continue;
         const char *u = strstr(st, "\nUid:");

@@ -103,7 +103,7 @@ cat > "$t/$PKG/DEBIAN/postrm" <<POSTRM
 set -e
 if [ "\$1" = remove ]; then
     dpkg-divert --package $PKG --no-rename --remove /usr/bin/lordos-fetch >/dev/null
-    [ ! -x /usr/lib/lordos/bin/lordos-sysreport ] || ln -sf ../lib/lordos/bin/lordos-sysreport /usr/bin/lordos-fetch
+    [ ! -x /usr/lib/collins/bin/lordos-sysreport ] || ln -sf ../lib/collins/bin/lordos-sysreport /usr/bin/lordos-fetch
 fi
 exit 0
 POSTRM

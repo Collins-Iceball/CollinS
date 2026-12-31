@@ -3,7 +3,7 @@
 # not a link: sec/memguard.h MG_CONF), the file the closed admin action memory-guard on|off writes or removes. This
 # writes it once, on an update to 0.8.10.1 and on every new install (the ISO, the Raspberry Pi image and install.sh
 # all configure the lordos package, whose postinst runs the migrations).
-# Once only: /usr/lib/lordos/migrate records 017 in /var/lib/lordos/migrations after it ran, so a later update never
+# Once only: /usr/lib/collins/migrate records 017 in /var/lib/lordos/migrations after it ran, so a later update never
 # runs it again and a person who turned the guard off (Settings → General → Memory) keeps it off.
 # If anything is already at that path (a file, a link, a folder) it is left as it is. It never fails the package's
 # configuration.

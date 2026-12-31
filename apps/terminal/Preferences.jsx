@@ -243,7 +243,7 @@ function readImport(path) {
   const head = String.fromCharCode(...new Uint8Array(bytes.slice(0, 8)));
   if (head === 'bplist00') return importIterm(bytes, path, fontsApi());
   const text = fs.read(rel);
-  // a LordTerminal export (or a terminal.json): its profiles, schemes and key mappings as they are
+  // a CollinSTerminal export (or a terminal.json): its profiles, schemes and key mappings as they are
   if (/^\s*\{/.test(text)) {
     let raw = null;
     try { raw = JSON.parse(text); } catch (e) { raw = null; }
@@ -370,7 +370,7 @@ function ImportPanel({ t, onClose, onDone }) {
     }
     for (const [k, np] of (result.kind === 'lordos' ? [] : guarded).entries()) {
       if (!pick[k]) continue;
-      // the same iTerm2 profile, or (a LordTerminal export) the same profile id: replaced, not duplicated
+      // the same iTerm2 profile, or (a CollinSTerminal export) the same profile id: replaced, not duplicated
       let i = np.itermGuid ? profiles.findIndex((x) => x.itermGuid === np.itermGuid) : -1;
       if (i < 0 && result.kind === 'lordos') i = profiles.findIndex((x) => x.id === np.id);
       // the default profile is never replaced by one that types into the shell by itself (every new tab would run

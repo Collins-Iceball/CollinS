@@ -858,7 +858,7 @@ static const CloudKind *kind_put(const char *kind, const char *type, const char 
 
 void cloud_set_assets(const char *dir) { cpy(cl_assets, sizeof cl_assets, dir); }
 
-/* assets/cloud/providers.json: the kinds tested on LordOS (docs/CLOUD.md 19); installed in /usr/lib/lordos/assets/cloud
+/* assets/cloud/providers.json: the kinds tested on LordOS (docs/CLOUD.md 19); installed in /usr/lib/collins/assets/cloud
  * since 0.8.9.1 (tools/iso/mkdeb.sh: 0.8.9's package left it out, #195) */
 static JDoc verified_doc(int *ok) {
     JDoc d = { 0 };

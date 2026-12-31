@@ -12,7 +12,7 @@
 . "$(dirname "$0")/../fwlinux/lib.sh"
 D=$(cd "$(dirname "$0")" && pwd)
 B=$D/../../build
-BIN=/usr/lib/lordos/bin
+BIN=/usr/lib/collins/bin
 for t in launch-cli fpak-cli pwguard-cli; do [ -x "$B/$t" ] || { echo "missing build/$t (make -C server build/$t)"; exit 2; }; done
 command -v flatpak >/dev/null || { echo "skipped: flatpak is not installed"; exit 0; }
 has_app() { flatpak info --user "$1" >/dev/null 2>&1; }

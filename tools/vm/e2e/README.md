@@ -9,7 +9,7 @@ theme bundle with a driver, commands run in the session as its user, input and p
 
 | File | What |
 |---|---|
-| `session.sh` | as root: `install TREE` (to `/opt/lordos-vm-e2e`, root-owned, and the catalog with the makers' keys in `/usr/lib/lordos/assets/machines`), `start USER` (lord-server as root with `--user`, as lord-sessiond does, so the session has its administration helper), `stop`, `status`, `purge` |
+| `session.sh` | as root: `install TREE` (to `/opt/lordos-vm-e2e`, root-owned, and the catalog with the makers' keys in `/usr/lib/collins/assets/machines`), `start USER` (lord-server as root with `--user`, as lord-sessiond does, so the session has its administration helper), `stop`, `status`, `purge` |
 | `driver.js`, `build-e2e.mjs` | the bundle: the real default theme plus a driver that runs `~/.e2e/cmd-N.js` with `lord`, `wm`, `admin`, `launchApp` |
 | `lc.py` | `lc.py USER JS [TIMEOUT]` (as root): runs JS in the session |
 | `ui.py` | `ui.py SOCK cmd…` (as root): clicks, keys, typing with the whole US keyboard (the VM window passes key codes to the guest), `grab:FILE.png` |

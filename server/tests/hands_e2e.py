@@ -2363,7 +2363,7 @@ def approval_unanswered():
         dt = time.time() - t0
         said = r['content'][0]['text']
         check(r.get('isError') and kind(r) == 'approval' and 33 <= dt < 45, f'nobody answered for 34 s: refused, kind approval, at the card\'s own time ({said[:60]!r}, {dt:.1f} s)')
-        check('No LordOS session' not in said and "didn't answer in time" in said, f'the agent is told the person did not answer, never that no session answers ({said!r})')
+        check('No CollinS session' not in said and "didn't answer in time" in said, f'the agent is told the person did not answer, never that no session answers ({said!r})')
         check(said.rstrip().endswith('.'), 'F14: the sentence is whole')
         check(blue_button(a) is None, 'the card is taken down')
         # a late press where its Allow once was: nothing is typed, nothing recorded as approved

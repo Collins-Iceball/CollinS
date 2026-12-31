@@ -8,7 +8,7 @@
  * (Chromium's InitialPreferences::Path: <dir of the executable>/initial_preferences, or
  * master_preferences when that one isn't readable); there is no /etc location and no policy for the
  * GTK theme. After the package engine installs or upgrades one of them, the root helper calls
- * browser_prefs_apply_pkg; migration 009 runs /usr/lib/lordos/bin/lord-browser-prefs (browserprefs_tool.c,
+ * browser_prefs_apply_pkg; migration 009 runs /usr/lib/collins/bin/lord-browser-prefs (browserprefs_tool.c,
  * built from this file and sec/json.c only, no arguments), which calls browser_prefs_apply_all.
  *
  * The rules:

@@ -1126,7 +1126,7 @@ void droid_session_sweep(uid_t uid) {
 #define DROIDA_FDROID     "build/droida/bin/lord-fdroid"
 #define DROIDA_PERSON_UID(r) getuid()                       /* the tests' files are their own */
 #else
-#define DROIDA_FDROID     "/usr/lib/lordos/bin/lord-fdroid"
+#define DROIDA_FDROID     "/usr/lib/collins/bin/lord-fdroid"
 #define DROIDA_PERSON_UID(r) ((r)->uid)
 #endif
 #define DROIDA_APK_DIR    ".local/share/lordos/android/store/apk"

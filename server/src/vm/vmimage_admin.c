@@ -30,10 +30,10 @@
  * that was checked). Root writes the bytes and compares one hash; it never parses what arrives (the app reads the lists
  * and names the file; the helper only checks that one line of the list it fetched itself says exactly that). */
 #ifndef VM_CATALOG                /* tests/vm_image_cli.c builds with its own */
-#define VM_CATALOG "/usr/lib/lordos/assets/machines/systems.json"
+#define VM_CATALOG "/usr/lib/collins/assets/machines/systems.json"
 #endif
 #ifndef VM_KEYS                   /* the makers' keys the catalog pins (packaging/keys/machines) */
-#define VM_KEYS    "/usr/lib/lordos/assets/machines/keys"
+#define VM_KEYS    "/usr/lib/collins/assets/machines/keys"
 #endif
 #ifndef VM_STORE
 #define VM_STORE   "/var/lib/lordos/machines"

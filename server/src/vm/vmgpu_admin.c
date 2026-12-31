@@ -34,7 +34,7 @@ static int real_prlimit(pid_t pid, const struct rlimit *rl) { return prlimit(pid
 const char *vmgpu_admin_root = "";
 int (*vmgpu_admin_prlimit)(pid_t pid, const struct rlimit *rl) = real_prlimit;
 /* the one lord-vm whose QEMUs vm-memlock serves: the installed one (a test sets its fake root's own) */
-const char *vmgpu_admin_lordvm = "/usr/lib/lordos/bin/lord-vm";
+const char *vmgpu_admin_lordvm = "/usr/lib/collins/bin/lord-vm";
 const char *vmgpu_admin_fd_dir = NULL;
 int (*vmgpu_admin_initramfs)(void) = run_initramfs;
 

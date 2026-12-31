@@ -133,7 +133,7 @@ enum {
     FPAK_CMD_REMOTE_DELETE,     /* remote-delete --force flathub (Settings → Flatpak, "Remove Flatpak completely") */
     FPAK_CMD_COUNT
 };
-#define FPAK_REPO_FILE "/usr/lib/lordos/assets/flatpak/flathub.flatpakrepo"
+#define FPAK_REPO_FILE "/usr/lib/collins/assets/flatpak/flathub.flatpakrepo"
 #define FPAK_REF_MAX 160
 /* "app/<id>/<arch>/<branch>": an app's ref (never a runtime's: Flatpak resolves those), the id as fpak_id_ok, the arch
  * the native one, the branch as fpak_branch_ok. */

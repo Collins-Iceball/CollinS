@@ -42,29 +42,29 @@ files() { dpkg-deb -c "$1" | awk '{print $6}' | sed 's|^\./|/|; s|/$||' | grep -
 files "$T/lordos.deb" > "$T/core.list"
 files "$MA" > "$T/ma.list"
 files "$DB" > "$T/db.list"
-leaves() { grep -v -x -e /usr -e /usr/bin -e /usr/lib -e /usr/lib/lordos -e /usr/lib/lordos/bin -e /usr/lib/lordos/lib -e /usr/lib/lordos/assets \
-    -e /usr/lib/lordos/guest -e /usr/lib/lordos/firmware -e /usr/share -e /usr/share/doc -e /usr/lib/systemd -e /usr/lib/tmpfiles.d \
+leaves() { grep -v -x -e /usr -e /usr/bin -e /usr/lib -e /usr/lib/collins -e /usr/lib/collins/bin -e /usr/lib/collins/lib -e /usr/lib/collins/assets \
+    -e /usr/lib/collins/guest -e /usr/lib/collins/firmware -e /usr/share -e /usr/share/doc -e /usr/lib/systemd -e /usr/lib/tmpfiles.d \
     -e /usr/share/bash-completion -e /usr/share/bash-completion/completions -e /usr/lib/systemd/logind.conf.d "$1"; }
 leaves "$T/core.list" > "$T/core.leaves"; leaves "$T/ma.list" > "$T/ma.leaves"; leaves "$T/db.list" > "$T/db.leaves"
 check "no file is in lordos and lordos-machines" test -z "$(LC_ALL=C comm -12 "$T/core.leaves" "$T/ma.leaves")"
 check "no file is in lordos and lordos-databases" test -z "$(LC_ALL=C comm -12 "$T/core.leaves" "$T/db.leaves")"
 check "no file is in both optional packages" test -z "$(LC_ALL=C comm -12 "$T/ma.leaves" "$T/db.leaves")"
-for p in /usr/lib/lordos/bin/lord-vm /usr/lib/lordos/bin/lord-vmdisplay /usr/lib/lordos/bin/lord-vmunpack /usr/lib/lordos/bin/lord-pgpv \
-         /usr/lib/lordos/bin/machines /usr/bin/machines /usr/bin/lordvm /usr/share/bash-completion/completions/machines \
-         /usr/lib/lordos/lib/lord-vm-usb.so /usr/lib/lordos/guest/lordos-guest-tools-$A.iso /usr/lib/lordos/assets/machines/systems.json \
-         /usr/lib/lordos/assets/machines/keys/whonix-derivative.asc /usr/lib/systemd/logind.conf.d/lordos-machines.conf /usr/lib/tmpfiles.d/lordos-thp.conf; do
+for p in /usr/lib/collins/bin/lord-vm /usr/lib/collins/bin/lord-vmdisplay /usr/lib/collins/bin/lord-vmunpack /usr/lib/collins/bin/lord-pgpv \
+         /usr/lib/collins/bin/machines /usr/bin/machines /usr/bin/lordvm /usr/share/bash-completion/completions/machines \
+         /usr/lib/collins/lib/lord-vm-usb.so /usr/lib/collins/guest/lordos-guest-tools-$A.iso /usr/lib/collins/assets/machines/systems.json \
+         /usr/lib/collins/assets/machines/keys/whonix-derivative.asc /usr/lib/systemd/logind.conf.d/lordos-machines.conf /usr/lib/tmpfiles.d/lordos-thp.conf; do
     check "lordos-machines has $p" grep -qx "$p" "$T/ma.list"
     check "lordos has no $p" eval "! grep -qx '$p' '$T/core.list'"
 done
-if [ "$A" = amd64 ]; then check "lordos-machines has the GVT-g ROM" grep -qx /usr/lib/lordos/firmware/lordos-gvt-gop.rom "$T/ma.list"; fi
-check "lordos has no assets/machines" eval "! grep -q '^/usr/lib/lordos/assets/machines' '$T/core.list'"
-check "lordos-databases has lord-sql" grep -qx /usr/lib/lordos/bin/lord-sql "$T/db.list"
-check "lordos has no lord-sql" eval "! grep -qx /usr/lib/lordos/bin/lord-sql '$T/core.list'"
-check "lordos-databases holds only lord-sql and its docs" test -z "$(grep -v -e '^/usr/lib/lordos/bin/lord-sql$' -e '^/usr/share/doc/lordos-databases' "$T/db.leaves")"
-check "lordos keeps lordos-guest (LordOS as a Machines guest)" grep -q "^/usr/lib/lordos/guest/lordos-guest-$A\$" "$T/core.list"
+if [ "$A" = amd64 ]; then check "lordos-machines has the GVT-g ROM" grep -qx /usr/lib/collins/firmware/lordos-gvt-gop.rom "$T/ma.list"; fi
+check "lordos has no assets/machines" eval "! grep -q '^/usr/lib/collins/assets/machines' '$T/core.list'"
+check "lordos-databases has lord-sql" grep -qx /usr/lib/collins/bin/lord-sql "$T/db.list"
+check "lordos has no lord-sql" eval "! grep -qx /usr/lib/collins/bin/lord-sql '$T/core.list'"
+check "lordos-databases holds only lord-sql and its docs" test -z "$(grep -v -e '^/usr/lib/collins/bin/lord-sql$' -e '^/usr/share/doc/lordos-databases' "$T/db.leaves")"
+check "lordos keeps lordos-guest (LordOS as a Machines guest)" grep -q "^/usr/lib/collins/guest/lordos-guest-$A\$" "$T/core.list"
 check "lordos keeps the guest agent's user unit" grep -qx /usr/lib/systemd/user/lordos-guest.service "$T/core.list"
-check "lordos keeps lord-server, which holds Machines' C side" grep -qx /usr/lib/lordos/bin/lord-server "$T/core.list"
-check "lordos keeps the Machines texts the command reads" grep -qx /usr/lib/lordos/assets/locales/en/machinescli.json "$T/core.list"
+check "lordos keeps lord-server, which holds Machines' C side" grep -qx /usr/lib/collins/bin/lord-server "$T/core.list"
+check "lordos keeps the Machines texts the command reads" grep -qx /usr/lib/collins/assets/locales/en/machinescli.json "$T/core.list"
 check "no JavaScript and no code manifest in the optional packages" test -z "$(grep -e '\.js$' -e 'code-manifest' "$T/ma.leaves" "$T/db.leaves")"
 
 # lord-server's code check over lordos's tree with both optional packages in it: they add no code to check, and the tree
@@ -72,8 +72,8 @@ check "no JavaScript and no code manifest in the optional packages" test -z "$(g
 mkdir -p "$T/tree"
 for d in "$T/lordos.deb" "$MA" "$DB"; do dpkg-deb -x "$d" "$T/tree"; done
 check "lord-server --check-code accepts lordos with lordos-machines and lordos-databases unpacked" \
-    eval "server/build/lord-server --check-code '$T/tree/usr/lib/lordos' > '$T/check.log' 2>&1"
-check "and has no package manifest to read there" test ! -e "$T/tree/usr/lib/lordos/code-manifest.d"
+    eval "server/build/lord-server --check-code '$T/tree/usr/lib/collins' > '$T/check.log' 2>&1"
+check "and has no package manifest to read there" test ! -e "$T/tree/usr/lib/collins/code-manifest.d"
 
 f() { dpkg-deb -f "$1" "$2"; }
 for P in "$MA" "$DB"; do
@@ -127,7 +127,7 @@ dp -i "$T/old.deb"
 check "dpkg: the older lordos (Machines and Databases inside) installs" dp -s lordos
 check "dpkg: lordos, lordos-machines and lordos-databases in one run over it" dp -i "$T/new.deb" "$T/ma.deb" "$T/db.deb"
 check "dpkg: every moved file has its new package alone as owner" owners
-check "dpkg: lord-vm and lord-sql are there after the upgrade" eval "test -x '$T/root/usr/lib/lordos/bin/lord-vm' && test -x '$T/root/usr/lib/lordos/bin/lord-sql'"
+check "dpkg: lord-vm and lord-sql are there after the upgrade" eval "test -x '$T/root/usr/lib/collins/bin/lord-vm' && test -x '$T/root/usr/lib/collins/bin/lord-sql'"
 
 root
 dp -i "$T/old.deb"
@@ -138,12 +138,12 @@ check "dpkg: one owner per file in that order too" owners
 
 root
 dp -i "$T/new.deb"
-check "dpkg: a new system: lordos alone, no Machines programs" eval "test ! -e '$T/root/usr/lib/lordos/bin/lord-vm' && test ! -e '$T/root/usr/lib/lordos/bin/lord-sql'"
+check "dpkg: a new system: lordos alone, no Machines programs" eval "test ! -e '$T/root/usr/lib/collins/bin/lord-vm' && test ! -e '$T/root/usr/lib/collins/bin/lord-sql'"
 check "dpkg: installed later (the Store)" dp -i "$T/ma.deb" "$T/db.deb"
 check "dpkg: lordos-machines removed" dp -r lordos-machines
 check "dpkg: lordos-databases removed" dp -r lordos-databases
-check "dpkg: lordos stays whole (lord-server, the desktop, lordos-guest)" eval "test -x '$T/root/usr/lib/lordos/bin/lord-server' && test -f '$T/root/usr/lib/lordos/themes/default/theme.bundle.js' && test -e '$T/root/usr/lib/lordos/guest/lordos-guest'"
-check "dpkg: and their files are gone" eval "test ! -e '$T/root/usr/lib/lordos/bin/lord-vm' && test ! -e '$T/root/usr/lib/lordos/assets/machines' && test ! -e '$T/root/usr/bin/machines'"
+check "dpkg: lordos stays whole (lord-server, the desktop, lordos-guest)" eval "test -x '$T/root/usr/lib/collins/bin/lord-server' && test -f '$T/root/usr/lib/collins/themes/default/theme.bundle.js' && test -e '$T/root/usr/lib/collins/guest/lordos-guest'"
+check "dpkg: and their files are gone" eval "test ! -e '$T/root/usr/lib/collins/bin/lord-vm' && test ! -e '$T/root/usr/lib/collins/assets/machines' && test ! -e '$T/root/usr/bin/machines'"
 
 root
 check "dpkg: lordos-machines alone is refused (Depends)" eval "! dpkg --root='$T/root' --admindir='$T/root/var/lib/dpkg' --force-not-root --force-bad-path --log=/dev/null -i '$T/ma.deb' >> '$T/dpkg.log' 2>&1"

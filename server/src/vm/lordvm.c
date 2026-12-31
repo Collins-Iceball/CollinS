@@ -119,9 +119,9 @@ static char *test_path(const char *env, const char *def) {
 #endif
 /* lord-vm-usb.so (vmusbshim.c), preloaded into QEMU when the machine may get a host USB device (6.6) */
 #ifdef LORDVM_TEST_PATHS
-#define USB_SHIM test_path("LORDVM_TEST_USBSHIM", "/usr/lib/lordos/lib/lord-vm-usb.so")
+#define USB_SHIM test_path("LORDVM_TEST_USBSHIM", "/usr/lib/collins/lib/lord-vm-usb.so")
 #else
-#define USB_SHIM "/usr/lib/lordos/lib/lord-vm-usb.so"
+#define USB_SHIM "/usr/lib/collins/lib/lord-vm-usb.so"
 #endif
 #define USB_FDSET 120                   /* + the slot: each host USB device's descriptor in QEMU */
 static const char *const QEMU_BIN[2] = { "/usr/bin/qemu-system-aarch64", "/usr/bin/qemu-system-x86_64" };
@@ -5458,14 +5458,14 @@ static void on_qga_reply(const JVal *root, int ok) {
  * never failing the install (offline, a locked or unknown package manager), the clipboard tool through the guest's own
  * package manager when xclip isn't there (xclip and wl-clipboard: apt-get, dnf, zypper or pacman); then the helper
  * started again in each signed-in desktop session (uid ≥ 1000 with graphical-session.target active), so the new one
- * runs now instead of at the next sign-in. lordos-guest looks for the tool every 30 s too. In a LordOS guest (/usr/lib/lordos)
+ * runs now instead of at the next sign-in. lordos-guest looks for the tool every 30 s too. In a LordOS guest (/usr/lib/collins)
  * the rule also gives the port to the guest's administrators (the sudo group; never one every desktop account is in: the
  * holder gets the host's shell, clipboard and dropped files, security findings F9, F13) and the unit hangs on
  * default.target, as the lordos package's own do (lord-sessiond's sessions aren't logind seats and don't reach
  * graphical-session.target: docs/VIRTUALIZATION.md 6.17) */
 static const char INSTALL_SH[] =
     "set -e; mv -f /usr/local/bin/.lordos-guest.new /usr/local/bin/lordos-guest; chmod 755 /usr/local/bin/lordos-guest; "
-    "l=''; t=graphical-session.target; [ -d /usr/lib/lordos ] && { l=', GROUP=\"sudo\", MODE=\"0660\"'; t=default.target; }; "
+    "l=''; t=graphical-session.target; [ -d /usr/lib/collins ] && { l=', GROUP=\"sudo\", MODE=\"0660\"'; t=default.target; }; "
     "printf '%s%s\\n' 'SUBSYSTEM==\"virtio-ports\", ATTR{name}==\"org.lordos.agent\", TAG+=\"uaccess\"' \"$l\" > /etc/udev/rules.d/71-lordos-guest.rules; "
     "mkdir -p /etc/systemd/user; printf '%s\\n' '[Unit]' 'Description=LordOS Machines clipboard' 'After=graphical-session.target' "
     "'[Service]' 'ExecStart=/usr/local/bin/lordos-guest' 'Restart=on-failure' 'RestartSec=3' '[Install]' \"WantedBy=$t\" "
@@ -9216,7 +9216,7 @@ static int cmd_start(const char *dir, int argc, char **argv) {
     }
     if (S.m.agent) {
         /* lordos-guest for Install Agent: read now, before lord-vm's own Landlock keeps it in the machine's folder */
-        static const char *const HELPER[2] = { "/usr/lib/lordos/guest/lordos-guest-arm64", "/usr/lib/lordos/guest/lordos-guest-amd64" };
+        static const char *const HELPER[2] = { "/usr/lib/collins/guest/lordos-guest-arm64", "/usr/lib/collins/guest/lordos-guest-amd64" };
         /* development (--dev-qmp only): LORDVM_HELPER names a build that isn't installed, as LORDVM_WINTOOLS below */
         const char *halt = getenv("LORDVM_HELPER");
         int hfd = halt && S.dev_qmp ? open(halt, O_RDONLY | O_CLOEXEC) : -1;
@@ -9232,7 +9232,7 @@ static int cmd_start(const char *dir, int argc, char **argv) {
         if ((S.m.arch == VM_ARCH_AMD64 && !strcmp(GUEST_TOOLS_ARCH, "amd64")) || (S.m.arch == VM_ARCH_ARM64 && !strcmp(GUEST_TOOLS_ARCH, "arm64"))) {
             const char *alt = getenv("LORDVM_GUESTTOOLS");
             S.gt_fd = alt && S.dev_qmp ? open(alt, O_RDONLY | O_CLOEXEC | O_NOCTTY) : -1;
-            if (S.gt_fd < 0) S.gt_fd = open("/usr/lib/lordos/guest/lordos-guest-tools-" GUEST_TOOLS_ARCH ".iso", O_RDONLY | O_CLOEXEC | O_NOCTTY);
+            if (S.gt_fd < 0) S.gt_fd = open("/usr/lib/collins/guest/lordos-guest-tools-" GUEST_TOOLS_ARCH ".iso", O_RDONLY | O_CLOEXEC | O_NOCTTY);
             if (S.gt_fd >= 0 && (fstat(S.gt_fd, &hs) || !S_ISREG(hs.st_mode))) { close(S.gt_fd); S.gt_fd = -1; }
         }
         /* and the LordOS guest tools for a Windows guest (x86-64) */
@@ -9240,7 +9240,7 @@ static int cmd_start(const char *dir, int argc, char **argv) {
             /* development (--dev-qmp only): LORDVM_WINTOOLS names a build that isn't installed, and wins over the installed one */
             const char *alt = getenv("LORDVM_WINTOOLS");
             int wfd = alt && S.dev_qmp ? open(alt, O_RDONLY | O_CLOEXEC) : -1;
-            if (wfd < 0) wfd = open("/usr/lib/lordos/guest/windows/lordos-guest-win.exe", O_RDONLY | O_CLOEXEC);
+            if (wfd < 0) wfd = open("/usr/lib/collins/guest/windows/lordos-guest-win.exe", O_RDONLY | O_CLOEXEC);
             if (wfd >= 0 && !fstat(wfd, &hs) && hs.st_size > 0 && hs.st_size < (8 << 20) && (S.wtools = malloc((size_t)hs.st_size))) {
                 S.wtools_n = (size_t)hs.st_size;
                 if (pread(wfd, S.wtools, S.wtools_n, 0) != (ssize_t)S.wtools_n) { free(S.wtools); S.wtools = NULL; S.wtools_n = 0; }
@@ -11578,10 +11578,10 @@ out:
  * Output: {"progress":{"step":"unpack","done":N,"total":N}} lines, then {"created":true,...} (exit 0), or an error on
  * stderr (exit 1; 2 usage). The staging folder and a half-made group are removed on failure. */
 #ifdef LORDVM_TEST_PATHS
-#define VM_CATALOG_FILE test_path("LORDVM_TEST_CATALOG", "/usr/lib/lordos/assets/machines/systems.json")
+#define VM_CATALOG_FILE test_path("LORDVM_TEST_CATALOG", "/usr/lib/collins/assets/machines/systems.json")
 #define VM_IMAGE_STORE test_path("LORDVM_TEST_IMAGES", "/var/lib/lordos/machines/images")
 #else
-#define VM_CATALOG_FILE "/usr/lib/lordos/assets/machines/systems.json"
+#define VM_CATALOG_FILE "/usr/lib/collins/assets/machines/systems.json"
 #define VM_IMAGE_STORE "/var/lib/lordos/machines/images"
 #endif
 
@@ -11607,7 +11607,7 @@ static int sha512_fd_hex(int fd, char out[129], long long total) {
     return lseek(fd, 0, SEEK_SET) ? -1 : 0;
 }
 
-/* lord-vmunpack: the helper next to this lord-vm (/usr/lib/lordos/bin, or build/ in a development tree) */
+/* lord-vmunpack: the helper next to this lord-vm (/usr/lib/collins/bin, or build/ in a development tree) */
 static int vmunpack_path(char *out, size_t n) {
     char self[PATH_MAX];
     ssize_t k = readlink("/proc/self/exe", self, sizeof self - 1);

@@ -13,7 +13,7 @@ case "$tty_now" in
     /dev/tty[1-9]|/dev/tty[1-9][0-9]) ;;
     *) echo "startlordos: run it on a text console (Ctrl+Alt+F1…F6), not in a terminal window or over ssh" >&2; exit 1 ;;
 esac
-L=/usr/lib/lordos
+L=/usr/lib/collins
 [ -x "$L/bin/lord-server" ] || { echo "startlordos: $L/bin/lord-server is missing (is the lordos package installed?)" >&2; exit 1; }
 
 if [ "${1:-}" != "--standalone" ]; then

@@ -5,7 +5,7 @@
  * .seven_day: used_percentage, resets_at), the model and the session. The Terminal's "Connect" puts this
  * program in front of the user's own command in ~/.claude/settings.json:
  *
- *   "statusLine": { "command": "/usr/lib/lordos/bin/lord-claude-status bash ~/.claude/statusline-command.sh" }
+ *   "statusLine": { "command": "/usr/lib/collins/bin/lord-claude-status bash ~/.claude/statusline-command.sh" }
  *
  * It keeps that JSON as ~/.cache/lordos/claude/<session_id>.json (0600, in a 0700 folder of the user's, written
  * whole and renamed into place), then runs the rest of its arguments with the same stdin, so the user's status

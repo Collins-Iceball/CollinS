@@ -1222,7 +1222,7 @@ static void drop_grub_debs(void) {
     }
     if (d) closedir(d);
     rmdir(TARGET GRUBMETA_DEB_DIR);
-    rmdir(TARGET "/usr/lib/lordos/installer");
+    rmdir(TARGET "/usr/lib/collins/installer");
 }
 
 /* fstab options and pass of / for its file system */

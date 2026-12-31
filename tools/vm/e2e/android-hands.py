@@ -88,7 +88,7 @@ class Hands:
 def logcat_since(mark):
     """Android's log lines of its composer since mark (a line count), through lord-droid as root; None without sudo"""
     try:
-        out = subprocess.run(['sudo', '-n', 'timeout', '25', '/usr/lib/lordos/bin/lord-droid', 'shell', str(UID), 'logcat', '-d', '-t', '6000'],
+        out = subprocess.run(['sudo', '-n', 'timeout', '25', '/usr/lib/collins/bin/lord-droid', 'shell', str(UID), 'logcat', '-d', '-t', '6000'],
                              capture_output=True, text=True, timeout=40).stdout
     except (OSError, subprocess.SubprocessError):
         return None

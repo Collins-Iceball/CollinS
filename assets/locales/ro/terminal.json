@@ -282,7 +282,7 @@
   "prefs.file.profiles": "Profiluri",
   "prefs.file.import": "Importă profiluri…",
   "prefs.file.export": "Exportă profiluri…",
-  "prefs.file.backupsNote": "Importul acceptă un export JSON LordTerminal și profilurile sau preferințele altui emulator de terminal (.plist, .itermcolors); ce importați este scris în fișierul de configurare.",
+  "prefs.file.backupsNote": "Importul acceptă un export JSON CollinSTerminal și profilurile sau preferințele altui emulator de terminal (.plist, .itermcolors); ce importați este scris în fișierul de configurare.",
   "prefs.file.chooseTitle": "Unde se păstrează configurarea Terminalului",
   "prefs.file.exportTitle": "Exportați profilurile Terminalului",
   "prefs.file.askMove": "Mutați configurarea actuală în acest fișier? De acum înainte, fiecare modificare se salvează aici.",

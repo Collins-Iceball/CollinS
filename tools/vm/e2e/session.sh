@@ -6,7 +6,7 @@
 #
 #   sudo sh session.sh install TREE    copy TREE (a built checkout) to /opt/lordos-vm-e2e, root-owned, with the bench's
 #                                      theme bundle; the download catalog and the makers' keys where the helper reads
-#                                      them (/usr/lib/lordos/assets/machines)
+#                                      them (/usr/lib/collins/assets/machines)
 #   sudo sh session.sh start USER      create USER (in sudo and kvm) if needed and start its session
 #   sudo sh session.sh stop USER | status USER | purge USER
 set -eu
@@ -23,10 +23,10 @@ install)
     cp $OPT/themes/default/theme.vm-e2e.bundle.js $OPT/themes/default/theme.bundle.js
     cp $OPT/themes/default/code-manifest.vm-e2e.json $OPT/code-manifest.json; rm -f $OPT/code-manifest.sig
     chown -R root:root $OPT; chmod -R go-w $OPT
-    install -d /usr/lib/lordos/assets/machines/keys
-    install -m 644 $OPT/assets/machines/systems.json /usr/lib/lordos/assets/machines/systems.json
-    install -m 644 $OPT/packaging/keys/machines/*.asc /usr/lib/lordos/assets/machines/keys/
-    ls -la $OPT/server/build/lord-server $OPT/server/build/lord-vm $OPT/server/build/lord-tls /usr/lib/lordos/assets/machines/keys ;;
+    install -d /usr/lib/collins/assets/machines/keys
+    install -m 644 $OPT/assets/machines/systems.json /usr/lib/collins/assets/machines/systems.json
+    install -m 644 $OPT/packaging/keys/machines/*.asc /usr/lib/collins/assets/machines/keys/
+    ls -la $OPT/server/build/lord-server $OPT/server/build/lord-vm $OPT/server/build/lord-tls /usr/lib/collins/assets/machines/keys ;;
 start)
     U=${2:?user}
     id "$U" >/dev/null 2>&1 || { useradd -m -s /bin/bash -G sudo,kvm "$U"; echo "$U:$(pw "$U")" | chpasswd; }
