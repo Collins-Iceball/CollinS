@@ -2,7 +2,7 @@
 
 CollinS runs on 64-bit x86 PCs only. **Back up your files first.**
 
-Website: [collins-os.netlify.app](https://collins-os.netlify.app/)
+Website: [collins-os.pages.dev](https://collins-os.pages.dev/)
 
 1. Get the ISO, `collins-live-<version>-amd64.iso`:
    - **Download it:** [collins-live-0.8.10.1-amd64.iso](https://archive.org/download/collins-live-0.8.10.1-amd64/collins-live-0.8.10.1-amd64.iso)

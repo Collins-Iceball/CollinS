@@ -12,9 +12,9 @@
 #   bash tools/collins-apt.sh publish collins-branding_<version>_all.deb
 set -euo pipefail
 
-VERSION=${1:-1.7.0}
+VERSION=${1:-1.8.0}
 OUT=${2:-.}
-URL="https://collins-os.netlify.app/"
+URL="https://collins-os.pages.dev/"
 PKG=collins-branding
 
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
@@ -24,7 +24,7 @@ cat > "$t/$PKG/DEBIAN/control" <<CONTROL
 Package: $PKG
 Version: $VERSION
 Architecture: all
-Maintainer: CollinS <noreply@collins-os.netlify.app>
+Maintainer: CollinS <noreply@collins-os.pages.dev>
 Section: misc
 Priority: optional
 Depends: collins-osdrive (>= 1.0.0), fastfetch

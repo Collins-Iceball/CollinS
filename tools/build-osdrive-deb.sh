@@ -18,10 +18,10 @@ Package: collins-osdrive
 Version: $VERSION
 Architecture: all
 Depends: bindfs, fuse3, udev, systemd
-Maintainer: CollinS <noreply@collins-os.netlify.app>
+Maintainer: CollinS <noreply@collins-os.pages.dev>
 Section: admin
 Priority: optional
-Homepage: https://collins-os.netlify.app/
+Homepage: https://collins-os.pages.dev/
 Description: other Linux installations in Files, read and write
  Shows ext4 drives that hold an operating system in Files for the
  administrator, without changing any owner or permission on the drive.
