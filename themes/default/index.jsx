@@ -30,7 +30,7 @@ import { Menu, menuHasKeys } from './components/Menu.jsx';
 const MENU_H = 28;
 // The defaults: Files first and the app launcher after it; the Trash is always last (sdk/dockmodel.js).
 // CollinS Dock: the Apps button, then only these, in this order (the Trash is drawn after them).
-const DOCK_ORDER = [DOCK_LAUNCHER, 'desktop:firefox-esr', 'desktop:net.lutris.Lutris', 'desktop:vlc', 'files', 'about', 'store', 'monitor', 'settings'];
+const DOCK_ORDER = [DOCK_LAUNCHER, 'desktop:firefox-esr', 'desktop:net.lutris.Lutris', 'desktop:vlc', 'files', 'terminal', 'about', 'store', 'monitor', 'settings'];
 
 // Area for windows: below the menu bar and without the Dock's side (unless it hides, always or only under windows),
 // so maximized and new windows don't end up under the Dock.
