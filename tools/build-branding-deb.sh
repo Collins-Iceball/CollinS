@@ -74,8 +74,8 @@ configure)
     d=/usr/share/applications/lordos-send-to-host.desktop
     [ ! -f "\$d" ] || sed -i '/^\\(Name\\|Comment\\)/s/LordOS/CollinS/g' "\$d"
     if grep -q '^ID=collins\$' /usr/lib/os-release; then
-        printf 'CollinS 1.1 (Raven) \\\\n \\\\l\\n\\n' > /etc/issue
-        printf 'CollinS 1.1 (Raven)\\n' > /etc/issue.net
+        printf 'CollinS 1.2 (Phoenix) \\\\n \\\\l\\n\\n' > /etc/issue
+        printf 'CollinS 1.2 (Phoenix)\\n' > /etc/issue.net
         printf '\\nWelcome to CollinS, built on Debian and LordOS.\\nLicences: /usr/share/doc/*/copyright\\n\\n' > /etc/motd
     fi
     if [ -f "\$f" ]; then
@@ -85,7 +85,7 @@ configure)
             [ -z "\$(tail -c1 "\$f")" ] || echo >> "\$f"
             echo 'HOME_URL="$URL"' >> "\$f"
         fi
-        # "CollinS 1.1 (Raven)" instead of the desktop's version number; only on CollinS itself
+        # "CollinS 1.2 (Phoenix)" instead of the desktop's version number; only on CollinS itself
         v=\$(sed -n 's/^VERSION="\\(.*\\)"\$/\\1/p' "\$f")
         if grep -q '^ID=collins\$' "\$f" && [ -n "\$v" ]; then
             sed -i "s|^PRETTY_NAME=.*|PRETTY_NAME=\\"CollinS \$v\\"|" "\$f"

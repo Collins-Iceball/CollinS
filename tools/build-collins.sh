@@ -174,10 +174,10 @@ chroot "$B" /usr/bin/env -i TERM="${TERM:-dumb}" /bin/bash /root/inner.sh
 
 mkdir -p "$BUILD_DIR/iso"
 for f in "$B"/var/tmp/collins-iso/out/*.iso*; do        # the ISO and its checksum, named CollinS
-    n=$(basename "$f"); mv "$f" "$BUILD_DIR/iso/collins-${n#lordos-}"
+    n=$(basename "$f"); n=${n#lordos-live-}; mv "$f" "$BUILD_DIR/iso/collins-1.2-phoenix-${n#*-}"
 done
-sed -i 's/lordos-live-/collins-live-/' "$BUILD_DIR"/iso/collins-live-*.sha256
+sed -i 's/lordos-live-[0-9.]*-/collins-1.2-phoenix-/' "$BUILD_DIR"/iso/collins-1.2-phoenix-*.sha256
 chown -R "${SUDO_USER:-root}:" "$BUILD_DIR/iso"
 echo
 echo "DONE. Your ISO:"
-ls -lh "$BUILD_DIR"/iso/*.iso
+ls -lh "$BUILD_DIR"/iso/collins-1.2-phoenix-*.iso

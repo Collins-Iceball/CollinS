@@ -4,7 +4,7 @@
   "version": "0.8.10.1",
   "description": "CollinS — React themes and apps for lord-server",
   "lordos": {
-    "channel": "beta",
+    "channel": "",
     "media": "0.8.8",
     "imager": "0.8.6"
   },
