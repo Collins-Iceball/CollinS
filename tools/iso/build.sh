@@ -221,6 +221,7 @@ install -D -m 644 tools/iso/rootfs/etc/wireplumber/wireplumber.conf.d/lordos-blu
 install -D -m 644 tools/iso/rootfs/etc/wireplumber/wireplumber.conf.d/lordos-volume.conf "$CH/etc/wireplumber/wireplumber.conf.d/lordos-volume.conf"
 install -D -m 644 tools/iso/rootfs/etc/polkit-1/rules.d/49-collins-udisks-mount.rules "$CH/etc/polkit-1/rules.d/49-collins-udisks-mount.rules"
 install -D -m 644 tools/iso/rootfs/etc/xdg/mimeapps.list "$CH/etc/xdg/mimeapps.list"
+install -D -m 644 tools/iso/rootfs/etc/skel/.config/fetch/logo.txt "$CH/etc/skel/.config/fetch/logo.txt"
 install -D -m 644 tools/iso/rootfs/etc/modules-load.d/collins-fuse.conf "$CH/etc/modules-load.d/collins-fuse.conf"
 install -D -m 755 tools/iso/rootfs/usr/local/bin/phone "$CH/usr/local/bin/phone"
 # a phone (USB "File transfer") is mounted by itself when plugged in: Files lists it under /media/<user>/Phone
