@@ -1,6 +1,7 @@
 // About LordOS: real system data (/proc) and display server stats.
+import { version as reactVersion } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, Button, ScrollView, wm, LordOSLogo, LordOSWordmark, screen, useTheme, useSystemInfo, memUsedKB, formatBytes, formatDuration, formatNumber, typeScale, codeStatus, t as tr, SkinRegion, useSkinned } from '@lordos/sdk';
+import { View, Text, Button, ScrollView, wm, LordOSLogo, LordOSWordmark, Alma, screen, lordosVersion, useTheme, useSystemInfo, useServerStats, memUsedKB, formatBytes, formatDuration, formatNumber, typeScale, codeStatus, isSystemApp, t as tr, SkinRegion, useSkinned } from '@lordos/sdk';
 
 export function Icon({ size }) {
   return <LordOSLogo size={size} />;
@@ -31,7 +32,7 @@ export function labelWidth(labels, listWidth, measure) {
   return Math.min(max, Math.max(LABEL_MIN, Math.ceil(w) + 2));
 }
 
-// A small pill: a colored dot and a label.
+// A small pill: a colored dot and a label (System app, Verified, Development build).
 function Badge({ color, label }) {
   const t = useTheme();
   return (
@@ -42,6 +43,13 @@ function Badge({ color, label }) {
     </View>
   );
 }
+
+// The state of LordOS's own code, as lord-server checked it (docs/SIGNING.md, "Verified system code").
+const CODE = {
+  verified: { color: '#30d158', key: 'about.codeVerified' },
+  development: { color: '#ff9f0a', key: 'about.codeDevelopment' },
+  invalid: { color: '#ff453a', key: 'about.codeInvalid' },
+};
 
 // The size of a box after layout, [width, height]: the content keeps at least the window's height (the credits at the
 // bottom) and scrolls in a window shorter than it, such as a tile; the width limits the label column.
@@ -61,13 +69,16 @@ export default function About() {
   const box = useRef(null);
   const [boxW, boxH] = useSize(box);
   const info = useSystemInfo(5000);
+  const st = useServerStats(2000);
   const cpu = info.cpu.replace(/\(R\)|\(TM\)|CPU|Processor/g, '').replace(/ Rev [\d.]+$/, '').replace(/\s+/g, ' ').trim();
+  const ver = lordosVersion(info);
   const code = useMemo(() => codeStatus(), []);
   const caseId = useMemo(() => { try { return lord.fan.caseConfig(); } catch (e) { return null; } }, []);
-  // only a warning worth showing: code that was changed and refused
-  const bad = code.refused?.length || code.state === 'invalid';
+  const cs = CODE[code.refused?.length ? 'invalid' : code.state] || CODE.development;
+  const codeNote = code.state === 'verified' && !code.refused?.length ? tr('about.codeVerifiedNote', { count: code.files })
+    : code.state === 'development' ? tr('about.codeDevNote') : null;
   // every label of the list, measured together so the column fits the longest one (the list is the content less its 20 px sides)
-  const labels = ['os', 'kernel', 'host', 'cpu', 'memory', 'case', 'uptime', 'bootTime', 'display']
+  const labels = ['os', 'kernel', 'host', 'cpu', 'memory', 'case', 'uptime', 'bootTime', 'server', 'engine', 'codeLabel', 'display', 'ram', 'render', 'pauses']
     .map((k) => tr(`about.${k}`));
   const lw = useMemo(() => labelWidth(labels, boxW - 40, (s) => lord.measureText(s, typeScale.callout, 400)), [labels.join('\n'), boxW]);
   // (0.8.9.6.2) app skins (docs/THEMES-GUIDE.md, "App skins → About"): the banner (the version and the verified-code state)
@@ -75,7 +86,8 @@ export default function About() {
   const skinned = useSkinned('about');
   const vm = skinned ? {
     app: 'about',
-    version: '', build: '', code: bad ? tr('about.codeInvalid') : '', codeNote: '', tagline: tr('about.tagline'),
+    version: ver.channel ? tr('about.versionChannel', { v: ver.version, channel: ver.channel }) : tr('about.version', { v: ver.version }),
+    build: ver.build ? tr('about.build', { b: ver.build }) : '', code: tr(cs.key), codeNote: codeNote || '', tagline: tr('about.tagline'),
     rows: [
       [tr('about.os'), info.os], [tr('about.kernel'), `${info.kernel} (${info.arch})`], [tr('about.host'), tr('about.hostValue', { host: info.hostname, user: info.user })],
       [tr('about.cpu'), tr('about.cpuValue', { cpu: cpu.slice(0, 36) || tr('about.cpuUnknown'), count: info.cores })],
@@ -91,7 +103,13 @@ export default function About() {
       <SkinRegion app="about" region="banner" model={vm}>
       <Icon size={64} />
       <View style={{ marginTop: 12 }}><LordOSWordmark size={typeScale.largeTitle} crown={false} /></View>
-      {bad ? <View style={{ marginTop: 8 }}><Badge color="#ff453a" label={tr('about.codeInvalid')} /></View> : null}
+      <Text style={{ fontSize: typeScale.callout, color: t.textDim, marginTop: 2 }}>{ver.channel ? tr('about.versionChannel', { v: ver.version, channel: ver.channel }) : tr('about.version', { v: ver.version })}</Text>
+      {ver.build ? <Text style={{ fontSize: typeScale.caption, color: t.textDim, marginTop: 1 }}>{tr('about.build', { b: ver.build })}</Text> : null}
+      <View style={{ flexDirection: 'row', gap: 6, marginTop: 8 }}>
+        {isSystemApp('about') ? <Badge color="#0a84ff" label={tr('about.systemApp')} /> : null}
+        <Badge color={cs.color} label={tr(cs.key)} />
+      </View>
+      {codeNote ? <Text style={{ fontSize: typeScale.caption, color: code.state === 'development' ? '#ff9f0a' : t.textDim, marginTop: 4, textAlign: 'center' }}>{codeNote}</Text> : null}
       <Text style={{ fontSize: typeScale.callout, color: t.textDim, marginTop: 10, maxWidth: 320, textAlign: 'center', lineHeight: 17 }}>{tr('about.tagline')}</Text>
       </SkinRegion>
       <View style={{ alignSelf: 'stretch', marginTop: 16, gap: 2 }}>
@@ -106,14 +124,25 @@ export default function About() {
           <InfoRow w={lw} k={tr('about.bootTime')} v={tr(info.bootShown === 'session' ? 'about.bootToDesktop' : 'about.bootToLogin', { s: formatNumber(info.bootSeconds, 3) })} />
         ) : null}
         <View style={{ height: 1, backgroundColor: t.separator, marginVertical: 8, marginHorizontal: 24 }} />
+        <InfoRow w={lw} k={tr('about.server')} v="collins-server (C · DRM/KMS · evdev)" />
+        <InfoRow w={lw} k={tr('about.engine')} v={`QuickJS + React ${reactVersion}`} />
+        <InfoRow w={lw} k={tr('about.codeLabel')} v={tr(cs.key)} />
         <InfoRow w={lw} k={tr('about.display')} v={`${screen.width} × ${screen.height}`} />
+        <InfoRow w={lw} k={tr('about.ram')} v={`${formatNumber(st.rssKB / 1024, 1)} MB (JS ${formatNumber(st.jsKB / 1024, 1)} MB)`} />
+        <InfoRow w={lw} k={tr('about.render')} v={tr('about.renderValue', { ms: formatNumber(st.layoutMs + st.paintMs, 1), count: st.nodes })} />
+        {/* main-thread pauses this session: the stall detector's count (lord-server's log has each one) */}
+        {st.stalls != null ? <InfoRow w={lw} k={tr('about.pauses')} v={tr('about.pausesValue', { count: formatNumber(st.stalls, 0), ms: formatNumber(st.stallWorstMs || 0, 0) })} /> : null}
       </View>
       <View style={{ marginTop: 12 }}>
         <Button small label={tr('about.systemReport')} onClick={() => wm.open('sysinfo')} />
       </View>
       <View style={{ flex: 1, minHeight: 12 }} />
-      {/* required by the data's CC BY 4.0 licence */}
-      <Text style={{ fontSize: typeScale.caption, color: t.textDim, textAlign: 'center' }}>Data: © db-ip.com, © geonames.org (CC BY 4.0) · Natural Earth</Text>
+      <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 24 }}>
+        <Alma pose="avatar" size={24} />
+        <Text style={{ flex: 1, fontSize: typeScale.caption, color: t.textDim, textAlign: 'start', lineHeight: 1.4 }}>{tr('about.credits')}</Text>
+      </View>
+      {/* trademarks (maintainer, 2026-11-22): the names and the logos Machines may download on request (docs/TRADEMARKS.md) */}
+      <Text style={{ alignSelf: 'stretch', paddingHorizontal: 24, fontSize: typeScale.caption, color: t.textDim, textAlign: 'start', lineHeight: 1.4 }}>{tr('about.trademarks')}</Text>
     </View>
     </ScrollView>
     </View>

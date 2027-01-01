@@ -2388,7 +2388,7 @@ static void send_output(struct wl_resource *r, const WlOutput *o) {
     int ver = wl_resource_get_version(r);
     /* Xwayland sees the displays in X pixels, one per device pixel on the densest one: scale 1 */
     int xs = xw_scaled(wl_resource_get_client(r));
-    wl_output_send_geometry(r, xs ? xws_to_x(o->x, xw_pct) : o->x, xs ? xws_to_x(o->y, xw_pct) : o->y, o->mm_w, o->mm_h, WL_OUTPUT_SUBPIXEL_UNKNOWN, "LordOS", o->desc[0] ? o->desc : "lord-server",
+    wl_output_send_geometry(r, xs ? xws_to_x(o->x, xw_pct) : o->x, xs ? xws_to_x(o->y, xw_pct) : o->y, o->mm_w, o->mm_h, WL_OUTPUT_SUBPIXEL_UNKNOWN, "CollinS", o->desc[0] ? o->desc : "collins-server",
                             WL_OUTPUT_TRANSFORM_NORMAL);
     wl_output_send_mode(r, WL_OUTPUT_MODE_CURRENT | WL_OUTPUT_MODE_PREFERRED, o->pw, o->ph, o->refresh > 0 ? o->refresh : 60000);
     if (ver >= 2) wl_output_send_scale(r, xs ? 1 : int_scale(o->scale));

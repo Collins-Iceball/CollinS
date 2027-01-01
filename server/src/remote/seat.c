@@ -58,7 +58,7 @@ static int is_sessiond(const char *proc, long pid) {
     static const char deleted[] = " (deleted)";
     if ((size_t)l > sizeof deleted - 1 && !strcmp(exe + l - (sizeof deleted - 1), deleted)) exe[l - (sizeof deleted - 1)] = 0;
     const char *base = strrchr(exe, '/');
-    return base && !strcmp(base + 1, "lord-sessiond");
+    return base && (!strcmp(base + 1, "collins-sessiond") || !strcmp(base + 1, "lord-sessiond"));
 }
 
 int seat_user_is_active(const char *status, const char *proc, uid_t owner, const char *user) {

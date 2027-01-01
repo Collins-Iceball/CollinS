@@ -57,7 +57,18 @@ if [ ! -f "$B/.collins-ready" ]; then
     touch "$B/.collins-ready"
 fi
 
-trap unmount_all EXIT
+# CollinS signing key: made once, kept on this computer, copied into the builder only while it builds
+KEYDIR="$(getent passwd "${SUDO_USER:-root}" | cut -d: -f6)/.config/collins-release"
+KEY="$KEYDIR/release-ed25519.key.pem"
+command -v openssl >/dev/null || die "openssl is needed: sudo apt install openssl"
+if [ ! -f "$KEY" ]; then
+    install -d -m 700 "$KEYDIR"
+    (umask 077; openssl genpkey -algorithm ed25519 -out "$KEY")
+    chown -R "${SUDO_USER:-root}:" "$KEYDIR"
+    echo "== new CollinS signing key: $KEY (back it up, never put it in git)"
+fi
+
+trap 'rm -f "$B/root/release.key.pem" "$B/root/release.pub.pem"; unmount_all' EXIT
 mount --rbind /dev "$B/dev"; mount --make-rslave "$B/dev"
 mount -t proc proc "$B/proc"
 mount --rbind /sys "$B/sys"; mount --make-rslave "$B/sys"
@@ -110,7 +121,10 @@ echo "== compiling (inside Debian 13)"
 [ -d third_party/whispercpp ] || sh tools/stt/fetch-whispercpp.sh
 [ -d node_modules/esbuild ] || npm install
 npm run build
-make -C server GPU=1 -j"$(nproc)"
+PUBHEX=$(openssl pkey -pubin -in /root/release.pub.pem -outform DER | tail -c 32 | od -An -v -tx1 | tr -d ' \n')
+make -C server GPU=1 CODE_PUBKEY="$PUBHEX" -j"$(nproc)"     # the server trusts the CollinS key for system code
+echo "== signing the system code"
+CODE_PUB=/root/release.pub.pem sh tools/release/sign-code.sh /src /root/release.key.pem
 
 mkdir -p /root/rclone
 ls /root/rclone/lordos-rclone_*_amd64.deb >/dev/null 2>&1 || sh tools/iso/mkdeb-rclone.sh /root/rclone amd64
@@ -126,6 +140,9 @@ kill $TAILPID 2>/dev/null || true
 
 CH=/var/tmp/collins-iso/chroot
 echo "== checking what is really inside the ISO"
+code=$(chroot "$CH" /usr/lib/collins/bin/collins-server --check-code /usr/lib/collins 2>&1) || true
+grep -q '^state: verified' <<<"$code" || { tail -20 <<<"$code"; echo "STOP: the system code in the ISO is not signed and verified"; exit 1; }
+echo "  ok       system code signed by CollinS"
 installed=$(chroot "$CH" dpkg -l | awk '$1=="ii"{print $2}')
 for pkg in wine lutris vlc localsend jmtpfs gdebi lordos onlyoffice gparted gnome-disk-utility; do
     if grep -qi "^$pkg" <<<"$installed"; then echo "  ok       $pkg"; else echo "  MISSING  $pkg"; fi
@@ -136,6 +153,9 @@ grep -qx CollinS-live "$CH/etc/hostname" && echo "  ok       computer name Colli
 grep -q '^NAME="CollinS"' "$CH/usr/lib/os-release" && echo "  ok       system name CollinS" || echo "  MISSING  system name CollinS"
 chroot "$CH" sh -c 'for f in /usr/lib/collins/bin/*; do ldd "$f" 2>/dev/null | grep "not found" | sed "s|^|  BROKEN $f:|"; done' || true
 INNER
+
+install -m 600 "$KEY" "$B/root/release.key.pem"
+openssl pkey -in "$KEY" -pubout -out "$B/root/release.pub.pem"
 
 chroot "$B" /usr/bin/env -i TERM="${TERM:-dumb}" /bin/bash /root/inner.sh
 

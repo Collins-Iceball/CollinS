@@ -370,7 +370,7 @@ export const rowKeyOf = (r) => (r.group ? groupRowKey(r.group.key) : procKey(r.p
 // and at the session's lord-server (kept: the root, which the view names after the component the chain runs in, the
 // Terminal for one). Each link: { pid, st, name, app, self }. At most CHAIN_MAX links (the nearest).
 export const CHAIN_MAX = 16;
-const ROOTS = new Set(['systemd', '(sd-pam)', 'init', 'lord-sessiond']);
+const ROOTS = new Set(['systemd', '(sd-pam)', 'init', 'lord-sessiond', 'collins-sessiond', 'collins-session']);
 export function chainOf(p, byPid) {
   const out = [];
   const seen = new Set();

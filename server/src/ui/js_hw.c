@@ -1033,7 +1033,7 @@ static JSValue f_sysinfo_community(JSContext *c, JSValueConst t, int argc, JSVal
     size_t len = 0;
     HwSnapState st = HWSNAP_MISSING;
     if (assets && assets[0] == '/' && (size_t)snprintf(dir, sizeof dir, "%s/hwreport", assets) < sizeof dir)
-        st = hwsnap_load(dir, codesig_key(), &json, &len, err, sizeof err);
+        st = hwsnap_load(dir, codesig_release_key, &json, &len, err, sizeof err);
     JS_SetPropertyStr(c, o, "state", JS_NewString(c, hwsnap_state_name(st)));
     if (st == HWSNAP_OK) {
         JSValue v = JS_ParseJSON(c, json, len, "<hwsnapshot>");

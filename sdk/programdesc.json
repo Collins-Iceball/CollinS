@@ -257,7 +257,9 @@
     "kwin_wayland": "KDE's window manager."
   },
   "lordos": {
+    "collins-server": "CollinS's display server and desktop: draws the screen, runs the desktop and its apps, and keeps each app in its place.",
     "lord-server": "CollinS's display server and desktop: draws the screen, runs the desktop and its apps, and keeps each app in its place.",
+    "collins-sessiond": "CollinS's session manager (administrator): starts the login screen and the sessions, and lends them the screen and the input devices.",
     "lord-sessiond": "CollinS's session manager (administrator): starts the login screen and the sessions, and lends them the screen and the input devices.",
     "lord-netd": "CollinS's network service (administrator): connects Wi-Fi, cable and VPNs when the person asks in Settings.",
     "lord-netperm": "CollinS's firewall service (administrator): enforces which apps may use the network.",

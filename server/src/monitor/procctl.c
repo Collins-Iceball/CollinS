@@ -78,7 +78,7 @@ int proc_stat_read(int pid, ProcStat *s) {
 /* ---- the protected list ---- */
 
 static const char *const system_names[] = {
-    "lord-sessiond", "lord-netperm", "lord-netd", "lord-fand",          /* root services */
+    "collins-sessiond", "collins-session", "lord-sessiond", "lord-netperm", "lord-netd", "lord-fand",          /* root services */
     "lord-vault", "lord-maild", "lord-doc", "lord-media",               /* the session's helpers */
     "lord-admin",                                                       /* the root helper (comm) */
     "pipewire", "pipewire-pulse", "wireplumber",                        /* sound and screen sharing */

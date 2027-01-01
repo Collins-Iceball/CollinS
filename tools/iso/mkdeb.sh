@@ -891,5 +891,8 @@ for n in server sessiond; do
     ln -s "collins-$n" "$L/bin/lord-$n"
 done
 ln -s collins "$PKG/usr/lib/lordos"
+# "systemctl status collins" works; the unit keeps its own name for everything that asks for lordos.service
+install -d "$PKG/usr/lib/systemd/system"
+ln -s lordos.service "$PKG/usr/lib/systemd/system/collins.service"
 dpkg-deb --root-owner-group --build "$PKG" "$OUT" >/dev/null
 echo "$OUT ($(du -h "$OUT" | cut -f1))"

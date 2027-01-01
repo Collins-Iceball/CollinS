@@ -1671,7 +1671,7 @@ int main(int argc, char **argv) {
     /* its lines also go, stamped, to /var/log/lordos/lord-sessiond.log (lordlog.h) */
     if (lordlog_system_start("lord-sessiond")) fprintf(stderr, "lord-sessiond: no " LORDLOG_ROOT "/lord-sessiond.log: the journal only\n");
     char prefix[64];
-    snprintf(prefix, sizeof prefix, "lord-sessiond[%d]", (int)getpid());
+    snprintf(prefix, sizeof prefix, "collins-sessiond[%d]", (int)getpid());
     sd_log_prefix(prefix);
     signal(SIGPIPE, SIG_IGN);
     struct sigaction sa = { .sa_handler = on_term };

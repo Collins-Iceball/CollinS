@@ -67,7 +67,7 @@ export function placeOf(exe, home = '') {
 const KERNEL_NAME = /^(kworker|ksoftirqd|kthreadd|kswapd|migration|rcu_|watchdog|irq\/|kcompactd|khugepaged|kauditd|ksmd|kdevtmpfs|jbd2\/|scsi_|card\d|cpuhp\/|idle_inject)/;
 const SYSTEM_NAMES = new Set(['systemd', 'init', 'sshd', 'cron', 'crond', 'dbus-daemon', 'dbus-broker', 'polkitd', 'udevd', 'systemd-udevd',
   'systemd-journal', 'systemd-logind', 'NetworkManager', 'wpa_supplicant', 'pipewire', 'wireplumber', 'pulseaudio', 'Xorg', 'Xwayland',
-  'lord-server', 'lord-sessiond', 'lord-netd', 'lord-netperm', 'lord-fand', 'sudo', 'login', 'agetty', 'cupsd', 'avahi-daemon', 'rsyslogd',
+  'collins-server', 'collins-sessiond', 'collins-session', 'lord-server', 'lord-sessiond', 'lord-netd', 'lord-netperm', 'lord-fand', 'sudo', 'login', 'agetty', 'cupsd', 'avahi-daemon', 'rsyslogd',
   'gdm', 'lightdm', 'accounts-daemon', 'upowerd', 'udisksd', 'bluetoothd', 'ModemManager', 'containerd', 'dockerd']);
 
 export function imitates(p, home) {

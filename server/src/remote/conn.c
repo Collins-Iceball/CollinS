@@ -1337,7 +1337,7 @@ void rd_serve(SSL_CTX *ctx, int fd, const char *ip, const char *key) {
     snprintf(peer, sizeof peer, "%s", ip);
     snprintf(peer_key, sizeof peer_key, "%s", key);
     char prefix[96];
-    snprintf(prefix, sizeof prefix, "lord-sessiond[%d] %s", (int)getpid(), peer);
+    snprintf(prefix, sizeof prefix, "collins-sessiond[%d] %s", (int)getpid(), peer);
     sd_log_prefix(prefix);
     alarm(ALARM_SECONDS);                       /* backstop: SIGALRM ends a stuck connection */
     deadline = mono() + HEAD_SECONDS;

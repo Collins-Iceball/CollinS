@@ -1,5 +1,5 @@
 [Unit]
-Description=LordOS (lord-sessiond: login screen, sessions and remote desktop)
+Description=CollinS (collins-sessiond: login screen, sessions and remote desktop)
 Documentation=file:///usr/share/doc/lordos/README.md
 After=systemd-user-sessions.service systemd-logind.service systemd-udev-settle.service plymouth-start.service
 Wants=systemd-udev-settle.service

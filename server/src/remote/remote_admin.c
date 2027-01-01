@@ -113,7 +113,7 @@ static pid_t sessiond_pid(void) {
     static const char deleted[] = " (deleted)";
     if ((size_t)l > sizeof deleted - 1 && !strcmp(exe + l - (sizeof deleted - 1), deleted)) exe[l - (sizeof deleted - 1)] = 0;
     const char *base = strrchr(exe, '/');
-    return base && !strcmp(base + 1, "lord-sessiond") ? (pid_t)pid : -1;
+    return base && (!strcmp(base + 1, "collins-sessiond") || !strcmp(base + 1, "lord-sessiond")) ? (pid_t)pid : -1;
 }
 
 static void set_enabled(int on) {
@@ -210,7 +210,7 @@ void remote_act_kick(const AdminReq *r, const char *arg, size_t len) {
     ssize_t l = readlink(link, exe, sizeof exe - 1);
     if (l > 0) exe[l] = 0;
     const char *base = l > 0 ? strrchr(exe, '/') : NULL;
-    if (!strstr(status, want) || !base || strcmp(base + 1, "lord-sessiond")) { admin_err("remote.noSuchConnection", NULL); return; }
+    if (!strstr(status, want) || !base || (strcmp(base + 1, "collins-sessiond") && strcmp(base + 1, "lord-sessiond"))) { admin_err("remote.noSuchConnection", NULL); return; }
     kill((pid_t)pid, SIGTERM);
     admin_ok("remote.disconnected", NULL);
 }
