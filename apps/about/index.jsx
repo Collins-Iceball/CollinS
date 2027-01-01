@@ -1,7 +1,7 @@
 // About LordOS: real system data (/proc) and display server stats.
 import { version as reactVersion } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, Button, ScrollView, wm, LordOSLogo, LordOSWordmark, Alma, screen, lordosVersion, useTheme, useSystemInfo, useServerStats, memUsedKB, formatBytes, formatDuration, formatNumber, typeScale, codeStatus, isSystemApp, t as tr, SkinRegion, useSkinned } from '@lordos/sdk';
+import { View, Text, Button, ScrollView, wm, LordOSLogo, LordOSWordmark, Alma, screen, lordosVersion, releaseName, useTheme, useSystemInfo, useServerStats, memUsedKB, formatBytes, formatDuration, formatNumber, typeScale, codeStatus, isSystemApp, t as tr, SkinRegion, useSkinned } from '@lordos/sdk';
 
 export function Icon({ size }) {
   return <LordOSLogo size={size} />;
@@ -86,7 +86,7 @@ export default function About() {
   const skinned = useSkinned('about');
   const vm = skinned ? {
     app: 'about',
-    version: ver.channel ? tr('about.versionChannel', { v: ver.version, channel: ver.channel }) : tr('about.version', { v: ver.version }),
+    version: tr('about.version', { v: releaseName(info) }),
     build: ver.build ? tr('about.build', { b: ver.build }) : '', code: tr(cs.key), codeNote: codeNote || '', tagline: tr('about.tagline'),
     rows: [
       [tr('about.os'), info.os], [tr('about.kernel'), `${info.kernel} (${info.arch})`], [tr('about.host'), tr('about.hostValue', { host: info.hostname, user: info.user })],
@@ -103,7 +103,7 @@ export default function About() {
       <SkinRegion app="about" region="banner" model={vm}>
       <Icon size={64} />
       <View style={{ marginTop: 12 }}><LordOSWordmark size={typeScale.largeTitle} crown={false} /></View>
-      <Text style={{ fontSize: typeScale.callout, color: t.textDim, marginTop: 2 }}>{ver.channel ? tr('about.versionChannel', { v: ver.version, channel: ver.channel }) : tr('about.version', { v: ver.version })}</Text>
+      <Text style={{ fontSize: typeScale.callout, color: t.textDim, marginTop: 2 }}>{tr('about.version', { v: releaseName(info) })}</Text>
       {ver.build ? <Text style={{ fontSize: typeScale.caption, color: t.textDim, marginTop: 1 }}>{tr('about.build', { b: ver.build })}</Text> : null}
       <View style={{ flexDirection: 'row', gap: 6, marginTop: 8 }}>
         {isSystemApp('about') ? <Badge color="#0a84ff" label={tr('about.systemApp')} /> : null}

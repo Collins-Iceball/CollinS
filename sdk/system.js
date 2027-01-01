@@ -17,6 +17,14 @@ export function lordosVersion(info) {
   return { version: String(i.version || lord.version || ''), channel, build: String(i.build || '') };
 }
 
+// The release people see ("1.2 (Phoenix)"), from os-release. lordosVersion() stays the package's
+// number: updates, themes and the web engine are matched against it.
+export function releaseName(info) {
+  const i = info || systemInfo();
+  const m = /^CollinS (.+)$/.exec(String(i.os || ''));
+  return m ? m[1] : lordosVersion(i).version;
+}
+
 function usePoll(read, intervalMs) {
   const [value, setValue] = useState(read);
   useEffect(() => {

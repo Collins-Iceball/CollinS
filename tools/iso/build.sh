@@ -20,6 +20,7 @@ set -eu
 ROOT=$(pwd)
 [ -f "$ROOT/package.json" ] && [ -d "$ROOT/server" ] || { echo "build.sh: run from the repository root" >&2; exit 1; }
 VERSION=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' package.json | head -1)
+RELEASE="1.2 (Phoenix)"      # what people see: boot menu, os-release, About, Store
 WORK=${1:-/var/tmp/lordos-iso}
 MIRROR=${MIRROR:-http://deb.debian.org/debian}
 SUITE=trixie
@@ -278,10 +279,10 @@ echo "== configuration"
 # the system's name; diverted so a Debian update does not bring the old one back
 in_ch dpkg-divert --local --no-rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
 cat > "$CH/usr/lib/os-release" <<OSREL
-PRETTY_NAME="CollinS 1.2 (Phoenix)"
+PRETTY_NAME="CollinS $RELEASE"
 NAME="CollinS"
 VERSION_ID="1.2"
-VERSION="1.2 (Phoenix)"
+VERSION="$RELEASE"
 VERSION_CODENAME=phoenix
 COLLINS_VERSION_FULL=1.2
 ID=collins
@@ -396,7 +397,7 @@ set theme=/boot/grub/themes/lordos/theme.txt
 # while an entry loads (the kernel and initrd from the stick or DVD take seconds), GRUB's terminal shows: with the
 # theme's backdrop as its background it looks like the menu without its entries, not a black box over them (rc1)
 background_image /boot/grub/themes/lordos/background.png
-menuentry "CollinS $VERSION · live" {
+menuentry "CollinS $RELEASE · live" {
     linux /live/vmlinuz boot=live components quiet loglevel=3 splash vt.global_cursor_default=0 lordos.lang=en
     initrd /live/initrd.img
 }
@@ -404,27 +405,27 @@ menuentry "Check this computer · nothing is installed" {
     linux /live/vmlinuz boot=live components quiet loglevel=3 splash vt.global_cursor_default=0 lordos.check=1 lordos.lang=en
     initrd /live/initrd.img
 }
-menuentry "CollinS $VERSION · safe mode: no GPU" {
+menuentry "CollinS $RELEASE · safe mode: no GPU" {
     linux /live/vmlinuz boot=live components quiet loglevel=3 nosplash lordos.gpu=0 lordos.lang=en
     initrd /live/initrd.img
 }
-menuentry "CollinS $VERSION · Español" {
+menuentry "CollinS $RELEASE · Español" {
     linux /live/vmlinuz boot=live components quiet loglevel=3 splash vt.global_cursor_default=0 lordos.lang=es
     initrd /live/initrd.img
 }
-menuentry "CollinS $VERSION · Português" {
+menuentry "CollinS $RELEASE · Português" {
     linux /live/vmlinuz boot=live components quiet loglevel=3 splash vt.global_cursor_default=0 lordos.lang=pt
     initrd /live/initrd.img
 }
-menuentry "CollinS $VERSION · Français" {
+menuentry "CollinS $RELEASE · Français" {
     linux /live/vmlinuz boot=live components quiet loglevel=3 splash vt.global_cursor_default=0 lordos.lang=fr
     initrd /live/initrd.img
 }
-menuentry "CollinS $VERSION · copy to RAM: the USB drive can be removed" {
+menuentry "CollinS $RELEASE · copy to RAM: the USB drive can be removed" {
     linux /live/vmlinuz boot=live components quiet loglevel=3 splash vt.global_cursor_default=0 toram lordos.lang=en
     initrd /live/initrd.img
 }
-menuentry "Install automatically · lordos-auto.conf: erases the disk it names" {
+menuentry "Install automatically · erases the disk named in your config file" {
     linux /live/vmlinuz boot=live components loglevel=3 nosplash lordos.auto=1 lordos.lang=en console=tty1 console=ttyS0,115200
     initrd /live/initrd.img
 }

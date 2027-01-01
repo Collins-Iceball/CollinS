@@ -1,6 +1,6 @@
 // Settings → General (machine and software details) and Updates (Debian and LordOS).
 import {
-  View, Text, Button, useTheme, useLocale, useSystemInfo, useServerStats, memUsedKB, lordosVersion, screen, formatBytes, formatDuration, formatNumber,
+  View, Text, Button, useTheme, useLocale, useSystemInfo, useServerStats, memUsedKB, lordosVersion, releaseName, screen, formatBytes, formatDuration, formatNumber,
   admin, wm, LordOSLogo, LordOSWordmark, spacing, typeScale, Toggle,
 } from '@lordos/sdk';
 import { useState, version as reactVersion } from 'react';
@@ -48,7 +48,7 @@ export function General() {
       <View style={{ alignItems: 'center', gap: spacing.xs, paddingTop: spacing.xs }}>
         <LordOSLogo size={72} />
         <View style={{ marginTop: spacing.s }}><LordOSWordmark size={typeScale.largeTitle} crown={false} /></View>
-        <Text style={{ fontSize: typeScale.callout, color: t.textDim }}>{ver.channel ? tr('about.versionChannel', { v: ver.version, channel: ver.channel }) : tr('about.version', { v: ver.version })}</Text>
+        <Text style={{ fontSize: typeScale.callout, color: t.textDim }}>{tr('about.version', { v: releaseName(info) })}</Text>
         <Text style={{ fontSize: typeScale.caption, color: t.textDim }}>{`${info.hostname} · ${info.os}`}</Text>
       </View>
       <Card title={tr('settings.general.machine')} rows={[
@@ -60,7 +60,7 @@ export function General() {
         [tr('about.uptime'), formatDuration(info.uptime)],
       ]} />
       <Card title={tr('settings.general.software')} rows={[
-        ['CollinS', ver.channel ? `${ver.version} ${ver.channel}` : ver.version],
+        ['CollinS', releaseName(info)],
         ver.build ? [tr('about.buildLabel'), ver.build] : null,
         [tr('about.os'), info.os],
         [tr('about.kernel'), `${info.kernel} (${info.arch})`],

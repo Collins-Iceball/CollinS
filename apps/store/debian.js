@@ -7,6 +7,7 @@ import {
   View, Text, Image, Button, EmptyState, GroupBox, useTheme, useStore, createStore, admin, formatBytes, formatDate,
   refreshApps, launchApp, useLauncherApps, LetterIcon, typeScale, spacing, direction, t, locale, errorText, statusText,
   Markdown, Toggle, LordOSLogo, session, lordosUpdate, restartNeeded, updatePrefs, setUpdatePrefs,
+  releaseName,
 } from '@lordos/sdk';
 import { Suggested } from './suggested.js';
 import { Card, CardGrid, Facts, Pill, Shelf } from './ui.js';
@@ -353,7 +354,7 @@ function LordOSCard({ up }) {
       h(View, { style: { flex: 1, minWidth: 0, gap: 2 } },
         h(Text, { style: { fontSize: typeScale.title, fontWeight: 600, color: th.text, textAlign: 'start' } }, t('store.system.available', { version: up.version })),
         h(Text, { style: { fontSize: typeScale.callout, color: th.textDim, textAlign: 'start' } },
-          t('store.system.availableDetail', { installed: up.installed, size: formatBytes(up.size || 0) }))),
+          t('store.system.availableDetail', { installed: releaseName(), size: formatBytes(up.size || 0) }))),
       h(Button, { primary: true, label: t('store.system.update'), disabled: !isAdmin, busy: !!job, pending: true,
         onClick: () => isAdmin && !job && setPlan(lord.pkg.plan({ install: ['lordos'] })) })),
     !isAdmin && h(Text, { style: { fontSize: typeScale.caption, color: '#ff9f0a', textAlign: 'start' } }, t('store.debian.needAdmin')),
@@ -432,7 +433,7 @@ function Updates() {
         } }))),
     own?.available ? h(LordOSCard, { up: own }) : null,
     own && !own.available && !ups.length ? h(Text, { style: { fontSize: typeScale.callout, color: th.textDim, textAlign: 'start' } },
-      t('store.system.current', { version: own.installed })) : null,
+      t('store.system.current', { version: releaseName() })) : null,
     ups.length === 0 ? h(EmptyState, { mascot: 'celebrate', title: t('store.updates.none'), style: { minHeight: 260 } }) : null,
     others.length ? h(View, { style: { marginTop: spacing.s } },
       h(Header, { th }, t('store.updates.debian', { count: others.length })),
