@@ -174,7 +174,7 @@ Package: src:linux src:linux-signed-amd64 src:linux-signed-arm64
 Pin: version 7.3.*
 Pin-Priority: 900
 
-Package: src:firmware-nonfree
+Package: src:firmware-nonfree src:linux-base
 Pin: release n=$SUITE-backports
 Pin-Priority: 900
 EOF
