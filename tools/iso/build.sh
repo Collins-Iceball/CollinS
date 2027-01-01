@@ -166,6 +166,18 @@ deb $MIRROR $SUITE main contrib non-free non-free-firmware
 deb $MIRROR $SUITE-updates main contrib non-free non-free-firmware
 deb http://security.debian.org/debian-security $SUITE-security main contrib non-free non-free-firmware
 EOF
+# CollinS: the 7.3 LTS kernel and newer firmware from Debian's backports. The pin holds the kernel on 7.3,
+# and stays on the installed system, so apt upgrade brings 7.3 fixes and never moves to a later series
+echo "deb $MIRROR $SUITE-backports main contrib non-free non-free-firmware" > "$CH/etc/apt/sources.list.d/collins-backports.list"
+cat > "$CH/etc/apt/preferences.d/collins-kernel.pref" <<EOF
+Package: src:linux src:linux-signed-amd64 src:linux-signed-arm64
+Pin: version 7.3.*
+Pin-Priority: 900
+
+Package: src:firmware-nonfree
+Pin: release n=$SUITE-backports
+Pin-Priority: 900
+EOF
 echo CollinS-live > "$CH/etc/hostname"
 # networking is handled by LordOS (its own DHCP): no ifupdown or system interfaces (live-boot writes
 # its own on boot; lordos-live-prep resets it to just lo)

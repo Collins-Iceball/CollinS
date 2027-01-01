@@ -143,6 +143,8 @@ echo "== checking what is really inside the ISO"
 code=$(chroot "$CH" /usr/lib/collins/bin/collins-server --check-code /usr/lib/collins 2>&1) || true
 grep -q '^state: verified' <<<"$code" || { tail -20 <<<"$code"; echo "STOP: the system code in the ISO is not signed and verified"; exit 1; }
 echo "  ok       system code signed by CollinS"
+ls "$CH"/boot/vmlinuz-7.3.* >/dev/null 2>&1 || { echo "STOP: the ISO does not have the 7.3 kernel"; exit 1; }
+echo "  ok       kernel 7.3"
 installed=$(chroot "$CH" dpkg -l | awk '$1=="ii"{print $2}')
 for pkg in wine lutris vlc localsend jmtpfs gdebi lordos onlyoffice gparted gnome-disk-utility; do
     if grep -qi "^$pkg" <<<"$installed"; then echo "  ok       $pkg"; else echo "  MISSING  $pkg"; fi
