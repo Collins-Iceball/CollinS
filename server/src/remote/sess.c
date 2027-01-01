@@ -315,8 +315,8 @@ static void session_reaper(pid_t pid, const char *user, int greeter) {
     if (r == pid) {
         char how[64];
         sigwho_status(st, how, sizeof how);
-        if (greeter) sd_log("the login screen (lord-server pid %d, as %s) ended: %s", (int)pid, user, how);
-        else sd_log("%s's session (lord-server pid %d) ended: %s", user, (int)pid, how);
+        if (greeter) sd_log("the login screen (collins-server pid %d, as %s) ended: %s", (int)pid, user, how);
+        else sd_log("%s's session (collins-server pid %d) ended: %s", user, (int)pid, how);
     }
     _exit(0);
 }
