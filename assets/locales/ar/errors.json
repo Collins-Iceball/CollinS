@@ -660,7 +660,7 @@
   "remote.groupFailed": "تعذّر إنشاء المجموعة lordos-remote",
   "remote.listFull": "القائمة ممتلئة (64 إدخالًا)",
   "remote.listenFailed": "تعذّر على سطح المكتب البعيد الاستماع على المنفذ {port}",
-  "remote.needSessiond": "يحتاج سطح المكتب البعيد إلى خدمة جلسات CollinS ‏(lord-sessiond)",
+  "remote.needSessiond": "يحتاج سطح المكتب البعيد إلى خدمة جلسات CollinS ‏(collins-sessiond)",
   "remote.noSuchConnection": "هذا الاتصال غير موجود",
   "remote.notRunning": "خدمة سطح المكتب البعيد لا تعمل",
   "settings.tooLarge": "الإعدادات أكبر من أن تُحفظ",

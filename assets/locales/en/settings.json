@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "System region",
   "admin.timezone": "Time zone",
-  "admin.unavailable": "The admin helper is not running: lord-server must start with sudo and the user must be in the sudo group.",
+  "admin.unavailable": "The admin helper is not running: collins-server must start with sudo and the user must be in the sudo group.",
   "browserTabs.applyAll": "Change them",
   "browserTabs.chromiumOpen": "Chromium or Brave is open: its profiles change as soon as you quit it.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "This computer has no IPv4 address on the local network.",
   "sharing.nobody": "Nobody is connected.",
   "sharing.noneSet": "None",
-  "sharing.notInstalled": "CollinS sessions are not managed by lord-sessiond (see docs/SESSIONS.md): remote desktop is not available.",
+  "sharing.notInstalled": "CollinS sessions are not managed by collins-sessiond (see docs/SESSIONS.md): remote desktop is not available.",
   "sharing.onlyAdmins": "Only administrators",
   "sharing.onlyGroup": "Only the group",
   "sharing.openFrom": "From another computer on the network, open in a browser:",

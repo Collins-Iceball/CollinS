@@ -655,7 +655,7 @@
   "remote.groupFailed": "lordos-remote 그룹을 만들 수 없습니다",
   "remote.listFull": "목록이 가득 찼습니다(64개 항목)",
   "remote.listenFailed": "원격 데스크탑이 포트 {port}에서 수신 대기할 수 없습니다",
-  "remote.needSessiond": "원격 데스크탑에는 CollinS 세션 서비스(lord-sessiond)가 필요합니다",
+  "remote.needSessiond": "원격 데스크탑에는 CollinS 세션 서비스(collins-sessiond)가 필요합니다",
   "remote.noSuchConnection": "그 연결은 없습니다",
   "remote.notRunning": "원격 데스크탑 서비스가 실행 중이 아닙니다",
   "settings.tooLarge": "설정이 너무 커서 저장할 수 없습니다",

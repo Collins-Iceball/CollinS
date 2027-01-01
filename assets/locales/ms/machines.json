@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Ia hanya boleh menulis cakeranya, dan membaca perisian tegar dan ISOnya.",
   "cfg.secNote.network": "Tiada soket sendiri: rangkaiannya melalui passt, yang tidak mendengar pada apa-apa.",
   "cfg.secNote.limits": "Cgroup sendiri: paling banyak {limit} memori dan CPU setara vCPUnya.",
-  "cfg.secNote.display": "Pembantu berkotak pasir yang berasingan menyalin gambar; lord-server tidak pernah melihat memori QEMU.",
+  "cfg.secNote.display": "Pembantu berkotak pasir yang berasingan menyalin gambar; collins-server tidak pernah melihat memori QEMU.",
   "cfg.secNote.secrets": "Kata laluan root yang diberikan semasa penciptaan disimpan hanya sebagai cincangan, sehingga penutupan bersih yang pertama.",
   "cfg.save": "Simpan",
   "cfg.saving": "Menyimpan…",

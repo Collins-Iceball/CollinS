@@ -656,7 +656,7 @@
   "remote.groupFailed": "Nem sikerült létrehozni a lordos-remote csoportot",
   "remote.listFull": "A lista megtelt (64 bejegyzés)",
   "remote.listenFailed": "A távoli asztal nem tudott figyelni a(z) {port}. porton",
-  "remote.needSessiond": "A távoli asztalhoz a CollinS munkamenet-szolgáltatása (lord-sessiond) szükséges",
+  "remote.needSessiond": "A távoli asztalhoz a CollinS munkamenet-szolgáltatása (collins-sessiond) szükséges",
   "remote.noSuchConnection": "Ez a kapcsolat nem létezik",
   "remote.notRunning": "A távoli asztal szolgáltatás nem fut",
   "settings.tooLarge": "A beállítások túl nagyok a mentéshez",

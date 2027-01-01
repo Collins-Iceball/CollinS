@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Hanya boleh menulis disknya, dan membaca firmware serta ISO-nya.",
   "cfg.secNote.network": "Tanpa soket sendiri: jaringannya melalui passt, yang tidak mendengarkan apa pun.",
   "cfg.secNote.limits": "Cgroup sendiri: paling banyak {limit} memori dan CPU sebanyak vCPU-nya.",
-  "cfg.secNote.display": "Helper terpisah dalam sandbox menyalin gambar; lord-server tidak pernah melihat memori QEMU.",
+  "cfg.secNote.display": "Helper terpisah dalam sandbox menyalin gambar; collins-server tidak pernah melihat memori QEMU.",
   "cfg.secNote.secrets": "Kata sandi root yang diberikan saat pembuatan hanya disimpan sebagai hash, sampai mesin pertama kali dimatikan dengan bersih.",
   "cfg.save": "Simpan",
   "cfg.saving": "Menyimpan…",

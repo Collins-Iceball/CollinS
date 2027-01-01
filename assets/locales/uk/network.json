@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server не має мережевого модуля.",
+  "unavailable": "collins-server не має мережевого модуля.",
   "unmanage": "Повернути системі",
   "vpn.add": "Додати VPN…",
   "vpn.addServer": "Додати сервер",

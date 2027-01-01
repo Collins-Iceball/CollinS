@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Het mag alleen naar zijn schijven schrijven, en zijn firmware en ISO lezen.",
   "cfg.secNote.network": "Geen eigen sockets: het netwerk loopt via passt, dat nergens op luistert.",
   "cfg.secNote.limits": "Een eigen cgroup: hooguit {limit} geheugen en CPU ter waarde van zijn vCPU's.",
-  "cfg.secNote.display": "Een apart afgeschermd hulpprogramma kopieert het beeld; lord-server ziet het geheugen van QEMU nooit.",
+  "cfg.secNote.display": "Een apart afgeschermd hulpprogramma kopieert het beeld; collins-server ziet het geheugen van QEMU nooit.",
   "cfg.secNote.secrets": "Een root-wachtwoord dat bij het maken is opgegeven, wordt alleen als hash bewaard, tot de eerste nette afsluiting.",
   "cfg.save": "Bewaar",
   "cfg.saving": "Bewaren…",

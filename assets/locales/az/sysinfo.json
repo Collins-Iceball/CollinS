@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} göstərildi, {discarded} atıldı, {hz} Hz-də, saniyədə {fps} kadr",
   "checkNote.benchRenderer": "{renderer}, kadr başına {ms} ms",
   "checkNote.brokerOk": "{count} sorğu rədd edildi: öz qovluğundan kənar yol, mübadilə buferi, təhlükəsizlik açarı, poçt",
-  "checkNote.cgroupsNotSession": "Bu lord-server CollinS seansının ağacında deyil (terminaldan başladılıb?)",
+  "checkNote.cgroupsNotSession": "Bu collins-server CollinS seansının ağacında deyil (terminaldan başladılıb?)",
   "checkNote.cgroupsOk": {
     "one": "Seansın ağacı root-a məxsusdur; hazırda {scopes} tətbiq scope-u",
     "other": "Seansın ağacı root-a məxsusdur; hazırda {scopes} tətbiq scope-u"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Nüvədə Landlock yoxdur",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: məhdudlaşdırılmış Linux tətbiqlərinə {min} lazımdır və onlar başlamayacaq",
-  "checkNote.memoryNow": "lord-server hazırda {mb} MB istifadə edir (boş vəziyyətdə ölçmə LordBench ilə gəlir)",
+  "checkNote.memoryNow": "collins-server hazırda {mb} MB istifadə edir (boş vəziyyətdə ölçmə LordBench ilə gəlir)",
   "checkNote.netpermNoCgroupBpf": "İşləyir, amma nüvədə cgroup BPF yoxdur",
   "checkNote.netpermNoLsm": "İşləyir, amma BPF təhlükəsizlik modulu olmadan: Bluetooth tətbiq üzrə qadağan edilə bilmir",
   "checkNote.netpermOff": "lord-netperm işləmir: tətbiq üzrə şəbəkə qaydaları tətbiq olunmur",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Öz tətbiq scope-unda deyil",
   "checkNote.scopeNoCap": "Öz scope-u var, amma yaddaş həddi yoxdur",
   "checkNote.scopeOk": "Öz scope-u, yaddaş {mb} MB ilə məhdudlaşdırılıb",
-  "checkNote.serverUserOk": "lord-server {uid} istifadəçisi kimi işləyir",
-  "checkNote.serverUserRoot": "lord-server root kimi işləyir",
+  "checkNote.serverUserOk": "collins-server {uid} istifadəçisi kimi işləyir",
+  "checkNote.serverUserRoot": "collins-server root kimi işləyir",
   "checkState.fail": "Uğursuz",
   "checkState.info": "Məlumat",
   "checkState.pass": "Keçdi",

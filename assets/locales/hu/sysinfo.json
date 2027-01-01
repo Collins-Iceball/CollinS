@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} megjelenítve, {discarded} eldobva {hz} Hz-en, {fps} képkocka másodpercenként",
   "checkNote.benchRenderer": "{renderer}, {ms} ms képkockánként",
   "checkNote.brokerOk": "{count} kérés elutasítva: a mappáján kívüli útvonal, a vágólap, a biztonsági kulcs, a levelezés",
-  "checkNote.cgroupsNotSession": "Ez a lord-server nem egy CollinS-munkamenet fájában fut (terminálból indították?)",
+  "checkNote.cgroupsNotSession": "Ez a collins-server nem egy CollinS-munkamenet fájában fut (terminálból indították?)",
   "checkNote.cgroupsOk": {
     "one": "A munkamenet fája a rooté; jelenleg {scopes} alkalmazás-hatókör",
     "other": "A munkamenet fája a rooté; jelenleg {scopes} alkalmazás-hatókör"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "A kernelben nincs Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: a korlátozott Linux-alkalmazásokhoz {min} kell, ezért nem indulnak el",
-  "checkNote.memoryNow": "A lord-server most {mb} MB-ot használ (az üresjárati mérés a LordBenchcsel érkezik)",
+  "checkNote.memoryNow": "A collins-server most {mb} MB-ot használ (az üresjárati mérés a LordBenchcsel érkezik)",
   "checkNote.netpermNoCgroupBpf": "Fut, de a kernelben nincs cgroup BPF",
   "checkNote.netpermNoLsm": "Fut, de BPF biztonsági modul nélkül: a Bluetooth nem tiltható alkalmazásonként",
   "checkNote.netpermOff": "A lord-netperm nem fut: az alkalmazásonkénti hálózati szabályok nem érvényesülnek",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Nincs saját alkalmazás-hatókörben",
   "checkNote.scopeNoCap": "Saját hatókör, de memóriakorlát nélkül",
   "checkNote.scopeOk": "Saját hatókör, a memória {mb} MB-ra korlátozva",
-  "checkNote.serverUserOk": "A lord-server a(z) {uid} felhasználóként fut",
-  "checkNote.serverUserRoot": "A lord-server rootként fut",
+  "checkNote.serverUserOk": "A collins-server a(z) {uid} felhasználóként fut",
+  "checkNote.serverUserRoot": "A collins-server rootként fut",
   "checkState.fail": "Sikertelen",
   "checkState.info": "Információ",
   "checkState.pass": "Sikeres",

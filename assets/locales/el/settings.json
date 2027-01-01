@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Περιοχή συστήματος",
   "admin.timezone": "Ζώνη ώρας",
-  "admin.unavailable": "Ο βοηθός διαχείρισης δεν εκτελείται: το lord-server πρέπει να ξεκινά με sudo και ο χρήστης να ανήκει στην ομάδα sudo.",
+  "admin.unavailable": "Ο βοηθός διαχείρισης δεν εκτελείται: το collins-server πρέπει να ξεκινά με sudo και ο χρήστης να ανήκει στην ομάδα sudo.",
   "browserTabs.applyAll": "Αλλαγή τους",
   "browserTabs.chromiumOpen": "Το Chromium ή το Brave είναι ανοιχτό: τα προφίλ του αλλάζουν μόλις το κλείσετε.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Αυτός ο υπολογιστής δεν έχει διεύθυνση IPv4 στο τοπικό δίκτυο.",
   "sharing.nobody": "Κανείς δεν είναι συνδεδεμένος.",
   "sharing.noneSet": "Κανένας",
-  "sharing.notInstalled": "Οι συνεδρίες του CollinS δεν διαχειρίζονται από το lord-sessiond (βλ. docs/SESSIONS.md): η απομακρυσμένη επιφάνεια εργασίας δεν είναι διαθέσιμη.",
+  "sharing.notInstalled": "Οι συνεδρίες του CollinS δεν διαχειρίζονται από το collins-sessiond (βλ. docs/SESSIONS.md): η απομακρυσμένη επιφάνεια εργασίας δεν είναι διαθέσιμη.",
   "sharing.onlyAdmins": "Μόνο διαχειριστές",
   "sharing.onlyGroup": "Μόνο η ομάδα",
   "sharing.openFrom": "Από άλλον υπολογιστή του δικτύου, ανοίξτε σε περιηγητή:",

@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server ماژول شبکه ندارد.",
+  "unavailable": "collins-server ماژول شبکه ندارد.",
   "unmanage": "بازگرداندن به سیستم",
   "vpn.add": "افزودن VPN…",
   "vpn.addServer": "افزودن سرور",

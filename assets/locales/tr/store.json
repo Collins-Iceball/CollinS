@@ -68,7 +68,7 @@
   "debian.notFound": "{name} paketi bulunamadı.",
   "debian.otherPackages": "Diğer paketler",
   "debian.results": "“{q}” için sonuçlar",
-  "debian.unavailable": "Debian paket motoru bu lord-server derlemesinde kullanılamıyor.",
+  "debian.unavailable": "Debian paket motoru bu collins-server derlemesinde kullanılamıyor.",
   "debian.update": "Güncellemeleri denetle",
   "discover.title": "Debian uygulamaları",
   "done.installed": "Yüklendi.",

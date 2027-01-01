@@ -126,6 +126,16 @@ make -C server GPU=1 CODE_PUBKEY="$PUBHEX" -j"$(nproc)"     # the server trusts 
 echo "== signing the system code"
 CODE_PUB=/root/release.pub.pem sh tools/release/sign-code.sh /src /root/release.key.pem
 
+# fetch (github.com/areofyl/fetch, ISC), pinned to the reviewed 3.0.0 release commit
+FETCH_REV=24ca077dabd830809fb6e28f23958ea9330b24c8
+if [ "$(git -C /root/fetch rev-parse HEAD 2>/dev/null)" != "$FETCH_REV" ]; then
+    rm -rf /root/fetch
+    git clone -q https://github.com/areofyl/fetch.git /root/fetch
+    git -C /root/fetch checkout -q "$FETCH_REV"
+fi
+make -C /root/fetch
+export FETCH_DIR=/root/fetch
+
 mkdir -p /root/rclone
 ls /root/rclone/lordos-rclone_*_amd64.deb >/dev/null 2>&1 || sh tools/iso/mkdeb-rclone.sh /root/rclone amd64
 export RCLONE_DEB=$(ls /root/rclone/lordos-rclone_*_amd64.deb | sort -V | tail -1)
@@ -143,6 +153,7 @@ echo "== checking what is really inside the ISO"
 code=$(chroot "$CH" /usr/lib/collins/bin/collins-server --check-code /usr/lib/collins 2>&1) || true
 grep -q '^state: verified' <<<"$code" || { tail -20 <<<"$code"; echo "STOP: the system code in the ISO is not signed and verified"; exit 1; }
 echo "  ok       system code signed by CollinS"
+[ -x "$CH/usr/local/bin/fetch" ] && echo "  ok       fetch" || echo "  MISSING  fetch"
 ls "$CH"/boot/vmlinuz-7.3.* >/dev/null 2>&1 || { echo "STOP: the ISO does not have the 7.3 kernel"; exit 1; }
 echo "  ok       kernel 7.3"
 installed=$(chroot "$CH" dpkg -l | awk '$1=="ii"{print $2}')

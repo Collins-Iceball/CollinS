@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg} …",
   "admin.system-locale": "Systemregion",
   "admin.timezone": "Zeitzone",
-  "admin.unavailable": "Der Admin-Helfer läuft nicht: lord-server muss mit sudo starten und der Benutzer muss in der Gruppe sudo sein.",
+  "admin.unavailable": "Der Admin-Helfer läuft nicht: collins-server muss mit sudo starten und der Benutzer muss in der Gruppe sudo sein.",
   "browserTabs.applyAll": "Ändern",
   "browserTabs.chromiumOpen": "Chromium oder Brave ist geöffnet: Seine Profile ändern sich, sobald du es beendest.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Dieser Computer hat keine IPv4-Adresse im lokalen Netzwerk.",
   "sharing.nobody": "Niemand ist verbunden.",
   "sharing.noneSet": "Keine",
-  "sharing.notInstalled": "CollinS-Sitzungen werden nicht von lord-sessiond verwaltet (siehe docs/SESSIONS.md): Der entfernte Schreibtisch ist nicht verfügbar.",
+  "sharing.notInstalled": "CollinS-Sitzungen werden nicht von collins-sessiond verwaltet (siehe docs/SESSIONS.md): Der entfernte Schreibtisch ist nicht verfügbar.",
   "sharing.onlyAdmins": "Nur Administratoren",
   "sharing.onlyGroup": "Nur die Gruppe",
   "sharing.openFrom": "Öffne von einem anderen Computer im Netzwerk in einem Browser:",

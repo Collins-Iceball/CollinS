@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} zimeonyeshwa, {discarded} zimetupwa kwa {hz} Hz, fremu {fps} kwa sekunde",
   "checkNote.benchRenderer": "{renderer}, {ms} ms kwa fremu",
   "checkNote.brokerOk": "Maombi {count} yamekataliwa: njia nje ya folda yake, ubao wa kunakili, ufunguo wa usalama, barua",
-  "checkNote.cgroupsNotSession": "lord-server hii haiko katika mti wa kipindi cha CollinS (ilianzishwa kutoka terminal?)",
+  "checkNote.cgroupsNotSession": "collins-server hii haiko katika mti wa kipindi cha CollinS (ilianzishwa kutoka terminal?)",
   "checkNote.cgroupsOk": {
     "one": "Mti wa kipindi ni wa root; eneo {scopes} la programu sasa",
     "other": "Mti wa kipindi ni wa root; maeneo {scopes} ya programu sasa"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Kerneli haina Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: programu za Linux zilizowekewa vikwazo zinahitaji {min} na hazitaanza",
-  "checkNote.memoryNow": "lord-server inatumia MB {mb} sasa (kipimo cha wakati wa kutulia huja na LordBench)",
+  "checkNote.memoryNow": "collins-server inatumia MB {mb} sasa (kipimo cha wakati wa kutulia huja na LordBench)",
   "checkNote.netpermNoCgroupBpf": "Inaendeshwa, lakini kerneli haina cgroup BPF",
   "checkNote.netpermNoLsm": "Inaendeshwa, lakini bila moduli ya usalama ya BPF: Bluetooth haiwezi kukataliwa kwa kila programu",
   "checkNote.netpermOff": "lord-netperm haiendeshwi: sheria za mtandao za kila programu hazitumiki",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Haiko katika eneo lake la programu",
   "checkNote.scopeNoCap": "Eneo lake lenyewe, lakini bila kikomo cha kumbukumbu",
   "checkNote.scopeOk": "Eneo lake lenyewe, kumbukumbu imewekewa kikomo cha MB {mb}",
-  "checkNote.serverUserOk": "lord-server inaendeshwa kama mtumiaji {uid}",
-  "checkNote.serverUserRoot": "lord-server inaendeshwa kama root",
+  "checkNote.serverUserOk": "collins-server inaendeshwa kama mtumiaji {uid}",
+  "checkNote.serverUserRoot": "collins-server inaendeshwa kama root",
   "checkState.fail": "Imeshindwa",
   "checkState.info": "Taarifa",
   "checkState.pass": "Imefaulu",

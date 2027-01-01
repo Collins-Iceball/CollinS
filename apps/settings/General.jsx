@@ -64,7 +64,7 @@ export function General() {
         ver.build ? [tr('about.buildLabel'), ver.build] : null,
         [tr('about.os'), info.os],
         [tr('about.kernel'), `${info.kernel} (${info.arch})`],
-        [tr('about.server'), 'lord-server (C · DRM/KMS · evdev · Wayland)'],
+        [tr('about.server'), 'collins-server (C · DRM/KMS · evdev · Wayland)'],
         [tr('about.engine'), `QuickJS + React ${reactVersion}`],
         [tr('about.ram'), `${formatNumber(st.rssKB / 1024, 1)} MB (JS ${formatNumber(st.jsKB / 1024, 1)} MB)`],
       ]} />

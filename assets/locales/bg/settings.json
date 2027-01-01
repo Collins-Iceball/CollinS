@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Регион на системата",
   "admin.timezone": "Часова зона",
-  "admin.unavailable": "Помощникът за администриране не работи: lord-server трябва да се стартира със sudo, а потребителят трябва да е в групата sudo.",
+  "admin.unavailable": "Помощникът за администриране не работи: collins-server трябва да се стартира със sudo, а потребителят трябва да е в групата sudo.",
   "browserTabs.applyAll": "Промени ги",
   "browserTabs.chromiumOpen": "Chromium или Brave е отворен: профилите му ще се променят веднага щом го затворите.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Този компютър няма IPv4 адрес в локалната мрежа.",
   "sharing.nobody": "Никой не е свързан.",
   "sharing.noneSet": "Няма",
-  "sharing.notInstalled": "Сесиите на CollinS не се управляват от lord-sessiond (вижте docs/SESSIONS.md): отдалеченият работен плот не е наличен.",
+  "sharing.notInstalled": "Сесиите на CollinS не се управляват от collins-sessiond (вижте docs/SESSIONS.md): отдалеченият работен плот не е наличен.",
   "sharing.onlyAdmins": "Само администратори",
   "sharing.onlyGroup": "Само групата",
   "sharing.openFrom": "От друг компютър в мрежата отворете в браузър:",

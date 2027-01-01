@@ -68,7 +68,7 @@
   "debian.notFound": "لم يُعثر على الحزمة {name}.",
   "debian.otherPackages": "حزم أخرى",
   "debian.results": "نتائج «{q}»",
-  "debian.unavailable": "محرك حزم Debian غير متاح في بنية lord-server هذه.",
+  "debian.unavailable": "محرك حزم Debian غير متاح في بنية collins-server هذه.",
   "debian.update": "التحقق من التحديثات",
   "discover.title": "تطبيقات Debian",
   "done.installed": "ثُبِّت.",

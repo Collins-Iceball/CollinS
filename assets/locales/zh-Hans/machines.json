@@ -382,7 +382,7 @@
   "cfg.secNote.files": "它只能写入自己的磁盘，并读取其固件和 ISO。",
   "cfg.secNote.network": "没有自己的套接字：其网络通过 passt，而 passt 不监听任何端口。",
   "cfg.secNote.limits": "独立的 cgroup：最多 {limit} 内存，CPU 不超过其 vCPU 数量。",
-  "cfg.secNote.display": "由一个单独的沙盒辅助程序复制画面；lord-server 永远看不到 QEMU 的内存。",
+  "cfg.secNote.display": "由一个单独的沙盒辅助程序复制画面；collins-server 永远看不到 QEMU 的内存。",
   "cfg.secNote.secrets": "创建时提供的 root 密码只以哈希值保留，直到第一次正常关机。",
   "cfg.save": "保存",
   "cfg.saving": "正在保存…",

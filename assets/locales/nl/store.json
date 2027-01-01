@@ -68,7 +68,7 @@
   "debian.notFound": "Pakket {name} is niet gevonden.",
   "debian.otherPackages": "Andere pakketten",
   "debian.results": "Resultaten voor „{q}”",
-  "debian.unavailable": "De Debian-pakketengine is niet beschikbaar in deze build van lord-server.",
+  "debian.unavailable": "De Debian-pakketengine is niet beschikbaar in deze build van collins-server.",
   "debian.update": "Controleer op updates",
   "discover.title": "Debian-apps",
   "done.installed": "Geïnstalleerd.",

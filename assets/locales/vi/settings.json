@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Khu vực hệ thống",
   "admin.timezone": "Múi giờ",
-  "admin.unavailable": "Trình trợ giúp quản trị không chạy: lord-server phải được khởi động bằng sudo và người dùng phải thuộc nhóm sudo.",
+  "admin.unavailable": "Trình trợ giúp quản trị không chạy: collins-server phải được khởi động bằng sudo và người dùng phải thuộc nhóm sudo.",
   "browserTabs.applyAll": "Thay đổi",
   "browserTabs.chromiumOpen": "Chromium hoặc Brave đang mở: hồ sơ của chúng sẽ thay đổi ngay khi bạn thoát.",
   "browserTabs.failed": {
@@ -286,7 +286,7 @@
   "sharing.noLan": "Máy tính này không có địa chỉ IPv4 trên mạng cục bộ.",
   "sharing.nobody": "Không có ai đang kết nối.",
   "sharing.noneSet": "Không có",
-  "sharing.notInstalled": "Phiên CollinS không được lord-sessiond quản lý (xem docs/SESSIONS.md): không có màn hình nền từ xa.",
+  "sharing.notInstalled": "Phiên CollinS không được collins-sessiond quản lý (xem docs/SESSIONS.md): không có màn hình nền từ xa.",
   "sharing.onlyAdmins": "Chỉ quản trị viên",
   "sharing.onlyGroup": "Chỉ nhóm",
   "sharing.openFrom": "Từ máy tính khác trong mạng, mở trong trình duyệt:",

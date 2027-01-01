@@ -68,7 +68,7 @@
   "debian.notFound": "Kifurushi {name} hakikupatikana.",
   "debian.otherPackages": "Vifurushi vingine",
   "debian.results": "Matokeo ya “{q}”",
-  "debian.unavailable": "Injini ya vifurushi vya Debian haipatikani katika muundo huu wa lord-server.",
+  "debian.unavailable": "Injini ya vifurushi vya Debian haipatikani katika muundo huu wa collins-server.",
   "debian.update": "Angalia masasisho",
   "discover.title": "Programu za Debian",
   "done.installed": "Imesakinishwa.",

@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server میں نیٹ ورک ماڈیول نہیں ہے۔",
+  "unavailable": "collins-server میں نیٹ ورک ماڈیول نہیں ہے۔",
   "unmanage": "سسٹم کو واپس دیں",
   "vpn.add": "VPN شامل کریں…",
   "vpn.addServer": "سرور شامل کریں",

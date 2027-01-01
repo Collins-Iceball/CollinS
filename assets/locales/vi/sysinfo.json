@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} được hiển thị, {discarded} bị loại bỏ ở {hz} Hz, {fps} khung hình mỗi giây",
   "checkNote.benchRenderer": "{renderer}, {ms} ms mỗi khung hình",
   "checkNote.brokerOk": "{count} yêu cầu bị từ chối: đường dẫn ngoài thư mục của nó, bảng nhớ tạm, khóa bảo mật, thư",
-  "checkNote.cgroupsNotSession": "lord-server này không nằm trong cây của một phiên CollinS (được khởi động từ terminal?)",
+  "checkNote.cgroupsNotSession": "collins-server này không nằm trong cây của một phiên CollinS (được khởi động từ terminal?)",
   "checkNote.cgroupsOk": {
     "other": "Cây của phiên thuộc về root; hiện có {scopes} phạm vi ứng dụng"
   },
@@ -67,7 +67,7 @@
   "checkNote.landlockNone": "Nhân không có Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: ứng dụng Linux bị hạn chế cần {min} và sẽ không khởi động",
-  "checkNote.memoryNow": "lord-server hiện dùng {mb} MB (phép đo lúc nhàn rỗi có trong LordBench)",
+  "checkNote.memoryNow": "collins-server hiện dùng {mb} MB (phép đo lúc nhàn rỗi có trong LordBench)",
   "checkNote.netpermNoCgroupBpf": "Đang chạy, nhưng nhân không có cgroup BPF",
   "checkNote.netpermNoLsm": "Đang chạy, nhưng không có mô-đun bảo mật BPF: không thể từ chối Bluetooth theo từng ứng dụng",
   "checkNote.netpermOff": "lord-netperm không chạy: quy tắc mạng theo ứng dụng không được áp dụng",
@@ -83,8 +83,8 @@
   "checkNote.scopeMissing": "Nó không nằm trong phạm vi ứng dụng riêng",
   "checkNote.scopeNoCap": "Có phạm vi riêng, nhưng không giới hạn bộ nhớ",
   "checkNote.scopeOk": "Có phạm vi riêng, bộ nhớ giới hạn ở {mb} MB",
-  "checkNote.serverUserOk": "lord-server chạy với người dùng {uid}",
-  "checkNote.serverUserRoot": "lord-server chạy bằng root",
+  "checkNote.serverUserOk": "collins-server chạy với người dùng {uid}",
+  "checkNote.serverUserRoot": "collins-server chạy bằng root",
   "checkState.fail": "Thất bại",
   "checkState.info": "Thông tin",
   "checkState.pass": "Đạt",

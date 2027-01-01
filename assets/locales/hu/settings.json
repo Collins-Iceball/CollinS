@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Rendszerrégió",
   "admin.timezone": "Időzóna",
-  "admin.unavailable": "A rendszergazdai segédprogram nem fut: a lord-servert sudóval kell indítani, és a felhasználónak a sudo csoportban kell lennie.",
+  "admin.unavailable": "A rendszergazdai segédprogram nem fut: a collins-servert sudóval kell indítani, és a felhasználónak a sudo csoportban kell lennie.",
   "browserTabs.applyAll": "Módosítás",
   "browserTabs.chromiumOpen": "A Chromium vagy a Brave meg van nyitva: a profiljai akkor változnak meg, amikor kilépsz belőle.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Ennek a számítógépnek nincs IPv4-címe a helyi hálózaton.",
   "sharing.nobody": "Senki sem csatlakozik.",
   "sharing.noneSet": "Nincs",
-  "sharing.notInstalled": "A CollinS-munkameneteket nem a lord-sessiond kezeli (lásd docs/SESSIONS.md): a távoli asztal nem érhető el.",
+  "sharing.notInstalled": "A CollinS-munkameneteket nem a collins-sessiond kezeli (lásd docs/SESSIONS.md): a távoli asztal nem érhető el.",
   "sharing.onlyAdmins": "Csak rendszergazdák",
   "sharing.onlyGroup": "Csak a csoport",
   "sharing.openFrom": "A hálózat egy másik számítógépéről nyisd meg böngészőben:",

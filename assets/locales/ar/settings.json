@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "منطقة النظام",
   "admin.timezone": "المنطقة الزمنية",
-  "admin.unavailable": "مساعد الإدارة لا يعمل: يجب أن يبدأ lord-server باستخدام sudo وأن يكون المستخدم ضمن مجموعة sudo.",
+  "admin.unavailable": "مساعد الإدارة لا يعمل: يجب أن يبدأ collins-server باستخدام sudo وأن يكون المستخدم ضمن مجموعة sudo.",
   "browserTabs.applyAll": "تغييرها",
   "browserTabs.chromiumOpen": "Chromium أو Brave مفتوح: تتغيّر ملفاته الشخصية فور إغلاقه.",
   "browserTabs.failed": {
@@ -316,7 +316,7 @@
   "sharing.noLan": "لا يملك هذا الحاسوب عنوان IPv4 على الشبكة المحلية.",
   "sharing.nobody": "لا أحد متصل.",
   "sharing.noneSet": "لا شيء",
-  "sharing.notInstalled": "جلسات CollinS لا يديرها lord-sessiond (راجع docs/SESSIONS.md): سطح المكتب البعيد غير متاح.",
+  "sharing.notInstalled": "جلسات CollinS لا يديرها collins-sessiond (راجع docs/SESSIONS.md): سطح المكتب البعيد غير متاح.",
   "sharing.onlyAdmins": "المسؤولون فقط",
   "sharing.onlyGroup": "المجموعة فقط",
   "sharing.openFrom": "من حاسوب آخر على الشبكة، افتح في متصفح:",

@@ -68,7 +68,7 @@
   "debian.notFound": "প্যাকেজ {name} পাওয়া যায়নি।",
   "debian.otherPackages": "অন্যান্য প্যাকেজ",
   "debian.results": "“{q}”-এর ফলাফল",
-  "debian.unavailable": "এই lord-server বিল্ডে Debian প্যাকেজ ইঞ্জিন উপলব্ধ নয়।",
+  "debian.unavailable": "এই collins-server বিল্ডে Debian প্যাকেজ ইঞ্জিন উপলব্ধ নয়।",
   "debian.update": "আপডেট দেখুন",
   "discover.title": "Debian অ্যাপ",
   "done.installed": "ইনস্টল হয়েছে।",

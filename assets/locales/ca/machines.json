@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Només pot escriure els seus discos, i llegir el seu microprogramari i la ISO.",
   "cfg.secNote.network": "No té sòcols propis: la seva xarxa passa per passt, que no escolta res.",
   "cfg.secNote.limits": "El seu propi cgroup: com a màxim {limit} de memòria i la CPU que corresponen a les seves vCPU.",
-  "cfg.secNote.display": "Un ajudant aïllat a part copia la imatge; lord-server mai no veu la memòria de QEMU.",
+  "cfg.secNote.display": "Un ajudant aïllat a part copia la imatge; collins-server mai no veu la memòria de QEMU.",
   "cfg.secNote.secrets": "Una contrasenya de root donada en crear-la es conserva només com a hash, fins al primer apagat net.",
   "cfg.save": "Desa",
   "cfg.saving": "S’està desant…",

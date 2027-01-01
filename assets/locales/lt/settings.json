@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Sistemos regionas",
   "admin.timezone": "Laiko juosta",
-  "admin.unavailable": "Administravimo pagalbinė programa neveikia: lord-server turi būti paleistas su sudo, o naudotojas turi priklausyti sudo grupei.",
+  "admin.unavailable": "Administravimo pagalbinė programa neveikia: collins-server turi būti paleistas su sudo, o naudotojas turi priklausyti sudo grupei.",
   "browserTabs.applyAll": "Pakeisti juos",
   "browserTabs.chromiumOpen": "Chromium arba Brave atidaryta: jos profiliai pasikeis, kai tik iš jos išeisite.",
   "browserTabs.failed": {
@@ -298,7 +298,7 @@
   "sharing.noLan": "Šis kompiuteris neturi IPv4 adreso vietiniame tinkle.",
   "sharing.nobody": "Niekas neprisijungęs.",
   "sharing.noneSet": "Nėra",
-  "sharing.notInstalled": "CollinS seansų nevaldo lord-sessiond (žr. docs/SESSIONS.md): nuotolinis darbalaukis neprieinamas.",
+  "sharing.notInstalled": "CollinS seansų nevaldo collins-sessiond (žr. docs/SESSIONS.md): nuotolinis darbalaukis neprieinamas.",
   "sharing.onlyAdmins": "Tik administratoriai",
   "sharing.onlyGroup": "Tik grupė",
   "sharing.openFrom": "Iš kito tinklo kompiuterio naršyklėje atidarykite:",

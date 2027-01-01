@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} mostrados, {discarded} descartados a {hz} Hz, {fps} quadros por segundo",
   "checkNote.benchRenderer": "{renderer}, {ms} ms por quadro",
   "checkNote.brokerOk": "{count} pedidos recusados: um caminho fora da pasta, a área de transferência, a chave de segurança, o e-mail",
-  "checkNote.cgroupsNotSession": "Este lord-server não está na árvore de uma sessão do CollinS (aberto por um terminal?)",
+  "checkNote.cgroupsNotSession": "Este collins-server não está na árvore de uma sessão do CollinS (aberto por um terminal?)",
   "checkNote.cgroupsOk": {
     "one": "A árvore da sessão é do root; {scopes} escopo de app agora",
     "other": "A árvore da sessão é do root; {scopes} escopos de apps agora"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "O kernel não tem Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: apps Linux restritos precisam de {min} e não vão iniciar",
-  "checkNote.memoryNow": "lord-server usa {mb} MB agora (a medição em repouso chega com o LordBench)",
+  "checkNote.memoryNow": "collins-server usa {mb} MB agora (a medição em repouso chega com o LordBench)",
   "checkNote.netpermNoCgroupBpf": "Rodando, mas o kernel não tem cgroup BPF",
   "checkNote.netpermNoLsm": "Rodando, mas sem o módulo de segurança BPF: não é possível negar Bluetooth por app",
   "checkNote.netpermOff": "lord-netperm não está rodando: as regras de rede por app não são aplicadas",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Não está em um escopo próprio",
   "checkNote.scopeNoCap": "Escopo próprio, mas sem limite de memória",
   "checkNote.scopeOk": "Escopo próprio, memória limitada a {mb} MB",
-  "checkNote.serverUserOk": "lord-server roda como o usuário {uid}",
-  "checkNote.serverUserRoot": "lord-server roda como root",
+  "checkNote.serverUserOk": "collins-server roda como o usuário {uid}",
+  "checkNote.serverUserRoot": "collins-server roda como root",
   "checkState.fail": "Falhou",
   "checkState.info": "Informação",
   "checkState.pass": "Correto",

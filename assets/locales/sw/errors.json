@@ -656,7 +656,7 @@
   "remote.groupFailed": "Haikuweza kuunda kikundi cha lordos-remote",
   "remote.listFull": "Orodha imejaa (maingizo 64)",
   "remote.listenFailed": "Eneo-kazi la mbali halikuweza kusikiliza kwenye mlango {port}",
-  "remote.needSessiond": "Eneo-kazi la mbali linahitaji huduma ya kipindi ya CollinS (lord-sessiond)",
+  "remote.needSessiond": "Eneo-kazi la mbali linahitaji huduma ya kipindi ya CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Muunganisho huo haupo",
   "remote.notRunning": "Huduma ya eneo-kazi la mbali haiendeshwi",
   "settings.tooLarge": "Mipangilio ni mikubwa mno kuhifadhiwa",

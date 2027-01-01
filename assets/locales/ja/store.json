@@ -68,7 +68,7 @@
   "debian.notFound": "パッケージ {name} が見つかりませんでした。",
   "debian.otherPackages": "その他のパッケージ",
   "debian.results": "「{q}」の検索結果",
-  "debian.unavailable": "この lord-server のビルドでは Debian パッケージエンジンを使えません。",
+  "debian.unavailable": "この collins-server のビルドでは Debian パッケージエンジンを使えません。",
   "debian.update": "アップデートを確認",
   "discover.title": "Debian アプリ",
   "done.installed": "インストールしました。",

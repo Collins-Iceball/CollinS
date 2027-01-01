@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} ditunjukkan, {discarded} dibuang pada {hz} Hz, {fps} bingkai sesaat",
   "checkNote.benchRenderer": "{renderer}, {ms} ms setiap bingkai",
   "checkNote.brokerOk": "{count} permintaan ditolak: laluan di luar foldernya, papan keratan, kunci keselamatan, mel",
-  "checkNote.cgroupsNotSession": "lord-server ini tidak berada dalam pepohon sesi CollinS (dimulakan dari terminal?)",
+  "checkNote.cgroupsNotSession": "collins-server ini tidak berada dalam pepohon sesi CollinS (dimulakan dari terminal?)",
   "checkNote.cgroupsOk": {
     "other": "Pepohon sesi dimiliki oleh root; {scopes} skop apl sekarang"
   },
@@ -67,7 +67,7 @@
   "checkNote.landlockNone": "Kernel tiada Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: apl Linux terhad memerlukan {min} dan tidak akan bermula",
-  "checkNote.memoryNow": "lord-server menggunakan {mb} MB sekarang (ukuran semasa melahu datang dengan LordBench)",
+  "checkNote.memoryNow": "collins-server menggunakan {mb} MB sekarang (ukuran semasa melahu datang dengan LordBench)",
   "checkNote.netpermNoCgroupBpf": "Berjalan, tetapi kernel tiada cgroup BPF",
   "checkNote.netpermNoLsm": "Berjalan, tetapi tanpa modul keselamatan BPF: Bluetooth tidak dapat dinafikan setiap apl",
   "checkNote.netpermOff": "lord-netperm tidak berjalan: peraturan rangkaian setiap apl tidak digunakan",
@@ -83,8 +83,8 @@
   "checkNote.scopeMissing": "Ia tidak berada dalam skop aplnya sendiri",
   "checkNote.scopeNoCap": "Skopnya sendiri, tetapi tanpa had memori",
   "checkNote.scopeOk": "Skopnya sendiri, memori dihadkan pada {mb} MB",
-  "checkNote.serverUserOk": "lord-server berjalan sebagai pengguna {uid}",
-  "checkNote.serverUserRoot": "lord-server berjalan sebagai root",
+  "checkNote.serverUserOk": "collins-server berjalan sebagai pengguna {uid}",
+  "checkNote.serverUserRoot": "collins-server berjalan sebagai root",
   "checkState.fail": "Gagal",
   "checkState.info": "Maklumat",
   "checkState.pass": "Lulus",

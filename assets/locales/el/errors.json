@@ -656,7 +656,7 @@
   "remote.groupFailed": "Δεν ήταν δυνατή η δημιουργία της ομάδας lordos-remote",
   "remote.listFull": "Η λίστα είναι γεμάτη (64 καταχωρίσεις)",
   "remote.listenFailed": "Η απομακρυσμένη επιφάνεια εργασίας δεν μπόρεσε να ακούσει στη θύρα {port}",
-  "remote.needSessiond": "Η απομακρυσμένη επιφάνεια εργασίας χρειάζεται την υπηρεσία συνεδρίας του CollinS (lord-sessiond)",
+  "remote.needSessiond": "Η απομακρυσμένη επιφάνεια εργασίας χρειάζεται την υπηρεσία συνεδρίας του CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Αυτή η σύνδεση δεν υπάρχει",
   "remote.notRunning": "Η υπηρεσία απομακρυσμένης επιφάνειας εργασίας δεν εκτελείται",
   "settings.tooLarge": "Οι ρυθμίσεις είναι πολύ μεγάλες για αποθήκευση",

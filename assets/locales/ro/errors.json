@@ -657,7 +657,7 @@
   "remote.groupFailed": "Grupul lordos-remote nu a putut fi creat",
   "remote.listFull": "Lista este plină (64 de intrări)",
   "remote.listenFailed": "Desktopul la distanță nu a putut asculta pe portul {port}",
-  "remote.needSessiond": "Desktopul la distanță necesită serviciul de sesiune CollinS (lord-sessiond)",
+  "remote.needSessiond": "Desktopul la distanță necesită serviciul de sesiune CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Conexiunea nu există",
   "remote.notRunning": "Serviciul de desktop la distanță nu rulează",
   "settings.tooLarge": "Setările sunt prea mari pentru a fi salvate",

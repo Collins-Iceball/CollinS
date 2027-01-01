@@ -68,7 +68,7 @@
   "debian.notFound": "Package {name} was not found.",
   "debian.otherPackages": "Other packages",
   "debian.results": "Results for “{q}”",
-  "debian.unavailable": "The Debian package engine is not available in this lord-server build.",
+  "debian.unavailable": "The Debian package engine is not available in this collins-server build.",
   "debian.update": "Check for updates",
   "discover.title": "Debian apps",
   "done.installed": "Installed.",

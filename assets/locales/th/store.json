@@ -68,7 +68,7 @@
   "debian.notFound": "ไม่พบแพ็กเกจ {name}",
   "debian.otherPackages": "แพ็กเกจอื่น",
   "debian.results": "ผลลัพธ์สำหรับ “{q}”",
-  "debian.unavailable": "เอนจินแพ็กเกจของ Debian ไม่มีใน lord-server รุ่นนี้",
+  "debian.unavailable": "เอนจินแพ็กเกจของ Debian ไม่มีใน collins-server รุ่นนี้",
   "debian.update": "ตรวจหาการอัปเดต",
   "discover.title": "แอป Debian",
   "done.installed": "ติดตั้งแล้ว",

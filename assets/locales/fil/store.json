@@ -68,7 +68,7 @@
   "debian.notFound": "Hindi nahanap ang package na {name}.",
   "debian.otherPackages": "Iba pang package",
   "debian.results": "Mga resulta para sa “{q}”",
-  "debian.unavailable": "Hindi available ang Debian package engine sa build na ito ng lord-server.",
+  "debian.unavailable": "Hindi available ang Debian package engine sa build na ito ng collins-server.",
   "debian.update": "Maghanap ng mga update",
   "discover.title": "Mga Debian app",
   "done.installed": "Naka-install na.",

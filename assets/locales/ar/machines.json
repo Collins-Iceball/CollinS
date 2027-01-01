@@ -382,7 +382,7 @@
   "cfg.secNote.files": "لا يجوز له الكتابة إلا في أقراصه، وقراءة برنامجه الثابت وملف ISO.",
   "cfg.secNote.network": "ليس له مقابس خاصة: تمر شبكته عبر passt، الذي لا يستمع على أي شيء.",
   "cfg.secNote.limits": "مجموعة cgroup خاصة به: {limit} من الذاكرة كحد أقصى، ومعالج بقدر وحدات vCPU الخاصة به.",
-  "cfg.secNote.display": "ينسخ مساعد منفصل معزول الصورة؛ ولا يرى lord-server ذاكرة QEMU أبدًا.",
+  "cfg.secNote.display": "ينسخ مساعد منفصل معزول الصورة؛ ولا يرى collins-server ذاكرة QEMU أبدًا.",
   "cfg.secNote.secrets": "لا يُحتفظ بكلمة سر root المقدَّمة عند الإنشاء إلا كتجزئة، حتى أول إيقاف سليم.",
   "cfg.save": "حفظ",
   "cfg.saving": "جارٍ الحفظ…",

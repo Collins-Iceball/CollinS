@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Csak a lemezeire írhat, és csak a firmware-jét és az ISO-ját olvashatja.",
   "cfg.secNote.network": "Nincsenek saját socketjei: a hálózata a passt-on keresztül megy, amely semmin sem figyel.",
   "cfg.secNote.limits": "Saját cgroup: legfeljebb {limit} memória és a vCPU-inak megfelelő CPU.",
-  "cfg.secNote.display": "Egy külön elszigetelt segédprogram másolja a képet; a lord-server soha nem látja a QEMU memóriáját.",
+  "cfg.secNote.display": "Egy külön elszigetelt segédprogram másolja a képet; a collins-server soha nem látja a QEMU memóriáját.",
   "cfg.secNote.secrets": "A létrehozáskor megadott root-jelszó csak hash-ként marad meg, az első szabályos leállításig.",
   "cfg.save": "Mentés",
   "cfg.saving": "Mentés…",

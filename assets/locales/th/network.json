@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server ไม่มีโมดูลเครือข่าย",
+  "unavailable": "collins-server ไม่มีโมดูลเครือข่าย",
   "unmanage": "คืนให้ระบบจัดการ",
   "vpn.add": "เพิ่ม VPN…",
   "vpn.addServer": "เพิ่มเซิร์ฟเวอร์",

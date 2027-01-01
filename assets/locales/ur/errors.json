@@ -656,7 +656,7 @@
   "remote.groupFailed": "lordos-remote گروپ نہیں بن سکا",
   "remote.listFull": "فہرست بھری ہوئی ہے (64 اندراجات)",
   "remote.listenFailed": "ریموٹ ڈیسک ٹاپ پورٹ {port} پر نہیں سن سکا",
-  "remote.needSessiond": "ریموٹ ڈیسک ٹاپ کو CollinS سیشن سروس (lord-sessiond) چاہیے",
+  "remote.needSessiond": "ریموٹ ڈیسک ٹاپ کو CollinS سیشن سروس (collins-sessiond) چاہیے",
   "remote.noSuchConnection": "وہ کنکشن موجود نہیں",
   "remote.notRunning": "ریموٹ ڈیسک ٹاپ سروس نہیں چل رہی",
   "settings.tooLarge": "ترتیبات محفوظ کرنے کے لیے بہت بڑی ہیں",

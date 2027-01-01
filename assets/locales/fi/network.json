@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-serverissä ei ole verkkomoduulia.",
+  "unavailable": "collins-serverissä ei ole verkkomoduulia.",
   "unmanage": "Palauta järjestelmälle",
   "vpn.add": "Lisää VPN…",
   "vpn.addServer": "Lisää palvelin",

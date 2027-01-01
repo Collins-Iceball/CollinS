@@ -656,7 +656,7 @@
   "remote.groupFailed": "No s’ha pogut crear el grup lordos-remote",
   "remote.listFull": "La llista és plena (64 entrades)",
   "remote.listenFailed": "L’escriptori remot no ha pogut escoltar al port {port}",
-  "remote.needSessiond": "L’escriptori remot necessita el servei de sessió de CollinS (lord-sessiond)",
+  "remote.needSessiond": "L’escriptori remot necessita el servei de sessió de CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Aquesta connexió no existeix",
   "remote.notRunning": "El servei d’escriptori remot no s’està executant",
   "settings.tooLarge": "La configuració és massa gran per desar-la",

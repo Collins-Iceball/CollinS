@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Yalnız öz disklərinə yaza, proqram təminatını və ISO-nu oxuya bilər.",
   "cfg.secNote.network": "Öz soketləri yoxdur: şəbəkəsi heç nəyi dinləməyən passt vasitəsilə keçir.",
   "cfg.secNote.limits": "Öz cgroup-u: ən çox {limit} yaddaş və vCPU-ları qədər CPU.",
-  "cfg.secNote.display": "Ayrı qum qutusunda işləyən köməkçi təsviri kopyalayır; lord-server QEMU-nun yaddaşını heç vaxt görmür.",
+  "cfg.secNote.display": "Ayrı qum qutusunda işləyən köməkçi təsviri kopyalayır; collins-server QEMU-nun yaddaşını heç vaxt görmür.",
   "cfg.secNote.secrets": "Yaradılarkən verilən root parolu ilk düzgün sönməyə qədər yalnız heş kimi saxlanılır.",
   "cfg.save": "Saxla",
   "cfg.saving": "Saxlanılır…",

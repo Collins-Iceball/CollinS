@@ -656,7 +656,7 @@
   "remote.groupFailed": "lordos-remote qrupunu yaratmaq mümkün olmadı",
   "remote.listFull": "Siyahı doludur (64 qeyd)",
   "remote.listenFailed": "Uzaq masaüstü {port} portunda dinləyə bilmədi",
-  "remote.needSessiond": "Uzaq masaüstü üçün CollinS seans xidməti (lord-sessiond) lazımdır",
+  "remote.needSessiond": "Uzaq masaüstü üçün CollinS seans xidməti (collins-sessiond) lazımdır",
   "remote.noSuchConnection": "Belə bağlantı yoxdur",
   "remote.notRunning": "Uzaq masaüstü xidməti işləmir",
   "settings.tooLarge": "Parametrlər saxlamaq üçün çox böyükdür",

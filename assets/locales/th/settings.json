@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "ภูมิภาคของระบบ",
   "admin.timezone": "เขตเวลา",
-  "admin.unavailable": "ตัวช่วยผู้ดูแลระบบไม่ได้ทำงาน: ต้องเริ่ม lord-server ด้วย sudo และผู้ใช้ต้องอยู่ในกลุ่ม sudo",
+  "admin.unavailable": "ตัวช่วยผู้ดูแลระบบไม่ได้ทำงาน: ต้องเริ่ม collins-server ด้วย sudo และผู้ใช้ต้องอยู่ในกลุ่ม sudo",
   "browserTabs.applyAll": "เปลี่ยน",
   "browserTabs.chromiumOpen": "Chromium หรือ Brave เปิดอยู่: โปรไฟล์จะเปลี่ยนทันทีที่คุณปิดเบราว์เซอร์",
   "browserTabs.failed": {
@@ -286,7 +286,7 @@
   "sharing.noLan": "คอมพิวเตอร์เครื่องนี้ไม่มีที่อยู่ IPv4 ในเครือข่ายท้องถิ่น",
   "sharing.nobody": "ไม่มีใครเชื่อมต่ออยู่",
   "sharing.noneSet": "ไม่มี",
-  "sharing.notInstalled": "เซสชันของ CollinS ไม่ได้จัดการโดย lord-sessiond (ดู docs/SESSIONS.md): ใช้เดสก์ท็อประยะไกลไม่ได้",
+  "sharing.notInstalled": "เซสชันของ CollinS ไม่ได้จัดการโดย collins-sessiond (ดู docs/SESSIONS.md): ใช้เดสก์ท็อประยะไกลไม่ได้",
   "sharing.onlyAdmins": "เฉพาะผู้ดูแลระบบ",
   "sharing.onlyGroup": "เฉพาะกลุ่ม",
   "sharing.openFrom": "จากคอมพิวเตอร์เครื่องอื่นในเครือข่าย ให้เปิดในเบราว์เซอร์:",

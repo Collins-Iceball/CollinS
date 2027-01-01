@@ -68,7 +68,7 @@
   "debian.notFound": "Il pacchetto {name} non è stato trovato.",
   "debian.otherPackages": "Altri pacchetti",
   "debian.results": "Risultati per «{q}»",
-  "debian.unavailable": "Il motore dei pacchetti Debian non è disponibile in questa build di lord-server.",
+  "debian.unavailable": "Il motore dei pacchetti Debian non è disponibile in questa build di collins-server.",
   "debian.update": "Cerca aggiornamenti",
   "discover.title": "App Debian",
   "done.installed": "Installato.",

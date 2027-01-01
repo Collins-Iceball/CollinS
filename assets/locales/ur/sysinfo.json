@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} دکھائے گئے، {discarded} رد، {hz} Hz پر، {fps} فریم فی سیکنڈ",
   "checkNote.benchRenderer": "{renderer}، {ms} ms فی فریم",
   "checkNote.brokerOk": "{count} درخواستیں مسترد: اپنے فولڈر سے باہر کا راستہ، کلپ بورڈ، سیکیورٹی کلید، میل",
-  "checkNote.cgroupsNotSession": "یہ lord-server کسی CollinS سیشن کے درخت میں نہیں ہے (ٹرمینل سے شروع کیا گیا؟)",
+  "checkNote.cgroupsNotSession": "یہ collins-server کسی CollinS سیشن کے درخت میں نہیں ہے (ٹرمینل سے شروع کیا گیا؟)",
   "checkNote.cgroupsOk": {
     "one": "سیشن کا درخت root کا ہے؛ ابھی {scopes} ایپ دائرہ",
     "other": "سیشن کا درخت root کا ہے؛ ابھی {scopes} ایپ دائرے"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "کرنل میں Landlock نہیں ہے",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: محدود Linux ایپس کو {min} درکار ہے اور وہ شروع نہیں ہوں گی",
-  "checkNote.memoryNow": "lord-server ابھی {mb} MB استعمال کر رہا ہے (غیر فعال حالت کی پیمائش LordBench کے ساتھ آتی ہے)",
+  "checkNote.memoryNow": "collins-server ابھی {mb} MB استعمال کر رہا ہے (غیر فعال حالت کی پیمائش LordBench کے ساتھ آتی ہے)",
   "checkNote.netpermNoCgroupBpf": "چل رہا ہے، لیکن کرنل میں cgroup BPF نہیں ہے",
   "checkNote.netpermNoLsm": "چل رہا ہے، لیکن BPF سیکیورٹی ماڈیول کے بغیر: بلوٹوتھ فی ایپ مسترد نہیں کیا جا سکتا",
   "checkNote.netpermOff": "lord-netperm نہیں چل رہا: فی ایپ نیٹ ورک قواعد لاگو نہیں ہیں",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "یہ اپنے الگ ایپ دائرے میں نہیں ہے",
   "checkNote.scopeNoCap": "اپنا دائرہ، لیکن میموری کی حد کے بغیر",
   "checkNote.scopeOk": "اپنا دائرہ، میموری کی حد {mb} MB",
-  "checkNote.serverUserOk": "lord-server صارف {uid} کے طور پر چلتا ہے",
-  "checkNote.serverUserRoot": "lord-server بطور root چلتا ہے",
+  "checkNote.serverUserOk": "collins-server صارف {uid} کے طور پر چلتا ہے",
+  "checkNote.serverUserRoot": "collins-server بطور root چلتا ہے",
   "checkState.fail": "ناکام",
   "checkState.info": "معلومات",
   "checkState.pass": "کامیاب",

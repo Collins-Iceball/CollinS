@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "Ο lord-server δεν έχει λειτουργική μονάδα δικτύου.",
+  "unavailable": "Ο collins-server δεν έχει λειτουργική μονάδα δικτύου.",
   "unmanage": "Επιστροφή στο σύστημα",
   "vpn.add": "Προσθήκη VPN…",
   "vpn.addServer": "Προσθήκη διακομιστή",

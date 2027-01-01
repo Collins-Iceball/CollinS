@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "显示 {shown} 帧，丢弃 {discarded} 帧，{hz} Hz，每秒 {fps} 帧",
   "checkNote.benchRenderer": "{renderer}，每帧 {ms} 毫秒",
   "checkNote.brokerOk": "拒绝了 {count} 个请求：其文件夹之外的路径、剪贴板、安全密钥、邮件",
-  "checkNote.cgroupsNotSession": "此 lord-server 不在 CollinS 会话的树中（是从终端启动的吗？）",
+  "checkNote.cgroupsNotSession": "此 collins-server 不在 CollinS 会话的树中（是从终端启动的吗？）",
   "checkNote.cgroupsOk": {
     "other": "会话的树属于 root；当前有 {scopes} 个应用作用域"
   },
@@ -67,7 +67,7 @@
   "checkNote.landlockNone": "内核没有 Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}：受限的 Linux 应用需要 {min}，无法启动",
-  "checkNote.memoryNow": "lord-server 当前使用 {mb} MB（空闲测量随 LordBench 提供）",
+  "checkNote.memoryNow": "collins-server 当前使用 {mb} MB（空闲测量随 LordBench 提供）",
   "checkNote.netpermNoCgroupBpf": "正在运行，但内核没有 cgroup BPF",
   "checkNote.netpermNoLsm": "正在运行，但没有 BPF 安全模块：无法按应用拒绝蓝牙",
   "checkNote.netpermOff": "lord-netperm 未运行：未应用按应用的网络规则",
@@ -83,8 +83,8 @@
   "checkNote.scopeMissing": "它不在自己的应用作用域中",
   "checkNote.scopeNoCap": "拥有自己的作用域，但没有内存上限",
   "checkNote.scopeOk": "拥有自己的作用域，内存上限 {mb} MB",
-  "checkNote.serverUserOk": "lord-server 以用户 {uid} 运行",
-  "checkNote.serverUserRoot": "lord-server 以 root 运行",
+  "checkNote.serverUserOk": "collins-server 以用户 {uid} 运行",
+  "checkNote.serverUserRoot": "collins-server 以 root 运行",
   "checkState.fail": "失败",
   "checkState.info": "信息",
   "checkState.pass": "通过",

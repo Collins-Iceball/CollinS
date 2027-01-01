@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{hz}Hz에서 {shown}개 표시, {discarded}개 폐기, 초당 {fps}프레임",
   "checkNote.benchRenderer": "{renderer}, 프레임당 {ms}ms",
   "checkNote.brokerOk": "요청 {count}개 거부됨: 자신의 폴더 밖 경로, 클립보드, 보안 키, 메일",
-  "checkNote.cgroupsNotSession": "이 lord-server는 CollinS 세션 트리에 속해 있지 않습니다(터미널에서 시작했습니까?)",
+  "checkNote.cgroupsNotSession": "이 collins-server는 CollinS 세션 트리에 속해 있지 않습니다(터미널에서 시작했습니까?)",
   "checkNote.cgroupsOk": {
     "other": "세션 트리는 root 소유이며, 현재 앱 범위 {scopes}개"
   },
@@ -67,7 +67,7 @@
   "checkNote.landlockNone": "커널에 Landlock이 없습니다",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: 제한된 Linux 앱에는 {min}이(가) 필요하므로 시작되지 않습니다",
-  "checkNote.memoryNow": "lord-server가 현재 {mb}MB를 사용합니다(유휴 상태 측정은 LordBench에서 제공)",
+  "checkNote.memoryNow": "collins-server가 현재 {mb}MB를 사용합니다(유휴 상태 측정은 LordBench에서 제공)",
   "checkNote.netpermNoCgroupBpf": "실행 중이지만 커널에 cgroup BPF가 없습니다",
   "checkNote.netpermNoLsm": "실행 중이지만 BPF 보안 모듈이 없습니다. 앱별로 Bluetooth를 거부할 수 없습니다",
   "checkNote.netpermOff": "lord-netperm이 실행되고 있지 않습니다. 앱별 네트워크 규칙이 적용되지 않습니다",
@@ -83,8 +83,8 @@
   "checkNote.scopeMissing": "자체 앱 범위에 속해 있지 않습니다",
   "checkNote.scopeNoCap": "자체 범위이지만 메모리 제한이 없습니다",
   "checkNote.scopeOk": "자체 범위, 메모리 제한 {mb}MB",
-  "checkNote.serverUserOk": "lord-server가 사용자 {uid}(으)로 실행됩니다",
-  "checkNote.serverUserRoot": "lord-server가 root로 실행됩니다",
+  "checkNote.serverUserOk": "collins-server가 사용자 {uid}(으)로 실행됩니다",
+  "checkNote.serverUserRoot": "collins-server가 root로 실행됩니다",
   "checkState.fail": "실패",
   "checkState.info": "정보",
   "checkState.pass": "통과",

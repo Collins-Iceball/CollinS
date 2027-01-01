@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server nie ma modułu sieci.",
+  "unavailable": "collins-server nie ma modułu sieci.",
   "unmanage": "Oddaj systemowi",
   "vpn.add": "Dodaj VPN…",
   "vpn.addServer": "Dodaj serwer",

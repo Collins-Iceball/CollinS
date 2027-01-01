@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} mostrats, {discarded} descartats a {hz} Hz, {fps} fotogrames per segon",
   "checkNote.benchRenderer": "{renderer}, {ms} ms per fotograma",
   "checkNote.brokerOk": "{count} sol·licituds rebutjades: un camí fora de la seva carpeta, el porta-retalls, la clau de seguretat, el correu",
-  "checkNote.cgroupsNotSession": "Aquest lord-server no és a l’arbre d’una sessió de CollinS (iniciat des d’un terminal?)",
+  "checkNote.cgroupsNotSession": "Aquest collins-server no és a l’arbre d’una sessió de CollinS (iniciat des d’un terminal?)",
   "checkNote.cgroupsOk": {
     "one": "L’arbre de la sessió és de root; ara hi ha {scopes} àmbit d’app",
     "other": "L’arbre de la sessió és de root; ara hi ha {scopes} àmbits d’app"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "El nucli no té Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: les apps de Linux restringides necessiten {min} i no s’iniciaran",
-  "checkNote.memoryNow": "lord-server fa servir ara {mb} MB (la mesura en repòs arriba amb LordBench)",
+  "checkNote.memoryNow": "collins-server fa servir ara {mb} MB (la mesura en repòs arriba amb LordBench)",
   "checkNote.netpermNoCgroupBpf": "S’està executant, però el nucli no té BPF de cgroup",
   "checkNote.netpermNoLsm": "S’està executant, però sense el mòdul de seguretat BPF: el Bluetooth no es pot denegar per app",
   "checkNote.netpermOff": "lord-netperm no s’està executant: les regles de xarxa per app no s’apliquen",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "No és en un àmbit d’app propi",
   "checkNote.scopeNoCap": "Àmbit propi, però sense límit de memòria",
   "checkNote.scopeOk": "Àmbit propi, memòria limitada a {mb} MB",
-  "checkNote.serverUserOk": "lord-server s’executa com a usuari {uid}",
-  "checkNote.serverUserRoot": "lord-server s’executa com a root",
+  "checkNote.serverUserOk": "collins-server s’executa com a usuari {uid}",
+  "checkNote.serverUserRoot": "collins-server s’executa com a root",
   "checkState.fail": "Ha fallat",
   "checkState.info": "Informació",
   "checkState.pass": "Superada",

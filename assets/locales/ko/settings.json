@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "시스템 지역",
   "admin.timezone": "시간대",
-  "admin.unavailable": "관리 도우미가 실행되고 있지 않습니다. lord-server를 sudo로 시작해야 하며 사용자가 sudo 그룹에 속해 있어야 합니다.",
+  "admin.unavailable": "관리 도우미가 실행되고 있지 않습니다. collins-server를 sudo로 시작해야 하며 사용자가 sudo 그룹에 속해 있어야 합니다.",
   "browserTabs.applyAll": "변경",
   "browserTabs.chromiumOpen": "Chromium 또는 Brave가 열려 있습니다. 종료하면 바로 프로필이 변경됩니다.",
   "browserTabs.failed": {
@@ -286,7 +286,7 @@
   "sharing.noLan": "이 컴퓨터에는 로컬 네트워크의 IPv4 주소가 없습니다.",
   "sharing.nobody": "연결된 사용자가 없습니다.",
   "sharing.noneSet": "없음",
-  "sharing.notInstalled": "CollinS 세션이 lord-sessiond로 관리되지 않습니다(docs/SESSIONS.md 참조). 원격 데스크탑을 사용할 수 없습니다.",
+  "sharing.notInstalled": "CollinS 세션이 collins-sessiond로 관리되지 않습니다(docs/SESSIONS.md 참조). 원격 데스크탑을 사용할 수 없습니다.",
   "sharing.onlyAdmins": "관리자만",
   "sharing.onlyGroup": "그룹만",
   "sharing.openFrom": "네트워크의 다른 컴퓨터에서 브라우저로 여십시오:",

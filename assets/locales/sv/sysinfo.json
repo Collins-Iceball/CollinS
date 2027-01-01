@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} visade, {discarded} kasserade vid {hz} Hz, {fps} bildrutor per sekund",
   "checkNote.benchRenderer": "{renderer}, {ms} ms per bildruta",
   "checkNote.brokerOk": "{count} begäranden nekade: en sökväg utanför dess mapp, urklippet, säkerhetsnyckeln, e-post",
-  "checkNote.cgroupsNotSession": "Den här lord-server finns inte i en CollinS-sessions träd (startad från en terminal?)",
+  "checkNote.cgroupsNotSession": "Den här collins-server finns inte i en CollinS-sessions träd (startad från en terminal?)",
   "checkNote.cgroupsOk": {
     "one": "Sessionens träd tillhör root; {scopes} app-scope nu",
     "other": "Sessionens träd tillhör root; {scopes} app-scope nu"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Kärnan har inget Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: begränsade Linux-appar kräver {min} och startar inte",
-  "checkNote.memoryNow": "lord-server använder {mb} MB nu (mätningen i viloläge kommer med LordBench)",
+  "checkNote.memoryNow": "collins-server använder {mb} MB nu (mätningen i viloläge kommer med LordBench)",
   "checkNote.netpermNoCgroupBpf": "Körs, men kärnan har inget cgroup BPF",
   "checkNote.netpermNoLsm": "Körs, men utan BPF-säkerhetsmodulen: Bluetooth kan inte nekas per app",
   "checkNote.netpermOff": "lord-netperm körs inte: nätverksregler per app tillämpas inte",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Den finns inte i ett eget app-scope",
   "checkNote.scopeNoCap": "Eget scope, men utan minnesgräns",
   "checkNote.scopeOk": "Eget scope, minnet begränsat till {mb} MB",
-  "checkNote.serverUserOk": "lord-server körs som användare {uid}",
-  "checkNote.serverUserRoot": "lord-server körs som root",
+  "checkNote.serverUserOk": "collins-server körs som användare {uid}",
+  "checkNote.serverUserRoot": "collins-server körs som root",
   "checkState.fail": "Misslyckades",
   "checkState.info": "Information",
   "checkState.pass": "Godkänd",

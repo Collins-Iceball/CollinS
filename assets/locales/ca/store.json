@@ -68,7 +68,7 @@
   "debian.notFound": "No s’ha trobat el paquet {name}.",
   "debian.otherPackages": "Altres paquets",
   "debian.results": "Resultats per a «{q}»",
-  "debian.unavailable": "El motor de paquets de Debian no està disponible en aquesta compilació de lord-server.",
+  "debian.unavailable": "El motor de paquets de Debian no està disponible en aquesta compilació de collins-server.",
   "debian.update": "Cerca actualitzacions",
   "discover.title": "Aplicacions de Debian",
   "done.installed": "S’ha instal·lat.",

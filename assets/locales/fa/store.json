@@ -68,7 +68,7 @@
   "debian.notFound": "بستهٔ {name} پیدا نشد.",
   "debian.otherPackages": "بسته‌های دیگر",
   "debian.results": "نتایج برای «{q}»",
-  "debian.unavailable": "موتور بستهٔ Debian در این ساخت lord-server در دسترس نیست.",
+  "debian.unavailable": "موتور بستهٔ Debian در این ساخت collins-server در دسترس نیست.",
   "debian.update": "بررسی به‌روزرسانی‌ها",
   "discover.title": "برنامه‌های Debian",
   "done.installed": "نصب شد.",

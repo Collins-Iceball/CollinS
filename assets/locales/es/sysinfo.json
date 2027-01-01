@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} mostrados, {discarded} descartados a {hz} Hz, {fps} cuadros por segundo",
   "checkNote.benchRenderer": "{renderer}, {ms} ms por cuadro",
   "checkNote.brokerOk": "{count} pedidos negados: una ruta fuera de su carpeta, el portapapeles, la llave de seguridad, el correo",
-  "checkNote.cgroupsNotSession": "Este lord-server no está en el árbol de una sesión de CollinS (¿se abrió desde una terminal?)",
+  "checkNote.cgroupsNotSession": "Este collins-server no está en el árbol de una sesión de CollinS (¿se abrió desde una terminal?)",
   "checkNote.cgroupsOk": {
     "one": "El árbol de la sesión es de root; {scopes} scope de app ahora",
     "other": "El árbol de la sesión es de root; {scopes} scopes de apps ahora"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "El kernel no tiene Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: las apps de Linux restringidas necesitan {min} y no van a arrancar",
-  "checkNote.memoryNow": "lord-server usa {mb} MB ahora (la medición en reposo llega con LordBench)",
+  "checkNote.memoryNow": "collins-server usa {mb} MB ahora (la medición en reposo llega con LordBench)",
   "checkNote.netpermNoCgroupBpf": "En marcha, pero el kernel no tiene cgroup BPF",
   "checkNote.netpermNoLsm": "En marcha, pero sin el módulo de seguridad BPF: no se puede negar Bluetooth por app",
   "checkNote.netpermOff": "lord-netperm no está en marcha: no se aplican las reglas de red por app",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "No está en un scope propio",
   "checkNote.scopeNoCap": "Su propio scope, pero sin límite de memoria",
   "checkNote.scopeOk": "Su propio scope, memoria limitada a {mb} MB",
-  "checkNote.serverUserOk": "lord-server corre como el usuario {uid}",
-  "checkNote.serverUserRoot": "lord-server corre como root",
+  "checkNote.serverUserOk": "collins-server corre como el usuario {uid}",
+  "checkNote.serverUserRoot": "collins-server corre como root",
   "checkState.fail": "Falló",
   "checkState.info": "Información",
   "checkState.pass": "Correcto",

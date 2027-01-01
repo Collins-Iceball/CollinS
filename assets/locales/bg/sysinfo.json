@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} показани, {discarded} отхвърлени при {hz} Hz, {fps} кадъра в секунда",
   "checkNote.benchRenderer": "{renderer}, {ms} ms на кадър",
   "checkNote.brokerOk": "{count} отказани заявки: път извън папката му, клипбордът, ключът за сигурност, пощата",
-  "checkNote.cgroupsNotSession": "Този lord-server не е в дървото на сесия на CollinS (стартиран от терминал?)",
+  "checkNote.cgroupsNotSession": "Този collins-server не е в дървото на сесия на CollinS (стартиран от терминал?)",
   "checkNote.cgroupsOk": {
     "one": "Дървото на сесията е на root; в момента {scopes} обхват на приложение",
     "other": "Дървото на сесията е на root; в момента {scopes} обхвата на приложения"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Ядрото няма Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: ограничените приложения за Linux изискват {min} и няма да стартират",
-  "checkNote.memoryNow": "lord-server използва {mb} MB в момента (измерването в покой идва с LordBench)",
+  "checkNote.memoryNow": "collins-server използва {mb} MB в момента (измерването в покой идва с LordBench)",
   "checkNote.netpermNoCgroupBpf": "Работи, но ядрото няма cgroup BPF",
   "checkNote.netpermNoLsm": "Работи, но без модула за сигурност BPF: Bluetooth не може да бъде отказан за отделно приложение",
   "checkNote.netpermOff": "lord-netperm не работи: мрежовите правила за приложенията не се прилагат",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Не е в собствен обхват на приложение",
   "checkNote.scopeNoCap": "Собствен обхват, но без ограничение на паметта",
   "checkNote.scopeOk": "Собствен обхват, паметта е ограничена до {mb} MB",
-  "checkNote.serverUserOk": "lord-server работи като потребител {uid}",
-  "checkNote.serverUserRoot": "lord-server работи като root",
+  "checkNote.serverUserOk": "collins-server работи като потребител {uid}",
+  "checkNote.serverUserRoot": "collins-server работи като root",
   "checkState.fail": "Неуспешно",
   "checkState.info": "Информация",
   "checkState.pass": "Успешно",

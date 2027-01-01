@@ -655,7 +655,7 @@
   "remote.groupFailed": "ไม่สามารถสร้างกลุ่ม lordos-remote ได้",
   "remote.listFull": "รายการเต็มแล้ว (64 รายการ)",
   "remote.listenFailed": "เดสก์ท็อประยะไกลไม่สามารถรอรับการเชื่อมต่อที่พอร์ต {port} ได้",
-  "remote.needSessiond": "เดสก์ท็อประยะไกลต้องใช้บริการเซสชันของ CollinS (lord-sessiond)",
+  "remote.needSessiond": "เดสก์ท็อประยะไกลต้องใช้บริการเซสชันของ CollinS (collins-sessiond)",
   "remote.noSuchConnection": "ไม่มีการเชื่อมต่อนั้น",
   "remote.notRunning": "บริการเดสก์ท็อประยะไกลไม่ได้ทำงาน",
   "settings.tooLarge": "การตั้งค่ามีขนาดใหญ่เกินกว่าจะบันทึกได้",

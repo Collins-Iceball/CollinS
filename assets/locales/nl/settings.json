@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Systeemregio",
   "admin.timezone": "Tijdzone",
-  "admin.unavailable": "De beheerhulp draait niet: lord-server moet met sudo starten en de gebruiker moet in de groep sudo zitten.",
+  "admin.unavailable": "De beheerhulp draait niet: collins-server moet met sudo starten en de gebruiker moet in de groep sudo zitten.",
   "browserTabs.applyAll": "Wijzig ze",
   "browserTabs.chromiumOpen": "Chromium of Brave is geopend: de profielen veranderen zodra je de browser afsluit.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Deze computer heeft geen IPv4-adres op het lokale netwerk.",
   "sharing.nobody": "Er is niemand verbonden.",
   "sharing.noneSet": "Geen",
-  "sharing.notInstalled": "CollinS-sessies worden niet beheerd door lord-sessiond (zie docs/SESSIONS.md): extern bureaublad is niet beschikbaar.",
+  "sharing.notInstalled": "CollinS-sessies worden niet beheerd door collins-sessiond (zie docs/SESSIONS.md): extern bureaublad is niet beschikbaar.",
   "sharing.onlyAdmins": "Alleen beheerders",
   "sharing.onlyGroup": "Alleen de groep",
   "sharing.openFrom": "Open vanaf een andere computer in het netwerk in een browser:",

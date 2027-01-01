@@ -68,7 +68,7 @@
   "debian.notFound": "O pacote {name} não foi encontrado.",
   "debian.otherPackages": "Outros pacotes",
   "debian.results": "Resultados para “{q}”",
-  "debian.unavailable": "O mecanismo de pacotes do Debian não está disponível nesta versão do lord-server.",
+  "debian.unavailable": "O mecanismo de pacotes do Debian não está disponível nesta versão do collins-server.",
   "debian.update": "Procurar atualizações",
   "discover.title": "Apps do Debian",
   "done.installed": "Instalado.",

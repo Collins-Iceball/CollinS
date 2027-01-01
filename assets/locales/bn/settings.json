@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "সিস্টেম অঞ্চল",
   "admin.timezone": "সময় অঞ্চল",
-  "admin.unavailable": "প্রশাসনিক সহায়ক চলছে না: lord-server-কে sudo দিয়ে চালু হতে হবে এবং ব্যবহারকারীকে sudo গ্রুপে থাকতে হবে।",
+  "admin.unavailable": "প্রশাসনিক সহায়ক চলছে না: collins-server-কে sudo দিয়ে চালু হতে হবে এবং ব্যবহারকারীকে sudo গ্রুপে থাকতে হবে।",
   "browserTabs.applyAll": "এগুলো বদলান",
   "browserTabs.chromiumOpen": "Chromium বা Brave খোলা আছে: এটি বন্ধ করলেই এর প্রোফাইল বদলে যাবে।",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "স্থানীয় নেটওয়ার্কে এই কম্পিউটারের কোনো IPv4 ঠিকানা নেই।",
   "sharing.nobody": "কেউ সংযুক্ত নেই।",
   "sharing.noneSet": "কিছু নেই",
-  "sharing.notInstalled": "CollinS সেশন lord-sessiond পরিচালনা করে না (docs/SESSIONS.md দেখুন): রিমোট ডেস্কটপ উপলব্ধ নয়।",
+  "sharing.notInstalled": "CollinS সেশন collins-sessiond পরিচালনা করে না (docs/SESSIONS.md দেখুন): রিমোট ডেস্কটপ উপলব্ধ নয়।",
   "sharing.onlyAdmins": "কেবল অ্যাডমিনিস্ট্রেটর",
   "sharing.onlyGroup": "কেবল গ্রুপটি",
   "sharing.openFrom": "নেটওয়ার্কের অন্য কম্পিউটার থেকে, ব্রাউজারে খুলুন:",

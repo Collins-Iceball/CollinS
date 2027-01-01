@@ -657,7 +657,7 @@
   "remote.groupFailed": "Nie udało się utworzyć grupy lordos-remote",
   "remote.listFull": "Lista jest pełna (64 wpisy)",
   "remote.listenFailed": "Pulpit zdalny nie mógł nasłuchiwać na porcie {port}",
-  "remote.needSessiond": "Pulpit zdalny wymaga usługi sesji CollinS (lord-sessiond)",
+  "remote.needSessiond": "Pulpit zdalny wymaga usługi sesji CollinS (collins-sessiond)",
   "remote.noSuchConnection": "To połączenie nie istnieje",
   "remote.notRunning": "Usługa pulpitu zdalnego nie działa",
   "settings.tooLarge": "Ustawienia są zbyt duże, aby je zapisać",

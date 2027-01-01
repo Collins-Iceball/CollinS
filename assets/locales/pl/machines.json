@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Może zapisywać tylko swoje dyski oraz odczytywać swoje oprogramowanie układowe i ISO.",
   "cfg.secNote.network": "Bez własnych gniazd: jej sieć przechodzi przez passt, który niczego nie nasłuchuje.",
   "cfg.secNote.limits": "Własna grupa cgroup: najwyżej {limit} pamięci i tyle CPU, ile jej vCPU.",
-  "cfg.secNote.display": "Osobny pomocnik w piaskownicy kopiuje obraz; lord-server nigdy nie widzi pamięci QEMU.",
+  "cfg.secNote.display": "Osobny pomocnik w piaskownicy kopiuje obraz; collins-server nigdy nie widzi pamięci QEMU.",
   "cfg.secNote.secrets": "Hasło roota podane przy tworzeniu jest przechowywane tylko jako skrót, do pierwszego poprawnego wyłączenia.",
   "cfg.save": "Zapisz",
   "cfg.saving": "Zapisywanie…",

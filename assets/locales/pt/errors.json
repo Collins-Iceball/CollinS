@@ -656,7 +656,7 @@
   "remote.groupFailed": "Não foi possível criar o grupo lordos-remote",
   "remote.listFull": "A lista está cheia (64 entradas)",
   "remote.listenFailed": "A área de trabalho remota não pôde escutar na porta {port}",
-  "remote.needSessiond": "A área de trabalho remota precisa do serviço de sessões do CollinS (lord-sessiond)",
+  "remote.needSessiond": "A área de trabalho remota precisa do serviço de sessões do CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Essa conexão não existe",
   "remote.notRunning": "O serviço de área de trabalho remota não está em execução",
   "settings.tooLarge": "As configurações são grandes demais para salvar",

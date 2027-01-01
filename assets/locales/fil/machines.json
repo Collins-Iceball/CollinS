@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Ang mga disk lang nito ang maaari nitong sulatan, at basahin ang firmware at ISO nito.",
   "cfg.secNote.network": "Walang sariling socket: dumadaan ang network nito sa passt, na walang pinakikinggan.",
   "cfg.secNote.limits": "Sariling cgroup: hanggang {limit} na memory at CPU na katumbas ng mga vCPU nito.",
-  "cfg.secNote.display": "Isang hiwalay na helper na naka-sandbox ang kumokopya ng larawan; hindi kailanman nakikita ng lord-server ang memory ng QEMU.",
+  "cfg.secNote.display": "Isang hiwalay na helper na naka-sandbox ang kumokopya ng larawan; hindi kailanman nakikita ng collins-server ang memory ng QEMU.",
   "cfg.secNote.secrets": "Ang root password na ibinigay sa paggawa ay itinatabi lang bilang hash, hanggang sa unang maayos na pag-shut down.",
   "cfg.save": "I-save",
   "cfg.saving": "Sine-save…",

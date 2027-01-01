@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server no té mòdul de xarxa.",
+  "unavailable": "collins-server no té mòdul de xarxa.",
   "unmanage": "Torna-la al sistema",
   "vpn.add": "Afegeix una VPN…",
   "vpn.addServer": "Afegeix un servidor",

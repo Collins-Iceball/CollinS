@@ -68,7 +68,7 @@
   "debian.notFound": "{name} paketi tapılmadı.",
   "debian.otherPackages": "Digər paketlər",
   "debian.results": "“{q}” üçün nəticələr",
-  "debian.unavailable": "Debian paket mühərriki bu lord-server qurulmasında mövcud deyil.",
+  "debian.unavailable": "Debian paket mühərriki bu collins-server qurulmasında mövcud deyil.",
   "debian.update": "Yeniləmələri yoxla",
   "discover.title": "Debian tətbiqləri",
   "done.installed": "Quraşdırıldı.",

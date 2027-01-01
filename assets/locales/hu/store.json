@@ -68,7 +68,7 @@
   "debian.notFound": "A(z) {name} csomag nem található.",
   "debian.otherPackages": "Egyéb csomagok",
   "debian.results": "Találatok erre: „{q}”",
-  "debian.unavailable": "A Debian csomagmotorja nem érhető el ebben a lord-server buildben.",
+  "debian.unavailable": "A Debian csomagmotorja nem érhető el ebben a collins-server buildben.",
   "debian.update": "Frissítések keresése",
   "discover.title": "Debian-alkalmazások",
   "done.installed": "Telepítve.",

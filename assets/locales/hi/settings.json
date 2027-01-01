@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "सिस्टम क्षेत्र",
   "admin.timezone": "समय क्षेत्र",
-  "admin.unavailable": "व्यवस्थापन सहायक नहीं चल रहा है: lord-server को sudo के साथ शुरू होना चाहिए और उपयोगकर्ता sudo समूह में होना चाहिए।",
+  "admin.unavailable": "व्यवस्थापन सहायक नहीं चल रहा है: collins-server को sudo के साथ शुरू होना चाहिए और उपयोगकर्ता sudo समूह में होना चाहिए।",
   "browserTabs.applyAll": "इन्हें बदलें",
   "browserTabs.chromiumOpen": "Chromium या Brave खुला है: इसे बंद करते ही इसकी प्रोफ़ाइलें बदल जाएँगी।",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "इस कंप्यूटर का स्थानीय नेटवर्क पर कोई IPv4 पता नहीं है।",
   "sharing.nobody": "कोई जुड़ा नहीं है।",
   "sharing.noneSet": "कोई नहीं",
-  "sharing.notInstalled": "CollinS सत्र lord-sessiond द्वारा प्रबंधित नहीं हैं (docs/SESSIONS.md देखें): रिमोट डेस्कटॉप उपलब्ध नहीं है।",
+  "sharing.notInstalled": "CollinS सत्र collins-sessiond द्वारा प्रबंधित नहीं हैं (docs/SESSIONS.md देखें): रिमोट डेस्कटॉप उपलब्ध नहीं है।",
   "sharing.onlyAdmins": "केवल व्यवस्थापक",
   "sharing.onlyGroup": "केवल समूह",
   "sharing.openFrom": "नेटवर्क पर दूसरे कंप्यूटर से, ब्राउज़र में खोलें:",

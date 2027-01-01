@@ -68,7 +68,7 @@
   "debian.notFound": "Paketas {name} nerastas.",
   "debian.otherPackages": "Kiti paketai",
   "debian.results": "Rezultatai pagal „{q}“",
-  "debian.unavailable": "Debian paketų variklis šioje lord-server versijoje nepasiekiamas.",
+  "debian.unavailable": "Debian paketų variklis šioje collins-server versijoje nepasiekiamas.",
   "debian.update": "Tikrinti, ar yra atnaujinimų",
   "discover.title": "Debian programos",
   "done.installed": "Įdiegta.",

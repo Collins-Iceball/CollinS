@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Poate scrie doar pe discurile sale și poate citi firmware-ul și ISO-ul său.",
   "cfg.secNote.network": "Fără socketuri proprii: rețeaua sa trece prin passt, care nu ascultă pe nimic.",
   "cfg.secNote.limits": "Propriul cgroup: cel mult {limit} de memorie și CPU cât vCPU-urile sale.",
-  "cfg.secNote.display": "Un asistent separat, în sandbox, copiază imaginea; lord-server nu vede niciodată memoria QEMU.",
+  "cfg.secNote.display": "Un asistent separat, în sandbox, copiază imaginea; collins-server nu vede niciodată memoria QEMU.",
   "cfg.secNote.secrets": "O parolă root dată la creare se păstrează doar ca hash, până la prima oprire curată.",
   "cfg.save": "Salvează",
   "cfg.saving": "Se salvează…",

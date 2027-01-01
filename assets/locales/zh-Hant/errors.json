@@ -655,7 +655,7 @@
   "remote.groupFailed": "無法建立 lordos-remote 群組",
   "remote.listFull": "清單已滿（64 個項目）",
   "remote.listenFailed": "遠端桌面無法在連接埠 {port} 上監聽",
-  "remote.needSessiond": "遠端桌面需要 CollinS 工作階段服務（lord-sessiond）",
+  "remote.needSessiond": "遠端桌面需要 CollinS 工作階段服務（collins-sessiond）",
   "remote.noSuchConnection": "該連線不存在",
   "remote.notRunning": "遠端桌面服務未在執行",
   "settings.tooLarge": "設定太大，無法儲存",

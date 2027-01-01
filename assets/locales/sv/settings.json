@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Systemregion",
   "admin.timezone": "Tidszon",
-  "admin.unavailable": "Administratörshjälpen körs inte: lord-server måste starta med sudo och användaren måste vara med i gruppen sudo.",
+  "admin.unavailable": "Administratörshjälpen körs inte: collins-server måste starta med sudo och användaren måste vara med i gruppen sudo.",
   "browserTabs.applyAll": "Ändra dem",
   "browserTabs.chromiumOpen": "Chromium eller Brave är öppet: profilerna ändras så snart du avslutar det.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Den här datorn har ingen IPv4-adress i det lokala nätverket.",
   "sharing.nobody": "Ingen är ansluten.",
   "sharing.noneSet": "Ingen",
-  "sharing.notInstalled": "CollinS-sessionerna hanteras inte av lord-sessiond (se docs/SESSIONS.md): fjärrskrivbord är inte tillgängligt.",
+  "sharing.notInstalled": "CollinS-sessionerna hanteras inte av collins-sessiond (se docs/SESSIONS.md): fjärrskrivbord är inte tillgängligt.",
   "sharing.onlyAdmins": "Bara administratörer",
   "sharing.onlyGroup": "Bara gruppen",
   "sharing.openFrom": "Från en annan dator i nätverket, öppna i en webbläsare:",

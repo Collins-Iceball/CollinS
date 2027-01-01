@@ -382,7 +382,7 @@
   "cfg.secNote.files": "자체 디스크에만 쓸 수 있고 펌웨어와 ISO만 읽을 수 있습니다.",
   "cfg.secNote.network": "자체 소켓이 없습니다. 네트워크는 아무것도 수신 대기하지 않는 passt를 거칩니다.",
   "cfg.secNote.limits": "자체 cgroup: 메모리는 최대 {limit}, CPU는 vCPU 수만큼.",
-  "cfg.secNote.display": "별도의 샌드박스 도우미가 화면을 복사합니다. lord-server는 QEMU의 메모리를 보지 않습니다.",
+  "cfg.secNote.display": "별도의 샌드박스 도우미가 화면을 복사합니다. collins-server는 QEMU의 메모리를 보지 않습니다.",
   "cfg.secNote.secrets": "만들 때 입력한 root 비밀번호는 첫 정상 종료 때까지 해시로만 보관됩니다.",
   "cfg.save": "저장",
   "cfg.saving": "저장 중…",

@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Yalnızca disklerine yazabilir, ürün yazılımını ve ISO’sunu okuyabilir.",
   "cfg.secNote.network": "Kendine ait soketi yok: ağı, hiçbir şeyi dinlemeyen passt üzerinden geçer.",
   "cfg.secNote.limits": "Kendi cgroup’u: en fazla {limit} bellek ve vCPU’ları kadar işlemci.",
-  "cfg.secNote.display": "Ayrı, yalıtılmış bir yardımcı görüntüyü kopyalar; lord-server QEMU’nun belleğini asla görmez.",
+  "cfg.secNote.display": "Ayrı, yalıtılmış bir yardımcı görüntüyü kopyalar; collins-server QEMU’nun belleğini asla görmez.",
   "cfg.secNote.secrets": "Oluşturma sırasında verilen bir root parolası, ilk düzgün kapanışa kadar yalnızca karma olarak saklanır.",
   "cfg.save": "Kaydet",
   "cfg.saving": "Kaydediliyor…",

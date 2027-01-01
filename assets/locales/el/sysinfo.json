@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} εμφανίστηκαν, {discarded} απορρίφθηκαν στα {hz} Hz, {fps} καρέ το δευτερόλεπτο",
   "checkNote.benchRenderer": "{renderer}, {ms} ms ανά καρέ",
   "checkNote.brokerOk": "{count} αιτήματα απορρίφθηκαν: διαδρομή έξω από τον φάκελό της, πρόχειρο, κλειδί ασφαλείας, αλληλογραφία",
-  "checkNote.cgroupsNotSession": "Αυτό το lord-server δεν βρίσκεται στο δέντρο μιας συνεδρίας CollinS (ξεκίνησε από τερματικό;)",
+  "checkNote.cgroupsNotSession": "Αυτό το collins-server δεν βρίσκεται στο δέντρο μιας συνεδρίας CollinS (ξεκίνησε από τερματικό;)",
   "checkNote.cgroupsOk": {
     "one": "Το δέντρο της συνεδρίας ανήκει στον root· {scopes} scope εφαρμογής τώρα",
     "other": "Το δέντρο της συνεδρίας ανήκει στον root· {scopes} scope εφαρμογών τώρα"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Ο πυρήνας δεν έχει Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: οι περιορισμένες εφαρμογές Linux χρειάζονται {min} και δεν θα ξεκινήσουν",
-  "checkNote.memoryNow": "Το lord-server χρησιμοποιεί τώρα {mb} MB (η μέτρηση σε αδράνεια έρχεται με το LordBench)",
+  "checkNote.memoryNow": "Το collins-server χρησιμοποιεί τώρα {mb} MB (η μέτρηση σε αδράνεια έρχεται με το LordBench)",
   "checkNote.netpermNoCgroupBpf": "Εκτελείται, αλλά ο πυρήνας δεν έχει cgroup BPF",
   "checkNote.netpermNoLsm": "Εκτελείται, αλλά χωρίς τη λειτουργική μονάδα ασφαλείας BPF: το Bluetooth δεν μπορεί να απαγορευτεί ανά εφαρμογή",
   "checkNote.netpermOff": "Το lord-netperm δεν εκτελείται: οι κανόνες δικτύου ανά εφαρμογή δεν εφαρμόζονται",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Δεν βρίσκεται σε δικό της scope εφαρμογής",
   "checkNote.scopeNoCap": "Δικό της scope, αλλά χωρίς όριο μνήμης",
   "checkNote.scopeOk": "Δικό της scope, με όριο μνήμης {mb} MB",
-  "checkNote.serverUserOk": "Το lord-server εκτελείται ως χρήστης {uid}",
-  "checkNote.serverUserRoot": "Το lord-server εκτελείται ως root",
+  "checkNote.serverUserOk": "Το collins-server εκτελείται ως χρήστης {uid}",
+  "checkNote.serverUserRoot": "Το collins-server εκτελείται ως root",
   "checkState.fail": "Απέτυχε",
   "checkState.info": "Πληροφορία",
   "checkState.pass": "Πέτυχε",

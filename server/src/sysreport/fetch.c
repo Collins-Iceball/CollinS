@@ -623,7 +623,7 @@ char *fetch_render(const SysReport *r, const FetchLive *l, FetchColor c) {
         n = add(ls, n, "Boot time", v);
     }
     if (l->server_rss_kb) {
-        snprintf(v, sizeof v, "%.1f MB (lord-server)", l->server_rss_kb / 1024.0);
+        snprintf(v, sizeof v, "%.1f MB (collins-server)", l->server_rss_kb / 1024.0);
         n = add(ls, n, "Server RAM", v);
     }
     /* what keeps apps in their place (docs/PRIVACY.md, docs/FIREWALL.md) */

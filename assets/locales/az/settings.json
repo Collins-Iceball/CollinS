@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Sistem regionu",
   "admin.timezone": "Saat qurşağı",
-  "admin.unavailable": "İdarəetmə köməkçisi işləmir: lord-server sudo ilə başlamalı və istifadəçi sudo qrupunda olmalıdır.",
+  "admin.unavailable": "İdarəetmə köməkçisi işləmir: collins-server sudo ilə başlamalı və istifadəçi sudo qrupunda olmalıdır.",
   "browserTabs.applyAll": "Onları dəyiş",
   "browserTabs.chromiumOpen": "Chromium və ya Brave açıqdır: ondan çıxan kimi profilləri dəyişəcək.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Bu kompüterin yerli şəbəkədə IPv4 ünvanı yoxdur.",
   "sharing.nobody": "Heç kim qoşulmayıb.",
   "sharing.noneSet": "Heç biri",
-  "sharing.notInstalled": "CollinS seansları lord-sessiond tərəfindən idarə olunmur (bax: docs/SESSIONS.md): uzaq iş masası mövcud deyil.",
+  "sharing.notInstalled": "CollinS seansları collins-sessiond tərəfindən idarə olunmur (bax: docs/SESSIONS.md): uzaq iş masası mövcud deyil.",
   "sharing.onlyAdmins": "Yalnız administratorlar",
   "sharing.onlyGroup": "Yalnız qrup",
   "sharing.openFrom": "Şəbəkədəki başqa kompüterdən brauzerdə açın:",

@@ -68,7 +68,7 @@
   "debian.notFound": "Το πακέτο {name} δεν βρέθηκε.",
   "debian.otherPackages": "Άλλα πακέτα",
   "debian.results": "Αποτελέσματα για «{q}»",
-  "debian.unavailable": "Η μηχανή πακέτων Debian δεν είναι διαθέσιμη σε αυτή την έκδοση του lord-server.",
+  "debian.unavailable": "Η μηχανή πακέτων Debian δεν είναι διαθέσιμη σε αυτή την έκδοση του collins-server.",
   "debian.update": "Έλεγχος για ενημερώσεις",
   "discover.title": "Εφαρμογές Debian",
   "done.installed": "Εγκαταστάθηκε.",

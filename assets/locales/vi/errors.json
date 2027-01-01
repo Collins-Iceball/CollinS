@@ -655,7 +655,7 @@
   "remote.groupFailed": "Không thể tạo nhóm lordos-remote",
   "remote.listFull": "Danh sách đã đầy (64 mục)",
   "remote.listenFailed": "Màn hình từ xa không thể lắng nghe trên cổng {port}",
-  "remote.needSessiond": "Màn hình từ xa cần dịch vụ phiên CollinS (lord-sessiond)",
+  "remote.needSessiond": "Màn hình từ xa cần dịch vụ phiên CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Kết nối đó không tồn tại",
   "remote.notRunning": "Dịch vụ màn hình từ xa không chạy",
   "settings.tooLarge": "Cài đặt quá lớn để lưu",

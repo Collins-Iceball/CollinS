@@ -68,7 +68,7 @@
   "debian.notFound": "未找到软件包 {name}。",
   "debian.otherPackages": "其他软件包",
   "debian.results": "“{q}”的结果",
-  "debian.unavailable": "此 lord-server 版本中没有 Debian 软件包引擎。",
+  "debian.unavailable": "此 collins-server 版本中没有 Debian 软件包引擎。",
   "debian.update": "检查更新",
   "discover.title": "Debian 应用",
   "done.installed": "已安装。",

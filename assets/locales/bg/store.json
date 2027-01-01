@@ -68,7 +68,7 @@
   "debian.notFound": "Пакетът {name} не беше намерен.",
   "debian.otherPackages": "Други пакети",
   "debian.results": "Резултати за „{q}“",
-  "debian.unavailable": "Пакетният механизъм на Debian не е наличен в тази компилация на lord-server.",
+  "debian.unavailable": "Пакетният механизъм на Debian не е наличен в тази компилация на collins-server.",
   "debian.update": "Провери за актуализации",
   "discover.title": "Приложения от Debian",
   "done.installed": "Инсталирано.",

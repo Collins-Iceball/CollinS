@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} gösterildi, {discarded} atıldı; {hz} Hz’de saniyede {fps} kare",
   "checkNote.benchRenderer": "{renderer}, kare başına {ms} ms",
   "checkNote.brokerOk": "{count} istek reddedildi: klasörü dışında bir yol, pano, güvenlik anahtarı, posta",
-  "checkNote.cgroupsNotSession": "Bu lord-server bir CollinS oturumunun ağacında değil (bir terminalden mi başlatıldı?)",
+  "checkNote.cgroupsNotSession": "Bu collins-server bir CollinS oturumunun ağacında değil (bir terminalden mi başlatıldı?)",
   "checkNote.cgroupsOk": {
     "one": "Oturumun ağacı root’a ait; şu an {scopes} uygulama kapsamı",
     "other": "Oturumun ağacı root’a ait; şu an {scopes} uygulama kapsamı"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Çekirdekte Landlock yok",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: kısıtlı Linux uygulamaları {min} gerektirir ve başlamaz",
-  "checkNote.memoryNow": "lord-server şu an {mb} MB kullanıyor (boştaki ölçüm LordBench ile gelir)",
+  "checkNote.memoryNow": "collins-server şu an {mb} MB kullanıyor (boştaki ölçüm LordBench ile gelir)",
   "checkNote.netpermNoCgroupBpf": "Çalışıyor, ama çekirdekte cgroup BPF yok",
   "checkNote.netpermNoLsm": "Çalışıyor, ama BPF güvenlik modülü olmadan: Bluetooth uygulama başına reddedilemez",
   "checkNote.netpermOff": "lord-netperm çalışmıyor: uygulama başına ağ kuralları uygulanmıyor",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Kendine ait bir uygulama kapsamında değil",
   "checkNote.scopeNoCap": "Kendi kapsamı var, ama bellek sınırı yok",
   "checkNote.scopeOk": "Kendi kapsamı var, bellek {mb} MB ile sınırlı",
-  "checkNote.serverUserOk": "lord-server {uid} kullanıcısı olarak çalışıyor",
-  "checkNote.serverUserRoot": "lord-server root olarak çalışıyor",
+  "checkNote.serverUserOk": "collins-server {uid} kullanıcısı olarak çalışıyor",
+  "checkNote.serverUserRoot": "collins-server root olarak çalışıyor",
   "checkState.fail": "Başarısız",
   "checkState.info": "Bilgi",
   "checkState.pass": "Geçti",

@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Järjestelmän alue",
   "admin.timezone": "Aikavyöhyke",
-  "admin.unavailable": "Ylläpitoapuri ei ole käynnissä: lord-serverin täytyy käynnistyä sudolla, ja käyttäjän täytyy kuulua sudo-ryhmään.",
+  "admin.unavailable": "Ylläpitoapuri ei ole käynnissä: collins-serverin täytyy käynnistyä sudolla, ja käyttäjän täytyy kuulua sudo-ryhmään.",
   "browserTabs.applyAll": "Muuta ne",
   "browserTabs.chromiumOpen": "Chromium tai Brave on auki: sen profiilit muuttuvat heti, kun suljet sen.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Tällä tietokoneella ei ole IPv4-osoitetta lähiverkossa.",
   "sharing.nobody": "Kukaan ei ole yhdistettynä.",
   "sharing.noneSet": "Ei mitään",
-  "sharing.notInstalled": "lord-sessiond ei hallitse CollinS-istuntoja (katso docs/SESSIONS.md): etätyöpöytä ei ole käytettävissä.",
+  "sharing.notInstalled": "collins-sessiond ei hallitse CollinS-istuntoja (katso docs/SESSIONS.md): etätyöpöytä ei ole käytettävissä.",
   "sharing.onlyAdmins": "Vain ylläpitäjät",
   "sharing.onlyGroup": "Vain ryhmä",
   "sharing.openFrom": "Avaa toisella verkon tietokoneella selaimessa:",

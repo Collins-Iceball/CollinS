@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Región del sistema",
   "admin.timezone": "Zona horaria",
-  "admin.unavailable": "El ayudante de administración no está activo: lord-server tiene que arrancar con sudo y el usuario estar en el grupo sudo.",
+  "admin.unavailable": "El ayudante de administración no está activo: collins-server tiene que arrancar con sudo y el usuario estar en el grupo sudo.",
   "browserTabs.applyAll": "Cambiarlos",
   "browserTabs.chromiumOpen": "Chromium o Brave está abierto: sus perfiles cambian en cuanto lo cierres.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Este equipo no tiene una dirección IPv4 en la red local.",
   "sharing.nobody": "Nadie está conectado.",
   "sharing.noneSet": "Ninguno",
-  "sharing.notInstalled": "Las sesiones de CollinS no las maneja lord-sessiond (ver docs/SESSIONS.md): el escritorio remoto no está disponible.",
+  "sharing.notInstalled": "Las sesiones de CollinS no las maneja collins-sessiond (ver docs/SESSIONS.md): el escritorio remoto no está disponible.",
   "sharing.onlyAdmins": "Solo administradores",
   "sharing.onlyGroup": "Solo el grupo",
   "sharing.openFrom": "Desde otra computadora de la red, abrí en el navegador:",

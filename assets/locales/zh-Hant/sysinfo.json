@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "顯示 {shown} 個，捨棄 {discarded} 個，{hz} Hz，每秒 {fps} 個畫面",
   "checkNote.benchRenderer": "{renderer}，每個畫面 {ms} 毫秒",
   "checkNote.brokerOk": "已拒絕 {count} 個請求：其資料夾以外的路徑、剪貼簿、安全金鑰、郵件",
-  "checkNote.cgroupsNotSession": "此 lord-server 不在 CollinS 工作階段的樹狀結構中（是從終端機啟動的嗎？）",
+  "checkNote.cgroupsNotSession": "此 collins-server 不在 CollinS 工作階段的樹狀結構中（是從終端機啟動的嗎？）",
   "checkNote.cgroupsOk": {
     "other": "工作階段的樹狀結構屬於 root；目前有 {scopes} 個 App 範圍"
   },
@@ -67,7 +67,7 @@
   "checkNote.landlockNone": "核心沒有 Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}：受限的 Linux App 需要 {min}，因此無法啟動",
-  "checkNote.memoryNow": "lord-server 目前使用 {mb} MB（閒置時的測量值會由 LordBench 提供）",
+  "checkNote.memoryNow": "collins-server 目前使用 {mb} MB（閒置時的測量值會由 LordBench 提供）",
   "checkNote.netpermNoCgroupBpf": "正在執行，但核心沒有 cgroup BPF",
   "checkNote.netpermNoLsm": "正在執行，但沒有 BPF 安全模組：無法針對個別 App 拒絕藍牙",
   "checkNote.netpermOff": "lord-netperm 未執行：未套用個別 App 的網路規則",
@@ -83,8 +83,8 @@
   "checkNote.scopeMissing": "它不在自己的 App 範圍中",
   "checkNote.scopeNoCap": "擁有自己的範圍，但沒有記憶體上限",
   "checkNote.scopeOk": "擁有自己的範圍，記憶體上限為 {mb} MB",
-  "checkNote.serverUserOk": "lord-server 以使用者 {uid} 身分執行",
-  "checkNote.serverUserRoot": "lord-server 以 root 身分執行",
+  "checkNote.serverUserOk": "collins-server 以使用者 {uid} 身分執行",
+  "checkNote.serverUserRoot": "collins-server 以 root 身分執行",
   "checkState.fail": "失敗",
   "checkState.info": "資訊",
   "checkState.pass": "通過",

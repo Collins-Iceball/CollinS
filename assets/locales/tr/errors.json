@@ -656,7 +656,7 @@
   "remote.groupFailed": "lordos-remote grubu oluşturulamadı",
   "remote.listFull": "Liste dolu (64 girdi)",
   "remote.listenFailed": "Uzak masaüstü {port} bağlantı noktasında dinleyemedi",
-  "remote.needSessiond": "Uzak masaüstü, CollinS oturum hizmetini (lord-sessiond) gerektirir",
+  "remote.needSessiond": "Uzak masaüstü, CollinS oturum hizmetini (collins-sessiond) gerektirir",
   "remote.noSuchConnection": "Bu bağlantı yok",
   "remote.notRunning": "Uzak masaüstü hizmeti çalışmıyor",
   "settings.tooLarge": "Ayarlar kaydedilemeyecek kadar büyük",

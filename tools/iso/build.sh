@@ -222,6 +222,10 @@ install -D -m 644 tools/iso/rootfs/etc/wireplumber/wireplumber.conf.d/lordos-vol
 install -D -m 644 tools/iso/rootfs/etc/polkit-1/rules.d/49-collins-udisks-mount.rules "$CH/etc/polkit-1/rules.d/49-collins-udisks-mount.rules"
 install -D -m 644 tools/iso/rootfs/etc/xdg/mimeapps.list "$CH/etc/xdg/mimeapps.list"
 install -D -m 644 tools/iso/rootfs/etc/skel/.config/fetch/logo.txt "$CH/etc/skel/.config/fetch/logo.txt"
+if [ -n "${FETCH_DIR:-}" ]; then      # the fetch program itself, built by tools/build-collins.sh
+    install -D -m 755 "$FETCH_DIR/fetch" "$CH/usr/local/bin/fetch"
+    install -D -m 644 "$FETCH_DIR/LICENSE" "$CH/usr/share/doc/fetch/copyright"
+fi
 install -D -m 644 tools/iso/rootfs/etc/modules-load.d/collins-fuse.conf "$CH/etc/modules-load.d/collins-fuse.conf"
 install -D -m 755 tools/iso/rootfs/usr/local/bin/phone "$CH/usr/local/bin/phone"
 # a phone (USB "File transfer") is mounted by itself when plugged in: Files lists it under /media/<user>/Phone

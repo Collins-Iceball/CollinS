@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} näytetty, {discarded} hylätty taajuudella {hz} Hz, {fps} kehystä sekunnissa",
   "checkNote.benchRenderer": "{renderer}, {ms} ms kehystä kohden",
   "checkNote.brokerOk": "{count} pyyntöä hylätty: polku oman kansion ulkopuolella, leikepöytä, suojausavain, sähköposti",
-  "checkNote.cgroupsNotSession": "Tämä lord-server ei ole CollinS-istunnon puussa (käynnistetty päätteestä?)",
+  "checkNote.cgroupsNotSession": "Tämä collins-server ei ole CollinS-istunnon puussa (käynnistetty päätteestä?)",
   "checkNote.cgroupsOk": {
     "one": "Istunnon puu kuuluu rootille; nyt {scopes} sovellusalue",
     "other": "Istunnon puu kuuluu rootille; nyt {scopes} sovellusaluetta"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Ytimessä ei ole Landlockia",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: rajoitetut Linux-sovellukset tarvitsevat version {min} eivätkä käynnisty",
-  "checkNote.memoryNow": "lord-server käyttää nyt {mb} Mt (joutokäynnin mittaus tulee LordBenchin mukana)",
+  "checkNote.memoryNow": "collins-server käyttää nyt {mb} Mt (joutokäynnin mittaus tulee LordBenchin mukana)",
   "checkNote.netpermNoCgroupBpf": "Käynnissä, mutta ytimessä ei ole cgroup BPF:ää",
   "checkNote.netpermNoLsm": "Käynnissä, mutta ilman BPF-tietoturvamoduulia: Bluetoothia ei voi estää sovelluskohtaisesti",
   "checkNote.netpermOff": "lord-netperm ei ole käynnissä: sovelluskohtaisia verkkosääntöjä ei sovelleta",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Se ei ole omalla sovellusalueellaan",
   "checkNote.scopeNoCap": "Oma alue, mutta ilman muistirajaa",
   "checkNote.scopeOk": "Oma alue, muistiraja {mb} Mt",
-  "checkNote.serverUserOk": "lord-server toimii käyttäjänä {uid}",
-  "checkNote.serverUserRoot": "lord-server toimii rootina",
+  "checkNote.serverUserOk": "collins-server toimii käyttäjänä {uid}",
+  "checkNote.serverUserRoot": "collins-server toimii rootina",
   "checkState.fail": "Epäonnistui",
   "checkState.info": "Tietoa",
   "checkState.pass": "Läpäisty",

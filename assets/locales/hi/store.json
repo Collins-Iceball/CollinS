@@ -68,7 +68,7 @@
   "debian.notFound": "पैकेज {name} नहीं मिला।",
   "debian.otherPackages": "अन्य पैकेज",
   "debian.results": "“{q}” के परिणाम",
-  "debian.unavailable": "इस lord-server बिल्ड में Debian पैकेज इंजन उपलब्ध नहीं है।",
+  "debian.unavailable": "इस collins-server बिल्ड में Debian पैकेज इंजन उपलब्ध नहीं है।",
   "debian.update": "अपडेट की जाँच करें",
   "discover.title": "Debian ऐप्स",
   "done.installed": "इंस्टॉल हो गया।",

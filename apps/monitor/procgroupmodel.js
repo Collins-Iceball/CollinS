@@ -421,14 +421,14 @@ export const isLordOSPackage = (pkg) => pkg === 'lordos' || /^lordos-[a-z0-9.+-]
 // The package folder of the installed .lpk apps (server/src/sec/pkgapp.h PKGAPP_ROOT): root-owned, checked at load.
 export const LPK_APPS_ROOT = '/usr/lib/collins-apps/';
 const LPK_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
-// Whether exe may be the process of the isolated app <id>: the lordos package's lord-server (facts.owner says so, from
+// Whether exe may be the process of the isolated app <id>: the lordos package's collins-server (facts.owner says so, from
 // dpkg's root-owned database; the name alone proves nothing), or a file inside the app's own package folder (its
 // companion). undefined while the owner isn't known yet. A process of the same person can name its scope after an app,
 // never replace these root-owned files.
 export function lordosAppExe(exe, id, facts = {}) {
   if (!exe || !LPK_ID.test(id) || id.includes('..')) return false;
   if (exe.startsWith(`${LPK_APPS_ROOT}${id}/`) && !exe.includes('/../') && !exe.includes('/./')) return true;
-  if (!/\/lord-server$/.test(exe)) return false;
+  if (!/\/(collins|lord)-server$/.test(exe)) return false;
   const pkg = facts.owner?.(exe);
   return pkg === undefined || pkg === null ? undefined : pkg === 'lordos';
 }

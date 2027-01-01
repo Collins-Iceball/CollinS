@@ -657,7 +657,7 @@
   "remote.groupFailed": "Nepavyko sukurti grupės lordos-remote",
   "remote.listFull": "Sąrašas pilnas (64 įrašai)",
   "remote.listenFailed": "Nuotolinis darbalaukis negalėjo klausytis prievado {port}",
-  "remote.needSessiond": "Nuotoliniam darbalaukiui reikia CollinS seansų tarnybos (lord-sessiond)",
+  "remote.needSessiond": "Nuotoliniam darbalaukiui reikia CollinS seansų tarnybos (collins-sessiond)",
   "remote.noSuchConnection": "Tokio ryšio nėra",
   "remote.notRunning": "Nuotolinio darbalaukio tarnyba neveikia",
   "settings.tooLarge": "Nustatymai per dideli, kad būtų įrašyti",

@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Region systemu",
   "admin.timezone": "Strefa czasowa",
-  "admin.unavailable": "Pomocnik administracyjny nie działa: lord-server musi być uruchomiony przez sudo, a użytkownik musi należeć do grupy sudo.",
+  "admin.unavailable": "Pomocnik administracyjny nie działa: collins-server musi być uruchomiony przez sudo, a użytkownik musi należeć do grupy sudo.",
   "browserTabs.applyAll": "Zmień je",
   "browserTabs.chromiumOpen": "Chromium lub Brave jest otwarty: jego profile zmienią się, gdy go zamkniesz.",
   "browserTabs.failed": {
@@ -298,7 +298,7 @@
   "sharing.noLan": "Ten komputer nie ma adresu IPv4 w sieci lokalnej.",
   "sharing.nobody": "Nikt nie jest połączony.",
   "sharing.noneSet": "Brak",
-  "sharing.notInstalled": "Sesje CollinS nie są zarządzane przez lord-sessiond (zob. docs/SESSIONS.md): zdalny pulpit jest niedostępny.",
+  "sharing.notInstalled": "Sesje CollinS nie są zarządzane przez collins-sessiond (zob. docs/SESSIONS.md): zdalny pulpit jest niedostępny.",
   "sharing.onlyAdmins": "Tylko administratorzy",
   "sharing.onlyGroup": "Tylko grupa",
   "sharing.openFrom": "Na innym komputerze w sieci otwórz w przeglądarce:",

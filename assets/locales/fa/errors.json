@@ -656,7 +656,7 @@
   "remote.groupFailed": "گروه lordos-remote ساخته نشد",
   "remote.listFull": "فهرست پر است (۶۴ مدخل)",
   "remote.listenFailed": "میزکار راه دور نتوانست روی درگاه {port} گوش دهد",
-  "remote.needSessiond": "میزکار راه دور به سرویس نشست CollinS (lord-sessiond) نیاز دارد",
+  "remote.needSessiond": "میزکار راه دور به سرویس نشست CollinS (collins-sessiond) نیاز دارد",
   "remote.noSuchConnection": "آن اتصال وجود ندارد",
   "remote.notRunning": "سرویس میزکار راه دور در حال اجرا نیست",
   "settings.tooLarge": "تنظیمات برای ذخیره بیش از حد بزرگ است",

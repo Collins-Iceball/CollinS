@@ -68,7 +68,7 @@
   "debian.notFound": "Pachetul {name} nu a fost găsit.",
   "debian.otherPackages": "Alte pachete",
   "debian.results": "Rezultate pentru „{q}”",
-  "debian.unavailable": "Motorul de pachete Debian nu este disponibil în această versiune a lord-server.",
+  "debian.unavailable": "Motorul de pachete Debian nu este disponibil în această versiune a collins-server.",
   "debian.update": "Caută actualizări",
   "discover.title": "Aplicații Debian",
   "done.installed": "Instalat.",

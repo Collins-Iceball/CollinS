@@ -68,7 +68,7 @@
   "debian.notFound": "پیکیج {name} نہیں ملا۔",
   "debian.otherPackages": "دوسرے پیکیجز",
   "debian.results": "“{q}” کے نتائج",
-  "debian.unavailable": "Debian پیکیج انجن lord-server کے اس بلڈ میں دستیاب نہیں۔",
+  "debian.unavailable": "Debian پیکیج انجن collins-server کے اس بلڈ میں دستیاب نہیں۔",
   "debian.update": "اپ ڈیٹس دیکھیں",
   "discover.title": "Debian ایپس",
   "done.installed": "انسٹال ہو گئی۔",

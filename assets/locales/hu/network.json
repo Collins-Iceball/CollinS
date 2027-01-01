@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "A lord-server nem tartalmaz hálózati modult.",
+  "unavailable": "A collins-server nem tartalmaz hálózati modult.",
   "unmanage": "Visszaadás a rendszernek",
   "vpn.add": "VPN hozzáadása…",
   "vpn.addServer": "Szerver hozzáadása",

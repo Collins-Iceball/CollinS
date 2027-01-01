@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Se voi kirjoittaa vain levyilleen ja lukea laiteohjelmistoaan ja ISO-tiedostoaan.",
   "cfg.secNote.network": "Ei omia pistokkeita: sen verkko kulkee passtin kautta, joka ei kuuntele mitään.",
   "cfg.secNote.limits": "Oma cgroup: enintään {limit} muistia ja vCPU-määränsä verran suoritinaikaa.",
-  "cfg.secNote.display": "Erillinen eristetty apuohjelma kopioi kuvan; lord-server ei koskaan näe QEMU:n muistia.",
+  "cfg.secNote.display": "Erillinen eristetty apuohjelma kopioi kuvan; collins-server ei koskaan näe QEMU:n muistia.",
   "cfg.secNote.secrets": "Luonnin yhteydessä annettu root-salasana säilytetään vain tiivisteenä ensimmäiseen siistiin sammutukseen asti.",
   "cfg.save": "Tallenna",
   "cfg.saving": "Tallennetaan…",

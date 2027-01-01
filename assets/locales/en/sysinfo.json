@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} shown, {discarded} discarded at {hz} Hz, {fps} frames a second",
   "checkNote.benchRenderer": "{renderer}, {ms} ms a frame",
   "checkNote.brokerOk": "{count} requests refused: a path outside its folder, the clipboard, the security key, mail",
-  "checkNote.cgroupsNotSession": "This lord-server isn't in a CollinS session's tree (started from a terminal?)",
+  "checkNote.cgroupsNotSession": "This collins-server isn't in a CollinS session's tree (started from a terminal?)",
   "checkNote.cgroupsOk": {
     "one": "The session's tree is root's; {scopes} app scope now",
     "other": "The session's tree is root's; {scopes} app scopes now"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "The kernel has no Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: restricted Linux apps need {min} and won't start",
-  "checkNote.memoryNow": "lord-server uses {mb} MB now (the idle measurement comes with LordBench)",
+  "checkNote.memoryNow": "collins-server uses {mb} MB now (the idle measurement comes with LordBench)",
   "checkNote.netpermNoCgroupBpf": "Running, but the kernel has no cgroup BPF",
   "checkNote.netpermNoLsm": "Running, but without the BPF security module: Bluetooth can't be denied per app",
   "checkNote.netpermOff": "lord-netperm isn't running: per-app network rules aren't applied",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "It isn't in an app scope of its own",
   "checkNote.scopeNoCap": "Its own scope, but without a memory cap",
   "checkNote.scopeOk": "Its own scope, memory capped at {mb} MB",
-  "checkNote.serverUserOk": "lord-server runs as user {uid}",
-  "checkNote.serverUserRoot": "lord-server runs as root",
+  "checkNote.serverUserOk": "collins-server runs as user {uid}",
+  "checkNote.serverUserRoot": "collins-server runs as root",
   "checkState.fail": "Failed",
   "checkState.info": "Information",
   "checkState.pass": "Passed",

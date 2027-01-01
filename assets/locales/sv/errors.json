@@ -656,7 +656,7 @@
   "remote.groupFailed": "Kunde inte skapa gruppen lordos-remote",
   "remote.listFull": "Listan är full (64 poster)",
   "remote.listenFailed": "Fjärrskrivbordet kunde inte lyssna på port {port}",
-  "remote.needSessiond": "Fjärrskrivbord kräver CollinS sessionstjänst (lord-sessiond)",
+  "remote.needSessiond": "Fjärrskrivbord kräver CollinS sessionstjänst (collins-sessiond)",
   "remote.noSuchConnection": "Den anslutningen finns inte",
   "remote.notRunning": "Tjänsten för fjärrskrivbord körs inte",
   "settings.tooLarge": "Inställningarna är för stora för att sparas",

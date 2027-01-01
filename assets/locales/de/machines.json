@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Sie darf nur ihre Datenträger schreiben und ihre Firmware und ISO lesen.",
   "cfg.secNote.network": "Keine eigenen Sockets: Ihr Netzwerk läuft über passt, das auf nichts lauscht.",
   "cfg.secNote.limits": "Eine eigene cgroup: höchstens {limit} Arbeitsspeicher und so viel CPU, wie ihre vCPUs ausmachen.",
-  "cfg.secNote.display": "Ein separates Hilfsprogramm in einer Sandbox kopiert das Bild; lord-server sieht den Arbeitsspeicher von QEMU nie.",
+  "cfg.secNote.display": "Ein separates Hilfsprogramm in einer Sandbox kopiert das Bild; collins-server sieht den Arbeitsspeicher von QEMU nie.",
   "cfg.secNote.secrets": "Ein beim Erstellen angegebenes root-Passwort wird nur als Hash aufbewahrt, bis zum ersten sauberen Herunterfahren.",
   "cfg.save": "Speichern",
   "cfg.saving": "Wird gespeichert …",

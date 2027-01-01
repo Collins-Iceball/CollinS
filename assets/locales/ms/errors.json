@@ -655,7 +655,7 @@
   "remote.groupFailed": "Tidak dapat mencipta kumpulan lordos-remote",
   "remote.listFull": "Senarai penuh (64 entri)",
   "remote.listenFailed": "Desktop jauh tidak dapat mendengar pada port {port}",
-  "remote.needSessiond": "Desktop jauh memerlukan perkhidmatan sesi CollinS (lord-sessiond)",
+  "remote.needSessiond": "Desktop jauh memerlukan perkhidmatan sesi CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Sambungan itu tidak wujud",
   "remote.notRunning": "Perkhidmatan desktop jauh tidak berjalan",
   "settings.tooLarge": "Tetapan terlalu besar untuk disimpan",

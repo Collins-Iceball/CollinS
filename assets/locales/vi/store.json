@@ -68,7 +68,7 @@
   "debian.notFound": "Không tìm thấy gói {name}.",
   "debian.otherPackages": "Các gói khác",
   "debian.results": "Kết quả cho “{q}”",
-  "debian.unavailable": "Trình quản lý gói Debian không có trong bản dựng lord-server này.",
+  "debian.unavailable": "Trình quản lý gói Debian không có trong bản dựng collins-server này.",
   "debian.update": "Kiểm tra cập nhật",
   "discover.title": "Ứng dụng Debian",
   "done.installed": "Đã cài.",

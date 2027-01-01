@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server-də şəbəkə modulu yoxdur.",
+  "unavailable": "collins-server-də şəbəkə modulu yoxdur.",
   "unmanage": "Sistemə qaytar",
   "vpn.add": "VPN əlavə et…",
   "vpn.addServer": "Server əlavə et",

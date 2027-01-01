@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Inaweza kuandika diski zake tu, na kusoma programu dhibiti yake na ISO.",
   "cfg.secNote.network": "Haina soketi zake yenyewe: mtandao wake hupitia passt, ambayo haisikilizi chochote.",
   "cfg.secNote.limits": "cgroup yake yenyewe: si zaidi ya {limit} ya kumbukumbu na CPU sawa na vCPU zake.",
-  "cfg.secNote.display": "Msaidizi tofauti ulio kwenye sandbox hunakili picha; lord-server haioni kamwe kumbukumbu ya QEMU.",
+  "cfg.secNote.display": "Msaidizi tofauti ulio kwenye sandbox hunakili picha; collins-server haioni kamwe kumbukumbu ya QEMU.",
   "cfg.secNote.secrets": "Nenosiri la root lililotolewa wakati wa kuunda huhifadhiwa kama hashi tu, hadi uzimaji wa kwanza ulio safi.",
   "cfg.save": "Hifadhi",
   "cfg.saving": "Inahifadhi…",

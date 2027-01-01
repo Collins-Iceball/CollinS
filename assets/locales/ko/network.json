@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server에 네트워크 모듈이 없습니다.",
+  "unavailable": "collins-server에 네트워크 모듈이 없습니다.",
   "unmanage": "시스템에 돌려주기",
   "vpn.add": "VPN 추가…",
   "vpn.addServer": "서버 추가",

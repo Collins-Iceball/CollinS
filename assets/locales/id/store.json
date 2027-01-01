@@ -68,7 +68,7 @@
   "debian.notFound": "Paket {name} tidak ditemukan.",
   "debian.otherPackages": "Paket lain",
   "debian.results": "Hasil untuk “{q}”",
-  "debian.unavailable": "Mesin paket Debian tidak tersedia di build lord-server ini.",
+  "debian.unavailable": "Mesin paket Debian tidak tersedia di build collins-server ini.",
   "debian.update": "Periksa pembaruan",
   "discover.title": "Aplikasi Debian",
   "done.installed": "Terinstal.",

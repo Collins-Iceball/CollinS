@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown}টি দেখানো, {discarded}টি বাতিল {hz} Hz-এ, সেকেন্ডে {fps} ফ্রেম",
   "checkNote.benchRenderer": "{renderer}, প্রতি ফ্রেমে {ms} ms",
   "checkNote.brokerOk": "{count}টি অনুরোধ প্রত্যাখ্যাত: নিজের ফোল্ডারের বাইরের পাথ, ক্লিপবোর্ড, নিরাপত্তা কী, মেইল",
-  "checkNote.cgroupsNotSession": "এই lord-server কোনো CollinS সেশনের ট্রিতে নেই (টার্মিনাল থেকে চালু করা?)",
+  "checkNote.cgroupsNotSession": "এই collins-server কোনো CollinS সেশনের ট্রিতে নেই (টার্মিনাল থেকে চালু করা?)",
   "checkNote.cgroupsOk": {
     "one": "সেশনের ট্রি root-এর; এখন {scopes}টি অ্যাপ স্কোপ",
     "other": "সেশনের ট্রি root-এর; এখন {scopes}টি অ্যাপ স্কোপ"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "কার্নেলে Landlock নেই",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: সীমাবদ্ধ Linux অ্যাপের {min} দরকার এবং সেগুলো চালু হবে না",
-  "checkNote.memoryNow": "lord-server এখন {mb} MB ব্যবহার করছে (নিষ্ক্রিয় অবস্থার পরিমাপ LordBench-এর সঙ্গে আসে)",
+  "checkNote.memoryNow": "collins-server এখন {mb} MB ব্যবহার করছে (নিষ্ক্রিয় অবস্থার পরিমাপ LordBench-এর সঙ্গে আসে)",
   "checkNote.netpermNoCgroupBpf": "চলছে, কিন্তু কার্নেলে cgroup BPF নেই",
   "checkNote.netpermNoLsm": "চলছে, কিন্তু BPF নিরাপত্তা মডিউল ছাড়া: প্রতি অ্যাপে ব্লুটুথ নিষেধ করা যায় না",
   "checkNote.netpermOff": "lord-netperm চলছে না: প্রতি-অ্যাপ নেটওয়ার্ক নিয়ম প্রয়োগ হচ্ছে না",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "এটি নিজস্ব কোনো অ্যাপ স্কোপে নেই",
   "checkNote.scopeNoCap": "নিজস্ব স্কোপ, কিন্তু মেমরির সীমা ছাড়া",
   "checkNote.scopeOk": "নিজস্ব স্কোপ, মেমরির সীমা {mb} MB",
-  "checkNote.serverUserOk": "lord-server ব্যবহারকারী {uid} হিসেবে চলে",
-  "checkNote.serverUserRoot": "lord-server root হিসেবে চলে",
+  "checkNote.serverUserOk": "collins-server ব্যবহারকারী {uid} হিসেবে চলে",
+  "checkNote.serverUserRoot": "collins-server root হিসেবে চলে",
   "checkState.fail": "ব্যর্থ",
   "checkState.info": "তথ্য",
   "checkState.pass": "সফল",

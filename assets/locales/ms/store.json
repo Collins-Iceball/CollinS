@@ -68,7 +68,7 @@
   "debian.notFound": "Pakej {name} tidak ditemui.",
   "debian.otherPackages": "Pakej lain",
   "debian.results": "Hasil untuk “{q}”",
-  "debian.unavailable": "Enjin pakej Debian tidak tersedia dalam binaan lord-server ini.",
+  "debian.unavailable": "Enjin pakej Debian tidak tersedia dalam binaan collins-server ini.",
   "debian.update": "Semak kemas kini",
   "discover.title": "Apl Debian",
   "done.installed": "Dipasang.",

@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Ji gali rašyti tik į savo diskus ir skaityti savo programinę aparatinę įrangą bei ISO.",
   "cfg.secNote.network": "Jokių savų lizdų: jos tinklas eina per passt, kuris nieko nesiklauso.",
   "cfg.secNote.limits": "Atskira cgroup: daugiausia {limit} atminties ir tiek procesoriaus, kiek jos vCPU.",
-  "cfg.secNote.display": "Vaizdą kopijuoja atskira pagalbinė programa smėlio dėžėje; lord-server niekada nemato QEMU atminties.",
+  "cfg.secNote.display": "Vaizdą kopijuoja atskira pagalbinė programa smėlio dėžėje; collins-server niekada nemato QEMU atminties.",
   "cfg.secNote.secrets": "Kuriant nurodytas root slaptažodis saugomas tik kaip maiša, iki pirmojo tvarkingo išjungimo.",
   "cfg.save": "Įrašyti",
   "cfg.saving": "Įrašoma…",

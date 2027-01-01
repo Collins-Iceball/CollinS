@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Rantau sistem",
   "admin.timezone": "Zon waktu",
-  "admin.unavailable": "Pembantu pentadbir tidak berjalan: lord-server mesti dimulakan dengan sudo dan pengguna mesti berada dalam kumpulan sudo.",
+  "admin.unavailable": "Pembantu pentadbir tidak berjalan: collins-server mesti dimulakan dengan sudo dan pengguna mesti berada dalam kumpulan sudo.",
   "browserTabs.applyAll": "Tukarkannya",
   "browserTabs.chromiumOpen": "Chromium atau Brave sedang dibuka: profilnya berubah sebaik sahaja anda menutupnya.",
   "browserTabs.failed": {
@@ -286,7 +286,7 @@
   "sharing.noLan": "Komputer ini tiada alamat IPv4 pada rangkaian setempat.",
   "sharing.nobody": "Tiada sesiapa yang disambungkan.",
   "sharing.noneSet": "Tiada",
-  "sharing.notInstalled": "Sesi CollinS tidak diurus oleh lord-sessiond (lihat docs/SESSIONS.md): desktop jauh tidak tersedia.",
+  "sharing.notInstalled": "Sesi CollinS tidak diurus oleh collins-sessiond (lihat docs/SESSIONS.md): desktop jauh tidak tersedia.",
   "sharing.onlyAdmins": "Hanya pentadbir",
   "sharing.onlyGroup": "Hanya kumpulan",
   "sharing.openFrom": "Dari komputer lain dalam rangkaian, buka dalam pelayar:",

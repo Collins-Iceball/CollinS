@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Eneo la mfumo",
   "admin.timezone": "Saa za eneo",
-  "admin.unavailable": "Kisaidizi cha msimamizi hakiendeshwi: lord-server lazima ianze kwa sudo na mtumiaji lazima awe katika kundi la sudo.",
+  "admin.unavailable": "Kisaidizi cha msimamizi hakiendeshwi: collins-server lazima ianze kwa sudo na mtumiaji lazima awe katika kundi la sudo.",
   "browserTabs.applyAll": "Zibadilishe",
   "browserTabs.chromiumOpen": "Chromium au Brave imefunguliwa: wasifu wake utabadilika mara tu utakapoifunga.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Kompyuta hii haina anwani ya IPv4 kwenye mtandao wa karibu.",
   "sharing.nobody": "Hakuna aliyeunganishwa.",
   "sharing.noneSet": "Hakuna",
-  "sharing.notInstalled": "Vipindi vya CollinS havisimamiwi na lord-sessiond (tazama docs/SESSIONS.md): eneo-kazi la mbali halipatikani.",
+  "sharing.notInstalled": "Vipindi vya CollinS havisimamiwi na collins-sessiond (tazama docs/SESSIONS.md): eneo-kazi la mbali halipatikani.",
   "sharing.onlyAdmins": "Wasimamizi pekee",
   "sharing.onlyGroup": "Kundi pekee",
   "sharing.openFrom": "Kutoka kompyuta nyingine kwenye mtandao, fungua katika kivinjari:",

@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "سسٹم کا علاقہ",
   "admin.timezone": "ٹائم زون",
-  "admin.unavailable": "انتظامی مددگار نہیں چل رہا: lord-server کو sudo کے ساتھ شروع ہونا چاہیے اور صارف کو sudo گروپ میں ہونا چاہیے۔",
+  "admin.unavailable": "انتظامی مددگار نہیں چل رہا: collins-server کو sudo کے ساتھ شروع ہونا چاہیے اور صارف کو sudo گروپ میں ہونا چاہیے۔",
   "browserTabs.applyAll": "انہیں تبدیل کریں",
   "browserTabs.chromiumOpen": "Chromium یا Brave کھلا ہے: اسے بند کرتے ہی اس کی پروفائلز تبدیل ہو جائیں گی۔",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "اس کمپیوٹر کا مقامی نیٹ ورک پر کوئی IPv4 پتہ نہیں ہے۔",
   "sharing.nobody": "کوئی جڑا ہوا نہیں ہے۔",
   "sharing.noneSet": "کوئی نہیں",
-  "sharing.notInstalled": "CollinS کے سیشنز lord-sessiond کے زیر انتظام نہیں ہیں (دیکھیں docs/SESSIONS.md): ریموٹ ڈیسک ٹاپ دستیاب نہیں ہے۔",
+  "sharing.notInstalled": "CollinS کے سیشنز collins-sessiond کے زیر انتظام نہیں ہیں (دیکھیں docs/SESSIONS.md): ریموٹ ڈیسک ٹاپ دستیاب نہیں ہے۔",
   "sharing.onlyAdmins": "صرف منتظمین",
   "sharing.onlyGroup": "صرف گروپ",
   "sharing.openFrom": "نیٹ ورک کے کسی دوسرے کمپیوٹر سے براؤزر میں کھولیں:",

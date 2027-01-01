@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} ang naipakita, {discarded} ang itinapon sa {hz} Hz, {fps} frame bawat segundo",
   "checkNote.benchRenderer": "{renderer}, {ms} ms bawat frame",
   "checkNote.brokerOk": "{count} kahilingan ang tinanggihan: path sa labas ng folder nito, ang clipboard, ang security key, mail",
-  "checkNote.cgroupsNotSession": "Wala ang lord-server na ito sa tree ng isang session ng CollinS (sinimulan mula sa terminal?)",
+  "checkNote.cgroupsNotSession": "Wala ang collins-server na ito sa tree ng isang session ng CollinS (sinimulan mula sa terminal?)",
   "checkNote.cgroupsOk": {
     "one": "Pag-aari ng root ang tree ng session; {scopes} app scope ngayon",
     "other": "Pag-aari ng root ang tree ng session; {scopes} app scope ngayon"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Walang Landlock ang kernel",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: kailangan ng mga restricted na Linux app ang {min} at hindi sila magsisimula",
-  "checkNote.memoryNow": "Gumagamit ang lord-server ng {mb} MB ngayon (kasama ng LordBench ang sukat habang idle)",
+  "checkNote.memoryNow": "Gumagamit ang collins-server ng {mb} MB ngayon (kasama ng LordBench ang sukat habang idle)",
   "checkNote.netpermNoCgroupBpf": "Tumatakbo, pero walang cgroup BPF ang kernel",
   "checkNote.netpermNoLsm": "Tumatakbo, pero walang BPF security module: hindi matatanggihan ang Bluetooth bawat app",
   "checkNote.netpermOff": "Hindi tumatakbo ang lord-netperm: hindi inilalapat ang mga patakaran ng network bawat app",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Wala ito sa sarili nitong app scope",
   "checkNote.scopeNoCap": "May sariling scope, pero walang limitasyon sa memory",
   "checkNote.scopeOk": "May sariling scope, limitado ang memory sa {mb} MB",
-  "checkNote.serverUserOk": "Tumatakbo ang lord-server bilang user {uid}",
-  "checkNote.serverUserRoot": "Tumatakbo ang lord-server bilang root",
+  "checkNote.serverUserOk": "Tumatakbo ang collins-server bilang user {uid}",
+  "checkNote.serverUserRoot": "Tumatakbo ang collins-server bilang root",
   "checkState.fail": "Bumagsak",
   "checkState.info": "Impormasyon",
   "checkState.pass": "Pumasa",

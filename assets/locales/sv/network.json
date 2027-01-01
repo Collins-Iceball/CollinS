@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server har ingen nätverksmodul.",
+  "unavailable": "collins-server har ingen nätverksmodul.",
   "unmanage": "Lämna tillbaka till systemet",
   "vpn.add": "Lägg till VPN…",
   "vpn.addServer": "Lägg till server",

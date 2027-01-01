@@ -68,7 +68,7 @@
   "debian.notFound": "Пакет {name} не найден.",
   "debian.otherPackages": "Другие пакеты",
   "debian.results": "Результаты по запросу «{q}»",
-  "debian.unavailable": "Пакетный движок Debian недоступен в этой сборке lord-server.",
+  "debian.unavailable": "Пакетный движок Debian недоступен в этой сборке collins-server.",
   "debian.update": "Проверить обновления",
   "discover.title": "Приложения Debian",
   "done.installed": "Установлено.",

@@ -657,7 +657,7 @@
   "remote.groupFailed": "Не удалось создать группу lordos-remote",
   "remote.listFull": "Список заполнен (64 записи)",
   "remote.listenFailed": "Удалённый рабочий стол не смог прослушивать порт {port}",
-  "remote.needSessiond": "Для удалённого рабочего стола нужна служба сеансов CollinS (lord-sessiond)",
+  "remote.needSessiond": "Для удалённого рабочего стола нужна служба сеансов CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Такого подключения нет",
   "remote.notRunning": "Служба удалённого рабочего стола не запущена",
   "settings.tooLarge": "Настройки слишком велики для сохранения",

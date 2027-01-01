@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} mostrati, {discarded} scartati a {hz} Hz, {fps} fotogrammi al secondo",
   "checkNote.benchRenderer": "{renderer}, {ms} ms per fotogramma",
   "checkNote.brokerOk": "{count} richieste rifiutate: un percorso fuori dalla sua cartella, gli appunti, la chiave di sicurezza, la posta",
-  "checkNote.cgroupsNotSession": "Questo lord-server non è nell’albero di una sessione CollinS (avviato da un terminale?)",
+  "checkNote.cgroupsNotSession": "Questo collins-server non è nell’albero di una sessione CollinS (avviato da un terminale?)",
   "checkNote.cgroupsOk": {
     "one": "L’albero della sessione appartiene a root; {scopes} scope di app al momento",
     "other": "L’albero della sessione appartiene a root; {scopes} scope di app al momento"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Il kernel non ha Landlock",
   "checkNote.landlockOk": "ABI Landlock {abi}",
   "checkNote.landlockOld": "ABI Landlock {abi}: le app Linux con restrizioni richiedono {min} e non si avvieranno",
-  "checkNote.memoryNow": "lord-server usa {mb} MB al momento (la misura a riposo arriva con LordBench)",
+  "checkNote.memoryNow": "collins-server usa {mb} MB al momento (la misura a riposo arriva con LordBench)",
   "checkNote.netpermNoCgroupBpf": "In esecuzione, ma il kernel non ha cgroup BPF",
   "checkNote.netpermNoLsm": "In esecuzione, ma senza il modulo di sicurezza BPF: il Bluetooth non può essere negato per singola app",
   "checkNote.netpermOff": "lord-netperm non è in esecuzione: le regole di rete per app non vengono applicate",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Non è in uno scope di app tutto suo",
   "checkNote.scopeNoCap": "Un proprio scope, ma senza limite di memoria",
   "checkNote.scopeOk": "Un proprio scope, memoria limitata a {mb} MB",
-  "checkNote.serverUserOk": "lord-server viene eseguito come utente {uid}",
-  "checkNote.serverUserRoot": "lord-server viene eseguito come root",
+  "checkNote.serverUserOk": "collins-server viene eseguito come utente {uid}",
+  "checkNote.serverUserRoot": "collins-server viene eseguito come root",
   "checkState.fail": "Non superato",
   "checkState.info": "Informazione",
   "checkState.pass": "Superato",

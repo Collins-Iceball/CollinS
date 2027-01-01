@@ -656,7 +656,7 @@
   "remote.groupFailed": "Ryhmää lordos-remote ei voitu luoda",
   "remote.listFull": "Luettelo on täynnä (64 merkintää)",
   "remote.listenFailed": "Etätyöpöytä ei voinut kuunnella porttia {port}",
-  "remote.needSessiond": "Etätyöpöytä tarvitsee CollinS:n istuntopalvelun (lord-sessiond)",
+  "remote.needSessiond": "Etätyöpöytä tarvitsee CollinS:n istuntopalvelun (collins-sessiond)",
   "remote.noSuchConnection": "Yhteyttä ei ole olemassa",
   "remote.notRunning": "Etätyöpöytäpalvelu ei ole käynnissä",
   "settings.tooLarge": "Asetukset ovat liian suuret tallennettaviksi",

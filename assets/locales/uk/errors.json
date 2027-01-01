@@ -657,7 +657,7 @@
   "remote.groupFailed": "Не вдалося створити групу lordos-remote",
   "remote.listFull": "Список заповнено (64 записи)",
   "remote.listenFailed": "Віддалена стільниця не змогла прослуховувати порт {port}",
-  "remote.needSessiond": "Для віддаленої стільниці потрібна служба сеансів CollinS (lord-sessiond)",
+  "remote.needSessiond": "Для віддаленої стільниці потрібна служба сеансів CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Такого з’єднання не існує",
   "remote.notRunning": "Служба віддаленої стільниці не працює",
   "settings.tooLarge": "Налаштування завеликі для збереження",

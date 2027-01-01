@@ -68,7 +68,7 @@
   "debian.notFound": "Nie znaleziono pakietu {name}.",
   "debian.otherPackages": "Inne pakiety",
   "debian.results": "Wyniki dla „{q}”",
-  "debian.unavailable": "Silnik pakietów Debiana nie jest dostępny w tej kompilacji lord-server.",
+  "debian.unavailable": "Silnik pakietów Debiana nie jest dostępny w tej kompilacji collins-server.",
   "debian.update": "Sprawdź aktualizacje",
   "discover.title": "Aplikacje Debiana",
   "done.installed": "Zainstalowano.",

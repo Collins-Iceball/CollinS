@@ -68,7 +68,7 @@
   "debian.notFound": "{name} 패키지를 찾을 수 없습니다.",
   "debian.otherPackages": "기타 패키지",
   "debian.results": "“{q}” 검색 결과",
-  "debian.unavailable": "이 lord-server 빌드에서는 Debian 패키지 엔진을 사용할 수 없습니다.",
+  "debian.unavailable": "이 collins-server 빌드에서는 Debian 패키지 엔진을 사용할 수 없습니다.",
   "debian.update": "업데이트 확인",
   "discover.title": "Debian 앱",
   "done.installed": "설치되었습니다.",

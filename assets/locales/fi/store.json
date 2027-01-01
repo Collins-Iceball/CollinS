@@ -68,7 +68,7 @@
   "debian.notFound": "Pakettia {name} ei löytynyt.",
   "debian.otherPackages": "Muut paketit",
   "debian.results": "Tulokset haulle ”{q}”",
-  "debian.unavailable": "Debianin pakettimoottori ei ole käytettävissä tässä lord-server-koontiversiossa.",
+  "debian.unavailable": "Debianin pakettimoottori ei ole käytettävissä tässä collins-server-koontiversiossa.",
   "debian.update": "Tarkista päivitykset",
   "discover.title": "Debian-sovellukset",
   "done.installed": "Asennettu.",

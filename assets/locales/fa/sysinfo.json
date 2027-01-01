@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} نمایش‌داده، {discarded} دورریخته در {hz} Hz، {fps} قاب در ثانیه",
   "checkNote.benchRenderer": "{renderer}، {ms} میلی‌ثانیه برای هر قاب",
   "checkNote.brokerOk": "{count} درخواست رد شد: مسیری بیرون از پوشه‌اش، کلیپ‌بورد، کلید امنیتی، ایمیل",
-  "checkNote.cgroupsNotSession": "این lord-server در درخت یک نشست CollinS نیست (از یک پایانه آغاز شده؟)",
+  "checkNote.cgroupsNotSession": "این collins-server در درخت یک نشست CollinS نیست (از یک پایانه آغاز شده؟)",
   "checkNote.cgroupsOk": {
     "one": "درخت نشست از آنِ root است؛ اکنون {scopes} دامنهٔ برنامه",
     "other": "درخت نشست از آنِ root است؛ اکنون {scopes} دامنهٔ برنامه"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "هسته Landlock ندارد",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: برنامه‌های محدودشدهٔ Linux به {min} نیاز دارند و آغاز نمی‌شوند",
-  "checkNote.memoryNow": "lord-server اکنون {mb} مگابایت مصرف می‌کند (اندازه‌گیری در حالت بیکار با LordBench می‌آید)",
+  "checkNote.memoryNow": "collins-server اکنون {mb} مگابایت مصرف می‌کند (اندازه‌گیری در حالت بیکار با LordBench می‌آید)",
   "checkNote.netpermNoCgroupBpf": "در حال اجرا، اما هسته cgroup BPF ندارد",
   "checkNote.netpermNoLsm": "در حال اجرا، اما بدون ماژول امنیتی BPF: Bluetooth را نمی‌توان برای هر برنامه رد کرد",
   "checkNote.netpermOff": "lord-netperm اجرا نمی‌شود: قواعد شبکهٔ هر برنامه اعمال نمی‌شوند",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "در دامنهٔ برنامه‌ای از آنِ خودش نیست",
   "checkNote.scopeNoCap": "دامنهٔ خودش، اما بدون سقف حافظه",
   "checkNote.scopeOk": "دامنهٔ خودش، با سقف حافظهٔ {mb} مگابایت",
-  "checkNote.serverUserOk": "lord-server با کاربر {uid} اجرا می‌شود",
-  "checkNote.serverUserRoot": "lord-server با root اجرا می‌شود",
+  "checkNote.serverUserOk": "collins-server با کاربر {uid} اجرا می‌شود",
+  "checkNote.serverUserRoot": "collins-server با root اجرا می‌شود",
   "checkState.fail": "ناموفق",
   "checkState.info": "اطلاعات",
   "checkState.pass": "موفق",

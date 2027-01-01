@@ -655,7 +655,7 @@
   "remote.groupFailed": "lordos-remote グループを作成できませんでした",
   "remote.listFull": "一覧がいっぱいです（64 件）",
   "remote.listenFailed": "リモートデスクトップがポート {port} で待ち受けできませんでした",
-  "remote.needSessiond": "リモートデスクトップには CollinS のセッションサービス（lord-sessiond）が必要です",
+  "remote.needSessiond": "リモートデスクトップには CollinS のセッションサービス（collins-sessiond）が必要です",
   "remote.noSuchConnection": "その接続は存在しません",
   "remote.notRunning": "リモートデスクトップサービスが動作していません",
   "settings.tooLarge": "設定が大きすぎて保存できません",

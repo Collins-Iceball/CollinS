@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Wilayah sistem",
   "admin.timezone": "Zona waktu",
-  "admin.unavailable": "Pembantu admin tidak berjalan: lord-server harus dimulai dengan sudo dan pengguna harus ada di grup sudo.",
+  "admin.unavailable": "Pembantu admin tidak berjalan: collins-server harus dimulai dengan sudo dan pengguna harus ada di grup sudo.",
   "browserTabs.applyAll": "Ubah",
   "browserTabs.chromiumOpen": "Chromium atau Brave sedang terbuka: profilnya berubah begitu Anda menutupnya.",
   "browserTabs.failed": {
@@ -286,7 +286,7 @@
   "sharing.noLan": "Komputer ini tidak memiliki alamat IPv4 di jaringan lokal.",
   "sharing.nobody": "Tidak ada yang terhubung.",
   "sharing.noneSet": "Tidak ada",
-  "sharing.notInstalled": "Sesi CollinS tidak dikelola oleh lord-sessiond (lihat docs/SESSIONS.md): desktop jarak jauh tidak tersedia.",
+  "sharing.notInstalled": "Sesi CollinS tidak dikelola oleh collins-sessiond (lihat docs/SESSIONS.md): desktop jarak jauh tidak tersedia.",
   "sharing.onlyAdmins": "Hanya administrator",
   "sharing.onlyGroup": "Hanya grup",
   "sharing.openFrom": "Dari komputer lain di jaringan, buka di peramban:",

@@ -4,7 +4,7 @@
   "admin.running": "{action}：{arg}…",
   "admin.system-locale": "系統地區",
   "admin.timezone": "時區",
-  "admin.unavailable": "管理輔助程式未執行：lord-server 必須以 sudo 啟動，且使用者必須屬於 sudo 群組。",
+  "admin.unavailable": "管理輔助程式未執行：collins-server 必須以 sudo 啟動，且使用者必須屬於 sudo 群組。",
   "browserTabs.applyAll": "變更它們",
   "browserTabs.chromiumOpen": "Chromium 或 Brave 正在開啟：結束它後，其描述檔就會變更。",
   "browserTabs.failed": {
@@ -286,7 +286,7 @@
   "sharing.noLan": "這部電腦在區域網路上沒有 IPv4 位址。",
   "sharing.nobody": "沒有人連線。",
   "sharing.noneSet": "無",
-  "sharing.notInstalled": "CollinS 工作階段不是由 lord-sessiond 管理（請參閱 docs/SESSIONS.md）：無法使用遠端桌面。",
+  "sharing.notInstalled": "CollinS 工作階段不是由 collins-sessiond 管理（請參閱 docs/SESSIONS.md）：無法使用遠端桌面。",
   "sharing.onlyAdmins": "僅限管理者",
   "sharing.onlyGroup": "僅限群組",
   "sharing.openFrom": "從網路上的另一部電腦，在瀏覽器中打開：",

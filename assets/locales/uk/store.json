@@ -68,7 +68,7 @@
   "debian.notFound": "Пакет {name} не знайдено.",
   "debian.otherPackages": "Інші пакети",
   "debian.results": "Результати для «{q}»",
-  "debian.unavailable": "Пакетний рушій Debian недоступний у цій збірці lord-server.",
+  "debian.unavailable": "Пакетний рушій Debian недоступний у цій збірці collins-server.",
   "debian.update": "Перевірити оновлення",
   "discover.title": "Програми Debian",
   "done.installed": "Встановлено.",

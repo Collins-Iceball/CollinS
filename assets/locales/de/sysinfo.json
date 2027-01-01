@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} angezeigt, {discarded} verworfen bei {hz} Hz, {fps} Bilder pro Sekunde",
   "checkNote.benchRenderer": "{renderer}, {ms} ms pro Bild",
   "checkNote.brokerOk": "{count} Anfragen verweigert: ein Pfad außerhalb des eigenen Ordners, die Zwischenablage, der Sicherheitsschlüssel, Mail",
-  "checkNote.cgroupsNotSession": "Dieser lord-server ist nicht im Baum einer CollinS-Sitzung (aus einem Terminal gestartet?)",
+  "checkNote.cgroupsNotSession": "Dieser collins-server ist nicht im Baum einer CollinS-Sitzung (aus einem Terminal gestartet?)",
   "checkNote.cgroupsOk": {
     "one": "Der Baum der Sitzung gehört root; derzeit {scopes} App-Bereich",
     "other": "Der Baum der Sitzung gehört root; derzeit {scopes} App-Bereiche"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "Der Kernel hat kein Landlock",
   "checkNote.landlockOk": "Landlock-ABI {abi}",
   "checkNote.landlockOld": "Landlock-ABI {abi}: Eingeschränkte Linux-Apps brauchen {min} und starten nicht",
-  "checkNote.memoryNow": "lord-server verwendet derzeit {mb} MB (die Messung im Leerlauf kommt mit LordBench)",
+  "checkNote.memoryNow": "collins-server verwendet derzeit {mb} MB (die Messung im Leerlauf kommt mit LordBench)",
   "checkNote.netpermNoCgroupBpf": "Läuft, aber der Kernel hat kein cgroup-BPF",
   "checkNote.netpermNoLsm": "Läuft, aber ohne das BPF-Sicherheitsmodul: Bluetooth kann nicht pro App verweigert werden",
   "checkNote.netpermOff": "lord-netperm läuft nicht: Netzwerkregeln pro App werden nicht angewendet",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Sie ist nicht in einem eigenen App-Bereich",
   "checkNote.scopeNoCap": "Eigener Bereich, aber ohne Speichergrenze",
   "checkNote.scopeOk": "Eigener Bereich, Speicher auf {mb} MB begrenzt",
-  "checkNote.serverUserOk": "lord-server läuft als Benutzer {uid}",
-  "checkNote.serverUserRoot": "lord-server läuft als root",
+  "checkNote.serverUserOk": "collins-server läuft als Benutzer {uid}",
+  "checkNote.serverUserRoot": "collins-server läuft als root",
   "checkState.fail": "Fehlgeschlagen",
   "checkState.info": "Information",
   "checkState.pass": "Bestanden",

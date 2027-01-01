@@ -656,7 +656,7 @@
   "remote.groupFailed": "lordos-remote গ্রুপ তৈরি করা যায়নি",
   "remote.listFull": "তালিকা পূর্ণ (৬৪টি এন্ট্রি)",
   "remote.listenFailed": "রিমোট ডেস্কটপ পোর্ট {port}-এ শুনতে পারেনি",
-  "remote.needSessiond": "রিমোট ডেস্কটপের জন্য CollinS সেশন সার্ভিস (lord-sessiond) দরকার",
+  "remote.needSessiond": "রিমোট ডেস্কটপের জন্য CollinS সেশন সার্ভিস (collins-sessiond) দরকার",
   "remote.noSuchConnection": "এই সংযোগটি নেই",
   "remote.notRunning": "রিমোট ডেস্কটপ সার্ভিস চলছে না",
   "settings.tooLarge": "সেটিংস সংরক্ষণের জন্য অনেক বড়",

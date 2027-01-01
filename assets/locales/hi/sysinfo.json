@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{hz} Hz पर {shown} दिखाए, {discarded} छोड़े, {fps} फ़्रेम प्रति सेकंड",
   "checkNote.benchRenderer": "{renderer}, प्रति फ़्रेम {ms} ms",
   "checkNote.brokerOk": "{count} अनुरोध अस्वीकार: अपने फ़ोल्डर से बाहर का पथ, क्लिपबोर्ड, सुरक्षा कुंजी, मेल",
-  "checkNote.cgroupsNotSession": "यह lord-server किसी CollinS सत्र के ट्री में नहीं है (टर्मिनल से शुरू किया?)",
+  "checkNote.cgroupsNotSession": "यह collins-server किसी CollinS सत्र के ट्री में नहीं है (टर्मिनल से शुरू किया?)",
   "checkNote.cgroupsOk": {
     "one": "सत्र का ट्री root का है; अभी {scopes} ऐप स्कोप",
     "other": "सत्र का ट्री root का है; अभी {scopes} ऐप स्कोप"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "कर्नेल में Landlock नहीं है",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: प्रतिबंधित Linux ऐप्स को {min} चाहिए और वे शुरू नहीं होंगे",
-  "checkNote.memoryNow": "lord-server अभी {mb} MB इस्तेमाल करता है (निष्क्रिय माप LordBench के साथ आता है)",
+  "checkNote.memoryNow": "collins-server अभी {mb} MB इस्तेमाल करता है (निष्क्रिय माप LordBench के साथ आता है)",
   "checkNote.netpermNoCgroupBpf": "चल रहा है, पर कर्नेल में cgroup BPF नहीं है",
   "checkNote.netpermNoLsm": "चल रहा है, पर BPF सुरक्षा मॉड्यूल के बिना: ब्लूटूथ को प्रति ऐप अस्वीकार नहीं किया जा सकता",
   "checkNote.netpermOff": "lord-netperm नहीं चल रहा: प्रति-ऐप नेटवर्क नियम लागू नहीं हैं",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "यह अपने ऐप स्कोप में नहीं है",
   "checkNote.scopeNoCap": "अपना स्कोप, पर मेमोरी सीमा के बिना",
   "checkNote.scopeOk": "अपना स्कोप, मेमोरी {mb} MB तक सीमित",
-  "checkNote.serverUserOk": "lord-server उपयोगकर्ता {uid} के रूप में चलता है",
-  "checkNote.serverUserRoot": "lord-server root के रूप में चलता है",
+  "checkNote.serverUserOk": "collins-server उपयोगकर्ता {uid} के रूप में चलता है",
+  "checkNote.serverUserRoot": "collins-server root के रूप में चलता है",
   "checkState.fail": "विफल",
   "checkState.info": "जानकारी",
   "checkState.pass": "सफल",

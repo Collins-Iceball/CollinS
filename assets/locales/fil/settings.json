@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Rehiyon ng system",
   "admin.timezone": "Time zone",
-  "admin.unavailable": "Hindi tumatakbo ang admin helper: dapat magsimula ang lord-server gamit ang sudo at dapat nasa sudo group ang user.",
+  "admin.unavailable": "Hindi tumatakbo ang admin helper: dapat magsimula ang collins-server gamit ang sudo at dapat nasa sudo group ang user.",
   "browserTabs.applyAll": "Palitan ang mga ito",
   "browserTabs.chromiumOpen": "Bukas ang Chromium o Brave: magbabago ang mga profile nito sa sandaling isara mo ito.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Walang IPv4 address ang computer na ito sa lokal na network.",
   "sharing.nobody": "Walang nakakonekta.",
   "sharing.noneSet": "Wala",
-  "sharing.notInstalled": "Hindi pinamamahalaan ng lord-sessiond ang mga session ng CollinS (tingnan ang docs/SESSIONS.md): hindi available ang remote desktop.",
+  "sharing.notInstalled": "Hindi pinamamahalaan ng collins-sessiond ang mga session ng CollinS (tingnan ang docs/SESSIONS.md): hindi available ang remote desktop.",
   "sharing.onlyAdmins": "Mga administrator lang",
   "sharing.onlyGroup": "Ang grupo lang",
   "sharing.openFrom": "Mula sa ibang computer sa network, buksan sa browser:",

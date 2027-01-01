@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{hz} Hz で {shown} 表示、{discarded} 破棄、毎秒 {fps} フレーム",
   "checkNote.benchRenderer": "{renderer}、1 フレーム {ms} ms",
   "checkNote.brokerOk": "{count} 件の要求を拒否：フォルダ外のパス、クリップボード、セキュリティキー、メール",
-  "checkNote.cgroupsNotSession": "この lord-server は CollinS セッションのツリーにありません（ターミナルから起動？）",
+  "checkNote.cgroupsNotSession": "この collins-server は CollinS セッションのツリーにありません（ターミナルから起動？）",
   "checkNote.cgroupsOk": {
     "other": "セッションのツリーは root のものです。現在アプリスコープは {scopes} 個"
   },
@@ -67,7 +67,7 @@
   "checkNote.landlockNone": "カーネルに Landlock がありません",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}：制限付き Linux アプリには {min} が必要で、起動しません",
-  "checkNote.memoryNow": "lord-server は現在 {mb} MB を使用しています（アイドル時の測定は LordBench で行います）",
+  "checkNote.memoryNow": "collins-server は現在 {mb} MB を使用しています（アイドル時の測定は LordBench で行います）",
   "checkNote.netpermNoCgroupBpf": "動作中ですが、カーネルに cgroup BPF がありません",
   "checkNote.netpermNoLsm": "動作中ですが、BPF セキュリティモジュールがありません：Bluetooth をアプリごとに拒否できません",
   "checkNote.netpermOff": "lord-netperm が動作していません：アプリごとのネットワークルールは適用されません",
@@ -83,8 +83,8 @@
   "checkNote.scopeMissing": "専用のアプリスコープにありません",
   "checkNote.scopeNoCap": "専用のスコープですが、メモリ上限がありません",
   "checkNote.scopeOk": "専用のスコープ、メモリ上限 {mb} MB",
-  "checkNote.serverUserOk": "lord-server はユーザー {uid} として動作しています",
-  "checkNote.serverUserRoot": "lord-server は root として動作しています",
+  "checkNote.serverUserOk": "collins-server はユーザー {uid} として動作しています",
+  "checkNote.serverUserRoot": "collins-server は root として動作しています",
   "checkState.fail": "失敗",
   "checkState.info": "情報",
   "checkState.pass": "合格",

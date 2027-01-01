@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Den får bara skriva till sina diskar och läsa sin firmware och ISO.",
   "cfg.secNote.network": "Inga egna socketar: nätverket går via passt, som inte lyssnar på något.",
   "cfg.secNote.limits": "En egen cgroup: högst {limit} minne och CPU motsvarande dess vCPU:er.",
-  "cfg.secNote.display": "Ett separat isolerat hjälpprogram kopierar bilden; lord-server ser aldrig QEMU:s minne.",
+  "cfg.secNote.display": "Ett separat isolerat hjälpprogram kopierar bilden; collins-server ser aldrig QEMU:s minne.",
   "cfg.secNote.secrets": "Ett root-lösenord som anges vid skapandet sparas bara som hash, tills första korrekta avstängningen.",
   "cfg.save": "Spara",
   "cfg.saving": "Sparar…",

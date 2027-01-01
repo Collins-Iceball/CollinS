@@ -382,7 +382,7 @@
   "cfg.secNote.files": "Nó chỉ được ghi vào đĩa của mình, và đọc firmware cùng ISO của mình.",
   "cfg.secNote.network": "Không có socket riêng: mạng của nó đi qua passt, vốn không lắng nghe gì cả.",
   "cfg.secNote.limits": "Cgroup riêng: tối đa {limit} bộ nhớ và lượng CPU tương ứng với số vCPU.",
-  "cfg.secNote.display": "Một trình trợ giúp riêng trong hộp cát sao chép hình ảnh; lord-server không bao giờ thấy bộ nhớ của QEMU.",
+  "cfg.secNote.display": "Một trình trợ giúp riêng trong hộp cát sao chép hình ảnh; collins-server không bao giờ thấy bộ nhớ của QEMU.",
   "cfg.secNote.secrets": "Mật khẩu root nhập khi tạo chỉ được lưu dưới dạng mã băm, cho đến lần tắt máy bình thường đầu tiên.",
   "cfg.save": "Lưu",
   "cfg.saving": "Đang lưu…",

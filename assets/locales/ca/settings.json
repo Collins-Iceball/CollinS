@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Regió del sistema",
   "admin.timezone": "Zona horària",
-  "admin.unavailable": "L’assistent d’administració no s’està executant: lord-server s’ha d’iniciar amb sudo i l’usuari ha de ser al grup sudo.",
+  "admin.unavailable": "L’assistent d’administració no s’està executant: collins-server s’ha d’iniciar amb sudo i l’usuari ha de ser al grup sudo.",
   "browserTabs.applyAll": "Canvia’ls",
   "browserTabs.chromiumOpen": "Chromium o Brave és obert: els seus perfils canvien tan bon punt el tanquis.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "Aquest ordinador no té cap adreça IPv4 a la xarxa local.",
   "sharing.nobody": "No hi ha ningú connectat.",
   "sharing.noneSet": "Cap",
-  "sharing.notInstalled": "Les sessions de CollinS no les gestiona lord-sessiond (vegeu docs/SESSIONS.md): l’escriptori remot no està disponible.",
+  "sharing.notInstalled": "Les sessions de CollinS no les gestiona collins-sessiond (vegeu docs/SESSIONS.md): l’escriptori remot no està disponible.",
   "sharing.onlyAdmins": "Només administradors",
   "sharing.onlyGroup": "Només el grup",
   "sharing.openFrom": "Des d’un altre ordinador de la xarxa, obre en un navegador:",

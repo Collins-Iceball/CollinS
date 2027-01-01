@@ -382,7 +382,7 @@
   "cfg.secNote.files": "它只能寫入自己的磁碟，並讀取其韌體與 ISO。",
   "cfg.secNote.network": "沒有自己的通訊端：其網路透過不監聽任何東西的 passt。",
   "cfg.secNote.limits": "獨立的 cgroup：最多 {limit} 記憶體，CPU 以其 vCPU 數量為限。",
-  "cfg.secNote.display": "由獨立的沙盒輔助程式複製畫面；lord-server 永遠看不到 QEMU 的記憶體。",
+  "cfg.secNote.display": "由獨立的沙盒輔助程式複製畫面；collins-server 永遠看不到 QEMU 的記憶體。",
   "cfg.secNote.secrets": "建立時提供的 root 密碼只以雜湊值保存，直到首次正常關機為止。",
   "cfg.save": "儲存",
   "cfg.saving": "正在儲存…",

@@ -656,7 +656,7 @@
   "remote.groupFailed": "Групата lordos-remote не можа да се създаде",
   "remote.listFull": "Списъкът е пълен (64 записа)",
   "remote.listenFailed": "Отдалеченият работен плот не можа да слуша на порт {port}",
-  "remote.needSessiond": "Отдалеченият работен плот изисква услугата за сесии на CollinS (lord-sessiond)",
+  "remote.needSessiond": "Отдалеченият работен плот изисква услугата за сесии на CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Тази връзка не съществува",
   "remote.notRunning": "Услугата за отдалечен работен плот не работи",
   "settings.tooLarge": "Настройките са твърде големи, за да се запазят",

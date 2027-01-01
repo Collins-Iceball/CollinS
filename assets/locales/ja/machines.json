@@ -382,7 +382,7 @@
   "cfg.secNote.files": "書き込めるのは自身のディスクだけで、読み取れるのはファームウェアと ISO だけです。",
   "cfg.secNote.network": "独自のソケットは持ちません：ネットワークは何も待ち受けない passt を経由します。",
   "cfg.secNote.limits": "専用の cgroup：メモリは最大 {limit}、CPU は vCPU 数の分までです。",
-  "cfg.secNote.display": "別のサンドボックス化されたヘルパーが映像をコピーします。lord-server が QEMU のメモリを見ることはありません。",
+  "cfg.secNote.display": "別のサンドボックス化されたヘルパーが映像をコピーします。collins-server が QEMU のメモリを見ることはありません。",
   "cfg.secNote.secrets": "作成時に指定した root パスワードは、最初の正常なシャットダウンまでハッシュとしてのみ保持されます。",
   "cfg.save": "保存",
   "cfg.saving": "保存中…",

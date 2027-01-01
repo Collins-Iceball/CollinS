@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "منطقهٔ سیستم",
   "admin.timezone": "منطقهٔ زمانی",
-  "admin.unavailable": "دستیار مدیریت اجرا نمی‌شود: lord-server باید با sudo آغاز شود و کاربر باید عضو گروه sudo باشد.",
+  "admin.unavailable": "دستیار مدیریت اجرا نمی‌شود: collins-server باید با sudo آغاز شود و کاربر باید عضو گروه sudo باشد.",
   "browserTabs.applyAll": "تغییرشان بده",
   "browserTabs.chromiumOpen": "Chromium یا Brave باز است: نمایه‌هایش به محض بستن آن تغییر می‌کنند.",
   "browserTabs.failed": {
@@ -292,7 +292,7 @@
   "sharing.noLan": "این رایانه در شبکهٔ محلی نشانی IPv4 ندارد.",
   "sharing.nobody": "هیچ‌کس وصل نیست.",
   "sharing.noneSet": "هیچ",
-  "sharing.notInstalled": "نشست‌های CollinS را lord-sessiond مدیریت نمی‌کند (docs/SESSIONS.md را ببینید): میز کار راه دور در دسترس نیست.",
+  "sharing.notInstalled": "نشست‌های CollinS را collins-sessiond مدیریت نمی‌کند (docs/SESSIONS.md را ببینید): میز کار راه دور در دسترس نیست.",
   "sharing.onlyAdmins": "فقط مدیران",
   "sharing.onlyGroup": "فقط گروه",
   "sharing.openFrom": "از رایانهٔ دیگری در شبکه، در یک مرورگر باز کنید:",

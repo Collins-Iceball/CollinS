@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "แสดง {shown} ทิ้ง {discarded} ที่ {hz} Hz, {fps} เฟรมต่อวินาที",
   "checkNote.benchRenderer": "{renderer}, {ms} ms ต่อเฟรม",
   "checkNote.brokerOk": "ปฏิเสธคำขอ {count} รายการ: เส้นทางนอกโฟลเดอร์ คลิปบอร์ด คีย์ความปลอดภัย อีเมล",
-  "checkNote.cgroupsNotSession": "lord-server นี้ไม่ได้อยู่ในโครงสร้างของเซสชัน CollinS (เริ่มจากเทอร์มินัลหรือไม่)",
+  "checkNote.cgroupsNotSession": "collins-server นี้ไม่ได้อยู่ในโครงสร้างของเซสชัน CollinS (เริ่มจากเทอร์มินัลหรือไม่)",
   "checkNote.cgroupsOk": {
     "other": "โครงสร้างของเซสชันเป็นของ root ขณะนี้มีขอบเขตแอป {scopes} รายการ"
   },
@@ -67,7 +67,7 @@
   "checkNote.landlockNone": "เคอร์เนลไม่มี Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: แอป Linux ที่ถูกจำกัดต้องใช้ {min} และจะไม่เริ่มทำงาน",
-  "checkNote.memoryNow": "lord-server ใช้ {mb} MB ขณะนี้ (การวัดขณะว่างมาพร้อม LordBench)",
+  "checkNote.memoryNow": "collins-server ใช้ {mb} MB ขณะนี้ (การวัดขณะว่างมาพร้อม LordBench)",
   "checkNote.netpermNoCgroupBpf": "ทำงานอยู่ แต่เคอร์เนลไม่มี cgroup BPF",
   "checkNote.netpermNoLsm": "ทำงานอยู่ แต่ไม่มีโมดูลความปลอดภัย BPF: ปฏิเสธบลูทูธรายแอปไม่ได้",
   "checkNote.netpermOff": "lord-netperm ไม่ได้ทำงาน: ไม่ได้ใช้กฎเครือข่ายรายแอป",
@@ -83,8 +83,8 @@
   "checkNote.scopeMissing": "ไม่ได้อยู่ในขอบเขตแอปของตัวเอง",
   "checkNote.scopeNoCap": "มีขอบเขตของตัวเอง แต่ไม่จำกัดหน่วยความจำ",
   "checkNote.scopeOk": "มีขอบเขตของตัวเอง จำกัดหน่วยความจำที่ {mb} MB",
-  "checkNote.serverUserOk": "lord-server ทำงานเป็นผู้ใช้ {uid}",
-  "checkNote.serverUserRoot": "lord-server ทำงานเป็น root",
+  "checkNote.serverUserOk": "collins-server ทำงานเป็นผู้ใช้ {uid}",
+  "checkNote.serverUserRoot": "collins-server ทำงานเป็น root",
   "checkState.fail": "ไม่ผ่าน",
   "checkState.info": "ข้อมูล",
   "checkState.pass": "ผ่าน",

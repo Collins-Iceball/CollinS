@@ -656,7 +656,7 @@
   "remote.groupFailed": "De groep lordos-remote kon niet worden gemaakt",
   "remote.listFull": "De lijst is vol (64 items)",
   "remote.listenFailed": "Het externe bureaublad kon niet luisteren op poort {port}",
-  "remote.needSessiond": "Extern bureaublad vereist de sessiedienst van CollinS (lord-sessiond)",
+  "remote.needSessiond": "Extern bureaublad vereist de sessiedienst van CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Die verbinding bestaat niet",
   "remote.notRunning": "De dienst voor extern bureaublad draait niet",
   "settings.tooLarge": "De instellingen zijn te groot om te bewaren",

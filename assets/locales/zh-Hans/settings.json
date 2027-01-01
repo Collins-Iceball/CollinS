@@ -4,7 +4,7 @@
   "admin.running": "{action}：{arg}…",
   "admin.system-locale": "系统地区",
   "admin.timezone": "时区",
-  "admin.unavailable": "管理辅助程序未运行：lord-server 必须通过 sudo 启动，且用户必须属于 sudo 组。",
+  "admin.unavailable": "管理辅助程序未运行：collins-server 必须通过 sudo 启动，且用户必须属于 sudo 组。",
   "browserTabs.applyAll": "更改",
   "browserTabs.chromiumOpen": "Chromium 或 Brave 正在运行：退出后其配置文件才会更改。",
   "browserTabs.failed": {
@@ -286,7 +286,7 @@
   "sharing.noLan": "这台电脑在本地网络上没有 IPv4 地址。",
   "sharing.nobody": "没有人连接。",
   "sharing.noneSet": "无",
-  "sharing.notInstalled": "CollinS 会话不由 lord-sessiond 管理（参见 docs/SESSIONS.md）：远程桌面不可用。",
+  "sharing.notInstalled": "CollinS 会话不由 collins-sessiond 管理（参见 docs/SESSIONS.md）：远程桌面不可用。",
   "sharing.onlyAdmins": "仅管理员",
   "sharing.onlyGroup": "仅该组",
   "sharing.openFrom": "在网络中的另一台电脑上，用浏览器打开：",

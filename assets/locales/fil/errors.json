@@ -656,7 +656,7 @@
   "remote.groupFailed": "Hindi magawa ang grupong lordos-remote",
   "remote.listFull": "Puno na ang listahan (64 na entry)",
   "remote.listenFailed": "Hindi makapakinig ang remote desktop sa port {port}",
-  "remote.needSessiond": "Kailangan ng remote desktop ang session service ng CollinS (lord-sessiond)",
+  "remote.needSessiond": "Kailangan ng remote desktop ang session service ng CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Hindi umiiral ang koneksyong iyan",
   "remote.notRunning": "Hindi tumatakbo ang remote desktop service",
   "settings.tooLarge": "Masyadong malaki ang mga setting para ma-save",

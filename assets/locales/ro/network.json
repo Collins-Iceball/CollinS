@@ -34,7 +34,7 @@
   "type.vlan": "VLAN",
   "type.wifi": "Wi-Fi",
   "type.wireguard": "WireGuard",
-  "unavailable": "lord-server nu are modul de rețea.",
+  "unavailable": "collins-server nu are modul de rețea.",
   "unmanage": "Redă sistemului",
   "vpn.add": "Adaugă VPN…",
   "vpn.addServer": "Adaugă server",

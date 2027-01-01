@@ -68,7 +68,7 @@
   "debian.notFound": "找不到套件 {name}。",
   "debian.otherPackages": "其他套件",
   "debian.results": "「{q}」的結果",
-  "debian.unavailable": "這個 lord-server 版本中沒有 Debian 套件引擎。",
+  "debian.unavailable": "這個 collins-server 版本中沒有 Debian 套件引擎。",
   "debian.update": "檢查更新",
   "discover.title": "Debian App",
   "done.installed": "已安裝。",

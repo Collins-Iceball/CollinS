@@ -656,7 +656,7 @@
   "remote.groupFailed": "No se pudo crear el grupo lordos-remote",
   "remote.listFull": "La lista está llena (64 entradas)",
   "remote.listenFailed": "El escritorio remoto no pudo escuchar en el puerto {port}",
-  "remote.needSessiond": "El escritorio remoto necesita el servicio de sesiones de CollinS (lord-sessiond)",
+  "remote.needSessiond": "El escritorio remoto necesita el servicio de sesiones de CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Esa conexión no existe",
   "remote.notRunning": "El servicio de escritorio remoto no está prendido",
   "settings.tooLarge": "Los ajustes son demasiado grandes para guardarlos",

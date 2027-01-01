@@ -68,7 +68,7 @@
   "debian.notFound": "No se encontró el paquete {name}.",
   "debian.otherPackages": "Otros paquetes",
   "debian.results": "Resultados para «{q}»",
-  "debian.unavailable": "El motor de paquetes de Debian no está disponible en esta versión de lord-server.",
+  "debian.unavailable": "El motor de paquetes de Debian no está disponible en esta versión de collins-server.",
   "debian.update": "Buscar actualizaciones",
   "discover.title": "Apps de Debian",
   "done.installed": "Instalado.",

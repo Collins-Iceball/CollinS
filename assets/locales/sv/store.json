@@ -68,7 +68,7 @@
   "debian.notFound": "Paketet {name} hittades inte.",
   "debian.otherPackages": "Andra paket",
   "debian.results": "Resultat för ”{q}”",
-  "debian.unavailable": "Debians paketmotor är inte tillgänglig i den här versionen av lord-server.",
+  "debian.unavailable": "Debians paketmotor är inte tillgänglig i den här versionen av collins-server.",
   "debian.update": "Sök efter uppdateringar",
   "discover.title": "Debian-appar",
   "done.installed": "Installerat.",

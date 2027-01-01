@@ -656,7 +656,7 @@
   "remote.groupFailed": "Die Gruppe lordos-remote konnte nicht erstellt werden",
   "remote.listFull": "Die Liste ist voll (64 Einträge)",
   "remote.listenFailed": "Der entfernte Schreibtisch konnte nicht auf Port {port} lauschen",
-  "remote.needSessiond": "Der entfernte Schreibtisch benötigt den Sitzungsdienst von CollinS (lord-sessiond)",
+  "remote.needSessiond": "Der entfernte Schreibtisch benötigt den Sitzungsdienst von CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Diese Verbindung gibt es nicht",
   "remote.notRunning": "Der Dienst für den entfernten Schreibtisch läuft nicht",
   "settings.tooLarge": "Die Einstellungen sind zu groß zum Speichern",

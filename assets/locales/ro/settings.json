@@ -4,7 +4,7 @@
   "admin.running": "{action}: {arg}…",
   "admin.system-locale": "Regiunea sistemului",
   "admin.timezone": "Fus orar",
-  "admin.unavailable": "Asistentul de administrare nu rulează: lord-server trebuie pornit cu sudo, iar utilizatorul trebuie să fie în grupul sudo.",
+  "admin.unavailable": "Asistentul de administrare nu rulează: collins-server trebuie pornit cu sudo, iar utilizatorul trebuie să fie în grupul sudo.",
   "browserTabs.applyAll": "Aplică modificarea",
   "browserTabs.chromiumOpen": "Chromium sau Brave este deschis: profilurile sale se schimbă imediat ce îl închideți.",
   "browserTabs.failed": {
@@ -298,7 +298,7 @@
   "sharing.noLan": "Acest calculator nu are o adresă IPv4 în rețeaua locală.",
   "sharing.nobody": "Nu este conectat nimeni.",
   "sharing.noneSet": "Niciunul",
-  "sharing.notInstalled": "Sesiunile CollinS nu sunt gestionate de lord-sessiond (vedeți docs/SESSIONS.md): desktopul la distanță nu este disponibil.",
+  "sharing.notInstalled": "Sesiunile CollinS nu sunt gestionate de collins-sessiond (vedeți docs/SESSIONS.md): desktopul la distanță nu este disponibil.",
   "sharing.onlyAdmins": "Doar administratorii",
   "sharing.onlyGroup": "Doar grupul",
   "sharing.openFrom": "De pe alt calculator din rețea, deschideți într-un browser:",

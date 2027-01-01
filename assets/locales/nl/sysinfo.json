@@ -49,7 +49,7 @@
   "checkNote.benchPresented": "{shown} getoond, {discarded} verworpen bij {hz} Hz, {fps} frames per seconde",
   "checkNote.benchRenderer": "{renderer}, {ms} ms per frame",
   "checkNote.brokerOk": "{count} verzoeken geweigerd: een pad buiten de eigen map, het klembord, de beveiligingssleutel, mail",
-  "checkNote.cgroupsNotSession": "Deze lord-server zit niet in de boom van een CollinS-sessie (vanuit een terminal gestart?)",
+  "checkNote.cgroupsNotSession": "Deze collins-server zit niet in de boom van een CollinS-sessie (vanuit een terminal gestart?)",
   "checkNote.cgroupsOk": {
     "one": "De boom van de sessie is van root; nu {scopes} app-scope",
     "other": "De boom van de sessie is van root; nu {scopes} app-scopes"
@@ -70,7 +70,7 @@
   "checkNote.landlockNone": "De kernel heeft geen Landlock",
   "checkNote.landlockOk": "Landlock ABI {abi}",
   "checkNote.landlockOld": "Landlock ABI {abi}: beperkte Linux-apps hebben {min} nodig en starten niet",
-  "checkNote.memoryNow": "lord-server gebruikt nu {mb} MB (de meting in rust komt met LordBench)",
+  "checkNote.memoryNow": "collins-server gebruikt nu {mb} MB (de meting in rust komt met LordBench)",
   "checkNote.netpermNoCgroupBpf": "Draait, maar de kernel heeft geen cgroup-BPF",
   "checkNote.netpermNoLsm": "Draait, maar zonder de BPF-beveiligingsmodule: Bluetooth kan niet per app worden geweigerd",
   "checkNote.netpermOff": "lord-netperm draait niet: netwerkregels per app worden niet toegepast",
@@ -86,8 +86,8 @@
   "checkNote.scopeMissing": "Het zit niet in een eigen app-scope",
   "checkNote.scopeNoCap": "Eigen scope, maar zonder geheugenlimiet",
   "checkNote.scopeOk": "Eigen scope, geheugen begrensd op {mb} MB",
-  "checkNote.serverUserOk": "lord-server draait als gebruiker {uid}",
-  "checkNote.serverUserRoot": "lord-server draait als root",
+  "checkNote.serverUserOk": "collins-server draait als gebruiker {uid}",
+  "checkNote.serverUserRoot": "collins-server draait als root",
   "checkState.fail": "Mislukt",
   "checkState.info": "Informatie",
   "checkState.pass": "Geslaagd",

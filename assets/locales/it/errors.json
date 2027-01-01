@@ -656,7 +656,7 @@
   "remote.groupFailed": "Impossibile creare il gruppo lordos-remote",
   "remote.listFull": "L’elenco è pieno (64 voci)",
   "remote.listenFailed": "Il desktop remoto non può restare in ascolto sulla porta {port}",
-  "remote.needSessiond": "Il desktop remoto richiede il servizio di sessione di CollinS (lord-sessiond)",
+  "remote.needSessiond": "Il desktop remoto richiede il servizio di sessione di CollinS (collins-sessiond)",
   "remote.noSuchConnection": "Quella connessione non esiste",
   "remote.notRunning": "Il servizio di desktop remoto non è in esecuzione",
   "settings.tooLarge": "Le impostazioni sono troppo grandi per essere salvate",

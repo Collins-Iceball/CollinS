@@ -4,7 +4,7 @@
   "admin.running": "{action}：{arg}…",
   "admin.system-locale": "システムの地域",
   "admin.timezone": "時間帯",
-  "admin.unavailable": "管理ヘルパーが動作していません：lord-server を sudo で起動し、ユーザーが sudo グループに属している必要があります。",
+  "admin.unavailable": "管理ヘルパーが動作していません：collins-server を sudo で起動し、ユーザーが sudo グループに属している必要があります。",
   "browserTabs.applyAll": "変更する",
   "browserTabs.chromiumOpen": "Chromium または Brave が開いています：終了するとすぐにプロファイルが変更されます。",
   "browserTabs.failed": {
@@ -286,7 +286,7 @@
   "sharing.noLan": "このコンピュータにはローカルネットワーク上の IPv4 アドレスがありません。",
   "sharing.nobody": "誰も接続していません。",
   "sharing.noneSet": "なし",
-  "sharing.notInstalled": "CollinS のセッションは lord-sessiond で管理されていません（docs/SESSIONS.md を参照）：リモートデスクトップは使用できません。",
+  "sharing.notInstalled": "CollinS のセッションは collins-sessiond で管理されていません（docs/SESSIONS.md を参照）：リモートデスクトップは使用できません。",
   "sharing.onlyAdmins": "管理者のみ",
   "sharing.onlyGroup": "グループのみ",
   "sharing.openFrom": "ネットワーク上の別のコンピュータからブラウザで開きます：",
