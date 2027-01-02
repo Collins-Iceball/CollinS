@@ -2,6 +2,8 @@
 
 <h3 align="center">Dream · Create · Achieve more</h3>
 
+<p align="center"><a href="https://collins-os.pages.dev">Website</a> · <a href="https://x.com/collins_X64">X: @collins_X64</a></p>
+
 CollinS is a free Linux operating system for **64-bit x86 PCs** (Intel and AMD), with a black and gold
 desktop and the apps you need already installed. It is **based on [LordOS](https://github.com/lordbasex/LordOS)**,
 which is built on **Debian 13 (trixie)**.
