@@ -9,7 +9,7 @@ Include the CollinS version, the steps to reproduce the problem and what an atta
 
 ## Supported versions
 
-Only the latest release gets fixes. CollinS is beta software maintained by a small project, so there is
+Only the latest release gets fixes. CollinS is maintained by a small project, so there is
 no guaranteed response time.
 
 Problems in the LordOS components can also affect LordOS. Problems in Debian packages are fixed by
