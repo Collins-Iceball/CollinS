@@ -51,7 +51,7 @@ See [the software list](docs/SOFTWARE.md).
 - [What is included](docs/SOFTWARE.md)
 - [Changes](CHANGELOG.md)
 
-CollinS is **beta** software. Back up your files before installing it.
+Current release: **1.2 (Phoenix)**, with the Linux 7.3 LTS kernel. CollinS is **beta** software. Back up your files before installing it.
 
 ## Built on the work of others
 
